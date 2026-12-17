@@ -315,7 +315,7 @@ footer{padding:0 56px 40px;color:var(--mute);display:flex;justify-content:space-
 const ME = {
   name: "cristobal d'alessio",
   role: "Communications &<br>operations specialist",
-  bio: "Media relations at Statistics Canada. I turn dense data into clear replies, run hotline workflows, and build small, calm web apps from Labelle, Quebec.",
+  bio: "Communications Officer, Media Relations at Statistics Canada. I turn dense data into clear replies, run hotline workflows, and build small, calm web apps from Labelle, Quebec.",
   email: "workwithcristobal@gmail.com",
   linkedin: "https://linkedin.com/in/cdalessio/",
   github: "https://github.com/dalecri",
@@ -329,7 +329,7 @@ const PROJECTS = [
   { name:"Pocketful", kind:"web app · design + build", status:"live", icon:"folder", c:"#f5c84c", screen:"folders",
     blurb:"Little folders for photos and notes. Drop stuff in, find it later, no account needed.",
     url:"https://heycristobal.com/tools/little-folders/" },
-  { name:"Softleaf Journal", kind:"web app · design + build", status:"live", icon:"leaf", c:"#6f9a4f", screen:"journal",
+  { name:"Softleaf Journal", kind:"web app · design + build", status:"archived", icon:"leaf", c:"#6f9a4f", screen:"journal",
     blurb:"A soft paper journal that lives in your browser and keeps everything on your device.",
     url:"https://heycristobal.com/tools/archive/softleaf-journal.html" },
   { name:"HYPERGRID", kind:"music app · design + build", status:"in progress", icon:"note", c:"#b37bff", screen:"grid",
@@ -347,7 +347,7 @@ const PROJECTS = [
   { name:"Cue", kind:"tool · social ops", status:"in progress", icon:"cali", c:"#ff8a4c", screen:"cue",
     blurb:"A post scheduler for four cats and one very busy human behind @twostorytails.",
     url:"https://heycristobal.com/Twostorycaptions/" },
-  { name:"TraceMots", kind:"tool · learning", status:"live", icon:"pencil", c:"#2c3e7a", screen:"trace",
+  { name:"TraceMots", kind:"tool · learning", status:"in progress", icon:"pencil", c:"#2c3e7a", screen:"trace",
     blurb:"French handwriting sheets for memorizing vocab, one traced word at a time.",
     url:"" },
 ];
@@ -381,18 +381,19 @@ const DIEGO_SAYS = ["mrrrow?", "hire my human", "they're very good", "feed me fi
 
 const ABOUT = [
   "Nice to meet you, I'm Cris!",
-  "I work in media relations at Statistics Canada, where I connect journalists with experts and shape technical answers into clear, friendly replies. Before that I ran social media, did IT support, and coached gymnastics.",
-  "I studied Public Relations and Mobile App Design at Algonquin College, and these days I direct little web apps in plain language: journals, music tools, games, colouring generators. Mostly on an iPad.",
+  "I work as a Communications Officer in Media Relations at Statistics Canada, where I connect journalists with experts and shape technical answers into clear, friendly replies. Before that I ran social media, did IT support, and coached gymnastics.",
+  "I studied Public Relations at the University of Ottawa, in a joint program with an Algonquin College diploma, and Mobile App Design at Algonquin College, and these days I direct little web apps in plain language: journals, music tools, games, colouring generators. Mostly on an iPad.",
   "Native Spanish speaker, learning French, living in Labelle with my husband Tyler and four cats who run @twostorytails."
 ];
 const XP = [
-  ["Media relations", "Statistics Canada", "now"],
+  ["Communications Officer, Media Relations", "Statistics Canada", "now"],
   ["Social media", "Statistics Canada", ""],
   ["IT deployment + support", "Statistics Canada", ""],
   ["Gymnastics coach", "Nepean Corona School of Gymnastics", ""],
 ];
 const EDU = [
-  ["Public Relations (degree + diploma)", "Algonquin College", ""],
+  ["Public Relations (degree)", "University of Ottawa", ""],
+  ["Public Relations (diploma)", "Algonquin College", ""],
   ["Mobile App Design + Development", "Algonquin College", "2018"],
 ];
 
@@ -831,7 +832,7 @@ function show(i){
   setTimeout(()=>{
     const live=p.status==="live";
     body.innerHTML=`<div class="icon">${px(p.icon)}</div>
-      <span class="status mono" style="--dot:${live?"#2fbf71":"#f5a524"}">${p.status}</span>
+      <span class="status mono" style="--dot:${live?"#2fbf71":p.status==="archived"?"#9a9a9a":"#f5a524"}">${p.status}</span>
       <h3>${p.name}</h3><div class="kind mono">${p.kind}</div>
       <p>${p.blurb}</p>
       ${p.url?`<a class="go" href="${p.url}" target="_blank" rel="noopener">${live?"open it ↗":"peek at it ↗"}</a>`:`<span class="go" style="opacity:.55;border-bottom-style:dotted">not live yet</span>`}`;
