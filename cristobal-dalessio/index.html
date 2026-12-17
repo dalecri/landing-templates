@@ -238,7 +238,7 @@ footer{padding:0 56px 40px;color:var(--mute);display:flex;justify-content:space-
   <div class="links" id="links"></div>
   <nav class="nav" id="nav">
     <a href="#home" data-s="home">Home</a>
-    <a href="#work" data-s="work">Work</a>
+    <a href="#work" data-s="work">Apps</a>
     <a href="#about" data-s="about">About</a>
     <a href="#experience" data-s="experience">Experience</a>
   </nav>
@@ -279,7 +279,7 @@ footer{padding:0 56px 40px;color:var(--mute);display:flex;justify-content:space-
   <section class="cta">
     <div class="mono" style="color:var(--mute)" id="ctaLabel"></div>
     <h2>Let's create something meaningful together.</h2>
-    <p style="font-size:18px;line-height:1.6;margin:-12px 0 30px;max-width:560px">Exploring building something new, or looking for a clear communicator to join your team?</p>
+    <p style="font-size:18px;line-height:1.6;margin:-12px 0 30px;max-width:560px">Want a small, calm web tool built for you, or a clear communicator to join your team?</p>
     <div class="btns" id="ctaBtns"></div>
     <div class="peek" id="peek"><div class="bubble" id="bubble">mrrrow?</div></div>
   </section>
@@ -315,14 +315,14 @@ footer{padding:0 56px 40px;color:var(--mute);display:flex;justify-content:space-
    ============================================================ */
 const ME = {
   name: "cristobal D'Alessio",
-  role: "Communications &<br>operations specialist",
-  bio: "Media relations at StatCan. I turn dense data into clear replies, run hotline workflows, and build small, calm web apps and tools from Quebec.",
+  role: "Builder of small,<br>calm web tools",
+  bio: "I build small, calm web apps and tools from Quebec: study apps, music makers, games and little utilities, designed and shipped end to end. On the side, media relations at StatCan.",
   email: "workwithcristobal@gmail.com",
   linkedin: "https://linkedin.com/in/cdalessio/",
   github: "https://github.com/dalecri",
   site: "https://heycristobal.com",
   timezone: "America/Toronto",   // for the little clock in the sidebar
-  openTo: "open to remote roles in comms, ops + social"
+  openTo: "open to building web tools, and remote comms + ops roles"
 };
 
 // The work showcase. "c" = accent colour, "icon" = pixel sprite name, "screen" = which fake UI to draw.
@@ -368,7 +368,7 @@ const CHARMS = [
 // Sideways-scrolling polaroids
 const STRIP = [
   { s:"neo", cap:"Neo, napping", c:"#e9e3f5" },
-  { s:"mic", cap:"media hotline", c:"#dfe9f7" },
+  { s:"mic", cap:"the day job", c:"#dfe9f7" },
   { s:"diego", cap:"Diego, yelling", c:"#f7e3d3" },
   { s:"maple", cap:"Quebec", c:"#f6dede" },
   { s:"note", cap:"Strudel loops", c:"#ebe3fb" },
@@ -382,12 +382,14 @@ const DIEGO_SAYS = ["mrrrow?", "hire my human", "they're very good", "feed me fi
 
 const ABOUT = [
   "Nice to meet you, I'm Cris!",
-  "I work in media relations at Statistics Canada, where I connect journalists with experts and shape technical answers into clear, friendly replies. Before that I ran social media, did IT support, and coached gymnastics.",
-  "I studied Public Relations at the University of Ottawa, in a joint program with an Algonquin College diploma, and Mobile App Design at Algonquin College, and these days I direct little web apps in plain language: journals, music tools, games, colouring generators, on desktop and iPad.",
+  "I build small, calm web apps and tools from Quebec, designed and shipped end to end on desktop and iPad: study apps, music makers, games, journals and little utilities that do one thing well. No account wall, no fuss, just open it and it works.",
+  "That builder streak is backed by Mobile App Design + Development at Algonquin College, plus Public Relations at the University of Ottawa in a joint program with an Algonquin College diploma. The apps above are the proof, and there are plenty more in the vault.",
+  "On the side, I work in media relations at Statistics Canada, where I connect journalists with experts and shape technical answers into clear, friendly replies. Before that I ran social media, did IT support, and coached gymnastics. That communications and operations side of me lives at <a href=\"https://heycristobal.com\">heycristobal.com</a>.",
   "Native Spanish speaker, learning French, and building the study apps as I go. Living in Quebec with my husband Tyler and four cats who run @twostorytails.",
   "Off-screen: I keep busy at home looking after the property and playing with the cats, exploring the Laurentians with Tyler, or lost in a good book. Currently reading Bad Blood, watching The Sopranos, and playing Cyberpunk 2077."
 ];
 const XP = [
+  ["Builder, web apps + tools", "heycristobal.com/vault", "now"],
   ["Media relations", "Statistics Canada", "now"],
   ["Social media", "Statistics Canada", ""],
   ["IT deployment + support", "Statistics Canada", ""],
@@ -517,7 +519,7 @@ tick(); setInterval(tick,20000);
 $("word").innerHTML=`crist<span class="o" id="wordO" title="hi, I'm Neo">${px("neo")}</span>bal`;
 const faces=["neo","cali","ramses","diego","cris"]; let fi=0;
 $("wordO").onclick=()=>{ fi=(fi+1)%faces.length; $("wordO").innerHTML=px(faces[fi]); };
-$("tag").innerHTML=`I make dense info feel calm: ${px("mic")}<b>media replies</b>, ${px("cali")}<b>social stories</b>, and ${px("floppy")}<b>small web tools</b>.`;
+$("tag").innerHTML=`I build ${px("floppy")}<b>small, calm web tools</b>: study apps, ${px("note")}<b>music makers</b>, and ${px("cali")}<b>cat-approved games</b>.`;
 
 /* ============================================================
    KEYCHAIN (tug the charms!)
