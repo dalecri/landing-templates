@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cristobal d'alessio</title>
-<meta name="claude:search" content="A personal portfolio website with a fixed sidebar, a hero of draggable pixel-art keychain charms (cats, a floppy disk, a maple leaf) above a big wordmark, a sticky scrolling showcase of web app projects in fake browser windows, a sliding polaroid strip, a contact section, an about page and an experience list. Light and dark modes. Resembles a product designer portfolio.">
+<meta name="claude:search" content="A personal portfolio website with a fixed sidebar, a hero of draggable illustrated keychain charms (a cassette, floppy disk, acrylic cat charm, plush cat, enamel pin, tassel, rubber speech bubble) above a big wordmark, a sticky scrolling showcase of web app projects in fake browser windows, a sliding polaroid strip, a contact section, an about page and an experience list. Light and dark modes. Resembles a product designer portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&family=Caveat:wght@700&family=Fredoka:wght@700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
 <!--
   ============================================================
@@ -74,7 +74,7 @@ main{margin-left:var(--sidebar)}
 
 /* ---------- HERO ---------- */
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px 56px;position:relative}
-#keychain{width:min(640px,100%);height:auto;flex:1;max-height:62vh;overflow:visible}
+#keychain{width:min(720px,100%);height:auto;flex:1;max-height:66vh;overflow:visible}
 .charm{cursor:grab}
 .charm.drag{cursor:grabbing}
 .word{font-weight:800;font-size:clamp(64px,11.5vw,190px);letter-spacing:-.06em;line-height:.9;white-space:nowrap;user-select:none}
@@ -247,7 +247,7 @@ footer{padding:0 56px 40px;color:var(--mute);display:flex;justify-content:space-
 <main>
   <!-- ======================= HERO ======================= -->
   <section class="hero" id="home">
-    <svg id="keychain" class="px" viewBox="0 0 600 400" preserveAspectRatio="xMidYMax meet" aria-label="keychain of pixel charms you can tug"></svg>
+    <svg id="keychain" viewBox="0 -12 600 440" preserveAspectRatio="xMidYMax meet" aria-label="keychain of charms you can tug"></svg>
     <div class="word" id="word"></div>
     <div class="tag" id="tag"></div>
   </section>
@@ -352,14 +352,16 @@ const PROJECTS = [
     url:"" },
 ];
 
-// Keychain trinkets. len = chain length, rest = resting angle (radians, 0 = straight down), scale = pixel size
+// Keychain charms. len = chain length, rest = resting angle (radians, 0 = straight down),
+// chain = "beads" (metal ball chain) or "cord" (fabric string). art = which drawing (see ART below)
 const CHARMS = [
-  { sprite:"diego",  len:150, rest:-0.46, scale:6 },
-  { sprite:"floppy", len:98,  rest:-0.22, scale:5 },
-  { sprite:"neo",    len:205, rest:-0.03, scale:6.5 },
-  { sprite:"maple",  len:118, rest:0.2,   scale:5 },
-  { sprite:"ramses", len:168, rest:0.32,  scale:6 },
-  { sprite:"cali",   len:132, rest:0.56,  scale:6 },
+  { art:"cassette", len:150, rest:-0.64, chain:"beads" },
+  { art:"floppy",   len:104, rest:-0.34, chain:"beads" },
+  { art:"acrylic",  len:205, rest:-0.04, chain:"beads" },
+  { art:"tassel",   len:62,  rest:0.06,  chain:"beads" },
+  { art:"badge",    len:125, rest:0.15,  chain:"beads" },
+  { art:"plush",    len:176, rest:0.42,  chain:"cord"  },
+  { art:"oui",      len:96,  rest:0.64,  chain:"beads" },
 ];
 
 // Sideways-scrolling polaroids
@@ -505,28 +507,158 @@ $("tag").innerHTML=`I make dense info feel calm: ${px("mic")}<b>media replies</b
 
 /* ============================================================
    KEYCHAIN (tug the charms!)
+   Every charm is a little vector drawing. Hang point = (0,0),
+   the drawing hangs downward from there.
    ============================================================ */
 const svg=$("keychain"), NS="http://www.w3.org/2000/svg";
-const RING={x:300,y:58,r:24};
+const RING={x:300,y:70,r:28};
 const STIFF=9000, DAMP=1.7;   // spring feel: higher STIFF = snappier, higher DAMP = settles faster
+const BEAD_GAP=7.2;           // distance between chain balls
+
+// shared materials: metal, gold, plastic shine, fuzzy plush, paper grain, soft shadow
+svg.innerHTML=`<defs>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfb"/><stop offset=".35" stop-color="#a3a3a3"/><stop offset=".55" stop-color="#efefef"/><stop offset="1" stop-color="#6f6f6f"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c2"/><stop offset=".4" stop-color="#d4a23a"/><stop offset=".6" stop-color="#fbe39a"/><stop offset="1" stop-color="#9c6f17"/></linearGradient>
+  <radialGradient id="bead" cx=".35" cy=".32" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d2d2d2"/><stop offset="1" stop-color="#626262"/></radialGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="floppyBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a74ec"/><stop offset="1" stop-color="#22399a"/></linearGradient>
+  <linearGradient id="rubber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa6cc"/><stop offset="1" stop-color="#f27aae"/></linearGradient>
+  <filter id="fuzz" x="-15%" y="-15%" width="130%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .7 0 0 0 -.28" result="sp"/>
+    <feComposite in="sp" in2="d" operator="in" result="sp2"/>
+    <feMerge><feMergeNode in="d"/><feMergeNode in="sp2"/></feMerge>
+  </filter>
+  <filter id="paper" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="9" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .1  .45 0 0 0 -.15" result="g"/>
+    <feComposite in="g" in2="SourceGraphic" operator="in" result="g2"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge>
+  </filter>
+  <filter id="drop" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="3" dy="7" stdDeviation="4.5" flood-color="#000" flood-opacity=".22"/></filter>
+</defs>`;
+
+// the drawings
+const ART={
+  // mini cassette tape (the reels spin when it swings)
+  cassette:`<g transform="translate(-48,7)">
+    <rect x="40" y="-4" width="16" height="10" rx="3" fill="#1d1d22"/>
+    <rect width="96" height="62" rx="6" fill="#26262c"/>
+    <rect x="6" y="6" width="84" height="38" rx="3" fill="#f3e9d2" filter="url(#paper)"/>
+    <rect x="6" y="6" width="84" height="5" fill="#ff7a59"/><rect x="6" y="11" width="84" height="2.5" fill="#ffc857"/>
+    <text x="11" y="21.5" font-family="Caveat,cursive" font-weight="700" font-size="9.5" fill="#2b2b2b">twostory mix vol.4</text>
+    <rect x="24" y="24" width="48" height="15" rx="7.5" fill="#141418"/>
+    <rect x="44" y="27" width="8" height="9" fill="#5a3b2a" opacity=".8"/>
+    <g data-spin data-cx="35" data-cy="31.5"><circle cx="35" cy="31.5" r="5.5" fill="#ececec"/><circle cx="35" cy="31.5" r="2.6" fill="none" stroke="#141418" stroke-width="1.8" stroke-dasharray="1.3 1.4"/></g>
+    <g data-spin data-cx="61" data-cy="31.5"><circle cx="61" cy="31.5" r="5.5" fill="#ececec"/><circle cx="61" cy="31.5" r="2.6" fill="none" stroke="#141418" stroke-width="1.8" stroke-dasharray="1.3 1.4"/></g>
+    <path d="M18 62 L23 49 H73 L78 62Z" fill="#1c1c21"/>
+    <circle cx="33" cy="56" r="2" fill="#0d0d10"/><circle cx="63" cy="56" r="2" fill="#0d0d10"/>
+    <circle cx="5" cy="5" r="1.6" fill="#888"/><circle cx="91" cy="5" r="1.6" fill="#888"/><circle cx="5" cy="57" r="1.6" fill="#888"/><circle cx="91" cy="57" r="1.6" fill="#888"/>
+    <rect width="96" height="62" rx="6" fill="url(#sheen)"/>
+  </g>`,
+  // floppy disk with a handwritten label
+  floppy:`<g transform="translate(-35,6)">
+    <path d="M4 0 H63 L70 7 V66 Q70 70 66 70 H4 Q0 70 0 66 V4 Q0 0 4 0Z" fill="url(#floppyBlue)"/>
+    <rect x="17" y="0" width="36" height="23" fill="url(#metal)"/><rect x="38" y="4" width="9" height="15" rx="1" fill="#2b2f3a"/>
+    <rect x="8" y="31" width="54" height="35" rx="2" fill="#fbfaf4" filter="url(#paper)"/>
+    <rect x="8" y="31" width="54" height="4" fill="#ff5b2e"/>
+    <rect x="12" y="47" width="46" height=".7" fill="#a9bbe6"/><rect x="12" y="55" width="46" height=".7" fill="#a9bbe6"/><rect x="12" y="63" width="46" height=".7" fill="#a9bbe6"/>
+    <text x="13" y="46" font-family="Caveat,cursive" font-weight="700" font-size="10" fill="#22399a">portfolio_v9</text>
+    <text x="13" y="54" font-family="Caveat,cursive" font-weight="700" font-size="8" fill="#22399a">final final</text>
+    <rect x="62" y="60" width="5" height="6" fill="#1a2c78"/>
+    <path d="M4 0 H63 L70 7 V66 Q70 70 66 70 H4 Q0 70 0 66 V4 Q0 0 4 0Z" fill="url(#sheen)"/>
+  </g>`,
+  // glossy acrylic charm with pixel Neo inside
+  acrylic:()=>`<g transform="translate(-40,0)">
+    <rect x="34" y="4" width="12" height="16" rx="6" fill="#efe7ff" stroke="#fff" stroke-width="3.5"/>
+    <path d="M10 34 L8 6 L30 19 Q40 16 50 19 L72 6 L70 34 Q80 57 66 72 Q52 85 40 85 Q28 85 14 72 Q0 57 10 34Z" fill="#ede4ff" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M10 34 L8 6 L30 19 Q40 16 50 19 L72 6 L70 34 Q80 57 66 72 Q52 85 40 85 Q28 85 14 72 Q0 57 10 34Z" fill="none" stroke="#9a86c9" stroke-opacity=".35" stroke-width="1"/>
+    <path d="M62 30 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#ffd166"/><path d="M15 62 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4z" fill="#ff9ec4"/>
+    <g transform="translate(17,30) scale(3.8)">${rects("neo").svg}</g>
+    <path d="M14 30 Q22 14 36 22 L18 56 Q10 44 14 30Z" fill="#fff" opacity=".5"/>
+    <path d="M60 64 Q66 58 67 50" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".7"/>
+  </g>`,
+  // fabric tassel
+  tassel:()=>{let t="";for(let i=0;i<17;i++){const x0=-4.5+i*.56,x1=-12+i*1.5,cols=["#e8613c","#f07a4f","#c9472a"];t+=`<path d="M${x0} 22 Q${x0*.9} 40 ${x1} ${58+(i%3)*2}" stroke="${cols[i%3]}" stroke-width="1.7" stroke-linecap="round" fill="none"/>`}
+    return `<g>${t}<rect x="-6.5" y="4" width="13" height="14" rx="4" fill="url(#gold)"/><rect x="-7" y="19" width="14" height="5" rx="2" fill="#b3401f"/><rect x="-7" y="20" width="14" height="1.2" fill="#ffd8b0" opacity=".6"/></g>`},
+  // gold + enamel souvenir pin
+  badge:`<g transform="translate(0,42)">
+    <defs><path id="bTop" d="M-25 0 A25 25 0 0 1 25 0"/><path id="bBot" d="M-30.5 0 A30.5 30.5 0 0 0 30.5 0"/><clipPath id="bClip"><circle r="22.5"/></clipPath></defs>
+    <circle r="35" fill="url(#gold)"/><circle r="32" fill="#1d3f73"/>
+    <text font-family="Schibsted Grotesk,sans-serif" font-size="7.5" font-weight="800" letter-spacing="1.6" fill="#fff"><textPath href="#bTop" startOffset="50%" text-anchor="middle">LABELLE · QC</textPath></text>
+    <text font-family="Schibsted Grotesk,sans-serif" font-size="6" font-weight="800" letter-spacing="1.4" fill="#ffd166"><textPath href="#bBot" startOffset="50%" text-anchor="middle">LAURENTIDES</textPath></text>
+    <circle r="24" fill="url(#gold)"/>
+    <g clip-path="url(#bClip)">
+      <rect x="-25" y="-25" width="50" height="50" fill="#ffd9a8"/>
+      <circle cx="9" cy="-6" r="6" fill="#ff8a4c" stroke="#d4a23a" stroke-width="1"/>
+      <path d="M-25 8 L-12 -8 L-4 1 L6 -10 L25 8Z" fill="#5b7f6b" stroke="#d4a23a" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M-25 12 L-16 4 L-8 9 L2 1 L14 9 L25 4 V14 H-25Z" fill="#2f5246" stroke="#d4a23a" stroke-width="1.2" stroke-linejoin="round"/>
+      <rect x="-25" y="13" width="50" height="14" fill="#4fa3c7" stroke="#d4a23a" stroke-width="1.2"/>
+      <path d="M-14 18 H-4 M3 21 H12" stroke="#bfe6f5" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <ellipse cx="-13" cy="-18" rx="13" ry="4.5" transform="rotate(-35 -13 -18)" fill="#fff" opacity=".45"/>
+    <rect x="-4" y="-39" width="8" height="6" rx="2" fill="url(#gold)"/>
+  </g>`,
+  // fuzzy plush cat (spotty, a bit Ramses)
+  plush:`<g transform="translate(-42,0)">
+    <path d="M42 -2 V9" stroke="#e86a4a" stroke-width="3" stroke-linecap="round"/>
+    <g filter="url(#fuzz)">
+      <path d="M12 26 L9 2 L33 14Z" fill="#dcae5f"/><path d="M72 26 L75 2 L51 14Z" fill="#dcae5f"/>
+      <ellipse cx="42" cy="40" rx="40" ry="31" fill="#e9c27a"/>
+      <ellipse cx="22" cy="26" rx="5" ry="3.5" fill="#a8732f" opacity=".75"/><ellipse cx="60" cy="24" rx="4" ry="3" fill="#a8732f" opacity=".75"/>
+      <ellipse cx="14" cy="50" rx="4" ry="3" fill="#a8732f" opacity=".7"/><ellipse cx="70" cy="52" rx="5" ry="3.5" fill="#a8732f" opacity=".7"/>
+      <ellipse cx="42" cy="62" rx="6" ry="3" fill="#a8732f" opacity=".6"/>
+    </g>
+    <path d="M14 21 L13 8 L26 15Z" fill="#f4a7a0"/><path d="M70 21 L71 8 L58 15Z" fill="#f4a7a0"/>
+    <ellipse cx="42" cy="40" rx="36" ry="27" fill="none" stroke="#b5823d" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
+    <ellipse cx="30" cy="40" rx="3.4" ry="4.2" fill="#2a1d12"/><ellipse cx="54" cy="40" rx="3.4" ry="4.2" fill="#2a1d12"/>
+    <circle cx="31.2" cy="38.6" r="1.2" fill="#fff"/><circle cx="55.2" cy="38.6" r="1.2" fill="#fff"/>
+    <path d="M39 46 Q42 49 45 46" stroke="#2a1d12" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <circle cx="22" cy="48" r="4" fill="#ff8f8f" opacity=".45"/><circle cx="62" cy="48" r="4" fill="#ff8f8f" opacity=".45"/>
+    <g transform="rotate(14 76 52)"><rect x="72" y="46" width="11" height="15" rx="1" fill="#fff"/><path d="M77.5 57 l-2.5 -2.5 a1.5 1.5 0 0 1 2.5 -2 a1.5 1.5 0 0 1 2.5 2z" fill="#ff5b2e"/></g>
+  </g>`,
+  // squishy rubber speech bubble (French practice!)
+  oui:`<g transform="translate(-37,6)">
+    <path d="M20 0 H54 Q74 0 74 22 Q74 44 54 44 H28 L14 57 L17 43 Q0 39 0 22 Q0 0 20 0Z" fill="url(#rubber)" stroke="#dc5f97" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M18 6 Q10 8 7 17" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/>
+    <text x="38" y="31" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#c94c84">oui!</text>
+    <text x="37" y="29.5" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#fff">oui!</text>
+  </g>`,
+};
+
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||svg).appendChild(e);return e}
+const scene=el("g",{filter:"url(#drop)"});
 
-// clasp + ring
-el("rect",{x:291,y:-30,width:18,height:40,rx:7,fill:"none",stroke:"#9a9a9a","stroke-width":4});
-el("rect",{x:296,y:4,width:8,height:12,fill:"#9a9a9a"});
-el("circle",{cx:RING.x,cy:RING.y,r:RING.r,fill:"none",stroke:"#a9a9a9","stroke-width":6});
-el("circle",{cx:RING.x,cy:RING.y,r:RING.r,fill:"none",stroke:"#e4e4e4","stroke-width":1.5,"stroke-dasharray":"22 120"});
+// lobster clasp + split key ring
+scene.insertAdjacentHTML("beforeend",`
+  <circle cx="300" cy="-2" r="6.5" fill="none" stroke="url(#metal)" stroke-width="3.2"/>
+  <rect x="296" y="4" width="8" height="6" rx="1.5" fill="url(#metal)"/>
+  <path d="M300 9 C284 13 282 34 293 44 L307 44 C318 34 316 13 300 9Z" fill="url(#metal)" stroke="#7d7d7d" stroke-width=".8"/>
+  <path d="M296 17 Q291 28 296 39" stroke="#6a6a6a" stroke-width="1.1" fill="none"/>
+  <rect x="306" y="22" width="5.5" height="8" rx="1.5" fill="#c4c4c4" stroke="#7d7d7d" stroke-width=".6"/>
+  <circle cx="${RING.x}" cy="${RING.y}" r="${RING.r}" fill="none" stroke="url(#metal)" stroke-width="5"/>
+  <circle cx="${RING.x}" cy="${RING.y}" r="${RING.r-3.6}" fill="none" stroke="url(#metal)" stroke-width="2.6"/>
+  <path d="M${RING.x-20} ${RING.y-19} A28 28 0 0 1 ${RING.x+6} ${RING.y-27.5}" stroke="#fff" stroke-width="1.4" fill="none" opacity=".8"/>`);
 
-const chainLayer=el("g",{}), charmLayer=el("g",{});
+const chainLayer=el("g",{},scene), charmLayer=el("g",{},scene);
 const charms=CHARMS.map((c,i)=>{
-  const r=rects(c.sprite);
-  const ax=RING.x+(i-(CHARMS.length-1)/2)*4, ay=RING.y+RING.r-2;
-  const chain=el("line",{stroke:"#b4b4b4","stroke-width":4,"stroke-linecap":"round","stroke-dasharray":"0 7"},chainLayer);
-  const g=el("g",{class:"charm","data-i":i},charmLayer);
-  el("circle",{cx:0,cy:0,r:5,fill:"none",stroke:"#a9a9a9","stroke-width":2.5},g);
-  const art=el("g",{transform:`translate(${-r.w*c.scale/2},4) scale(${c.scale})`},g);
-  art.innerHTML=r.svg;
-  return {...c, ax, ay, th:c.rest+(Math.random()-.5)*.6, v:0, g, chain, w:r.w*c.scale, h:r.h*c.scale, drag:false};
+  const a=(i-(CHARMS.length-1)/2)*0.13;
+  const ax=RING.x+Math.sin(a)*(RING.r-1), ay=RING.y+Math.cos(a)*(RING.r-1);
+  const o={...c, ax, ay, th:c.rest+(Math.random()-.5)*.7, v:0, spin:0, drag:false, beads:[]};
+  if(c.chain==="cord"){
+    o.cord=el("path",{fill:"none",stroke:"#e86a4a","stroke-width":3.2,"stroke-linecap":"round"},chainLayer);
+    o.twist=el("path",{fill:"none",stroke:"#fff","stroke-opacity":.45,"stroke-width":1.4,"stroke-dasharray":"2 3"},chainLayer);
+  }else{
+    const n=Math.ceil(c.len/BEAD_GAP)+1;
+    for(let k=0;k<n;k++) o.beads.push(el("circle",{r:2.9,fill:"url(#bead)"},chainLayer));
+  }
+  o.g=el("g",{class:"charm","data-i":i},charmLayer);
+  const art=typeof ART[c.art]==="function"?ART[c.art]():ART[c.art];
+  o.g.innerHTML=art+`<circle cx="0" cy="0" r="5" fill="none" stroke="url(#metal)" stroke-width="2.3"/>`;
+  o.spinners=[...o.g.querySelectorAll("[data-spin]")];
+  try{const b=o.g.getBBox(); o.h=b.y+b.height}catch(e){o.h=60}
+  return o;
 });
 
 function svgPoint(e){
@@ -536,8 +668,7 @@ function svgPoint(e){
 let held=null, lastP=null, lastT=0;
 charms.forEach(c=>{
   c.g.addEventListener("pointerdown",e=>{
-    held=c; c.drag=true; c.g.classList.add("drag");
-    c.lastTh=c.th; c.lastT=performance.now();
+    held=c; c.drag=true; c.g.classList.add("drag"); c.lastT=performance.now();
     try{svg.setPointerCapture(e.pointerId)}catch(_){}
     e.preventDefault();
   });
@@ -553,7 +684,7 @@ svg.addEventListener("pointermove",e=>{
     // brushing past the charms nudges them
     const dt=Math.max(.008,(now-lastT)/1000), vx=(p.x-lastP.x)/dt;
     charms.forEach(c=>{
-      const cx=c.ax+Math.sin(c.th)*(c.len+c.h/2), cy=c.ay+Math.cos(c.th)*(c.len+c.h/2);
+      const r=c.len+c.h/2, cx=c.ax+Math.sin(c.th)*r, cy=c.ay+Math.cos(c.th)*r;
       const d=Math.hypot(p.x-cx,p.y-cy);
       if(d<70) c.v+=vx*0.00022*(1-d/70);
     });
@@ -574,9 +705,24 @@ function frame(t){
       c.v+=a*dt; c.th+=c.v*dt;
     }
     const x=c.ax+Math.sin(c.th)*c.len, y=c.ay+Math.cos(c.th)*c.len;
-    c.chain.setAttribute("x1",c.ax); c.chain.setAttribute("y1",c.ay);
-    c.chain.setAttribute("x2",x); c.chain.setAttribute("y2",y);
+    // the chain bows a little opposite to the swing, like a real one
+    const bend=Math.max(-22,Math.min(22,-c.v*5));
+    const mx=(c.ax+x)/2, my=(c.ay+y)/2, nx=Math.cos(c.th), ny=-Math.sin(c.th);
+    const qx=mx+nx*bend, qy=my+ny*bend;
+    if(c.cord){
+      const d=`M${c.ax} ${c.ay} Q${qx} ${qy} ${x} ${y}`;
+      c.cord.setAttribute("d",d); c.twist.setAttribute("d",d);
+    }else{
+      const n=c.beads.length-1;
+      c.beads.forEach((b,k)=>{const s=k/n, u=1-s;
+        b.setAttribute("cx",u*u*c.ax+2*u*s*qx+s*s*x);
+        b.setAttribute("cy",u*u*c.ay+2*u*s*qy+s*s*y);});
+    }
     c.g.setAttribute("transform",`translate(${x},${y}) rotate(${-c.th*180/Math.PI})`);
+    if(c.spinners.length){
+      c.spin+=c.v*dt*260;
+      c.spinners.forEach(s=>s.setAttribute("transform",`rotate(${c.spin} ${s.dataset.cx} ${s.dataset.cy})`));
+    }
   });
   requestAnimationFrame(frame);
 }
