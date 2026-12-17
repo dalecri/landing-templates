@@ -290,7 +290,7 @@ footer{padding:0 56px 40px;color:var(--mute);display:flex;justify-content:space-
     <h2>About me</h2>
     <div class="ab">
       <div class="pics">
-        <div class="pic a"><div id="land" style="width:100%;height:100%"></div><div class="cap">Labelle, QC</div></div>
+        <div class="pic a"><div id="land" style="width:100%;height:100%"></div><div class="cap">Quebec</div></div>
         <div class="pic b"><div id="neoPic" style="width:100%;height:100%;background:#e9e3f5;display:grid;place-items:center"></div><div class="cap">Neo, on duty</div></div>
       </div>
       <div class="abtxt" id="aboutText"></div>
@@ -316,7 +316,7 @@ footer{padding:0 56px 40px;color:var(--mute);display:flex;justify-content:space-
 const ME = {
   name: "cristobal d'alessio",
   role: "Communications &<br>operations specialist",
-  bio: "Media relations at Statistics Canada. I turn dense data into clear replies, run hotline workflows, and build small, calm web apps and music tools from Labelle, Quebec.",
+  bio: "Media relations at Statistics Canada. I turn dense data into clear replies, run hotline workflows, and build small, calm web apps and music tools from Quebec.",
   email: "workwithcristobal@gmail.com",
   linkedin: "https://linkedin.com/in/cdalessio/",
   github: "https://github.com/dalecri",
@@ -370,7 +370,7 @@ const STRIP = [
   { s:"neo", cap:"Neo, napping", c:"#e9e3f5" },
   { s:"mic", cap:"media hotline", c:"#dfe9f7" },
   { s:"diego", cap:"Diego, yelling", c:"#f7e3d3" },
-  { s:"maple", cap:"Labelle, QC", c:"#f6dede" },
+  { s:"maple", cap:"Quebec", c:"#f6dede" },
   { s:"note", cap:"Strudel loops", c:"#ebe3fb" },
   { s:"ramses", cap:"Ramses, investigating", c:"#f4ecd2" },
   { s:"pencil", cap:"français, en cours", c:"#e1e8f5" },
@@ -384,7 +384,7 @@ const ABOUT = [
   "Nice to meet you, I'm Cris!",
   "I work in media relations at Statistics Canada, where I connect journalists with experts and shape technical answers into clear, friendly replies. Before that I ran social media, did IT support, and coached gymnastics.",
   "I studied Public Relations at the University of Ottawa, in a joint program with an Algonquin College diploma, and Mobile App Design at Algonquin College, and these days I direct little web apps in plain language: journals, music tools, games, colouring generators, on desktop and iPad.",
-  "Native Spanish speaker, learning French, and building the study apps as I go. Living in Labelle with my husband Tyler and four cats who run @twostorytails.",
+  "Native Spanish speaker, learning French, and building the study apps as I go. Living in Quebec with my husband Tyler and four cats who run @twostorytails.",
   "Off-screen: I keep busy at home looking after the property and playing with the cats, exploring the Laurentians with Tyler, or lost in a good book. Currently reading Bad Blood, watching The Sopranos, and playing Cyberpunk 2077."
 ];
 const XP = [
@@ -503,8 +503,8 @@ let saved=null; try{saved=localStorage.getItem("cris-theme")}catch(e){}
 setTheme(saved||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
 $("toggle").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
 function tick(){
-  try{$("clock").textContent="Labelle "+new Intl.DateTimeFormat("en-CA",{timeZone:ME.timezone,hour:"numeric",minute:"2-digit"}).format(new Date())}
-  catch(e){$("clock").textContent="Labelle, QC"}
+  try{$("clock").textContent="Quebec "+new Intl.DateTimeFormat("en-CA",{timeZone:ME.timezone,hour:"numeric",minute:"2-digit"}).format(new Date())}
+  catch(e){$("clock").textContent="Quebec"}
 }
 tick(); setInterval(tick,20000);
 
@@ -596,7 +596,7 @@ const ART={
   badge:`<g transform="translate(0,42)">
     <defs><path id="bTop" d="M-25 0 A25 25 0 0 1 25 0"/><path id="bBot" d="M-30.5 0 A30.5 30.5 0 0 0 30.5 0"/><clipPath id="bClip"><circle r="22.5"/></clipPath></defs>
     <circle r="35" fill="url(#gold)"/><circle r="32" fill="#1d3f73"/>
-    <text font-family="Schibsted Grotesk,sans-serif" font-size="7.5" font-weight="800" letter-spacing="1.6" fill="#fff"><textPath href="#bTop" startOffset="50%" text-anchor="middle">LABELLE · QC</textPath></text>
+    <text font-family="Schibsted Grotesk,sans-serif" font-size="7.5" font-weight="800" letter-spacing="1.6" fill="#fff"><textPath href="#bTop" startOffset="50%" text-anchor="middle">QUEBEC</textPath></text>
     <text font-family="Schibsted Grotesk,sans-serif" font-size="6" font-weight="800" letter-spacing="1.4" fill="#ffd166"><textPath href="#bBot" startOffset="50%" text-anchor="middle">LAURENTIDES</textPath></text>
     <circle r="24" fill="url(#gold)"/>
     <g clip-path="url(#bClip)">
@@ -815,7 +815,7 @@ function chromo(){
   return s+"</svg>";
 }
 const SCREENS={
-  folders:()=>`<div class="m m-folders">${[["Cats","#f5c84c"],["Recipes","#f2a28a"],["Labelle","#9fc7a2"],["Ideas","#b9b0f0"],["Receipts","#e8dccb"],["Music","#8ec5f2"]].map(([n,c])=>`<div class="fold" style="--c:${c}">${n}</div>`).join("")}</div>`,
+  folders:()=>`<div class="m m-folders">${[["Cats","#f5c84c"],["Recipes","#f2a28a"],["Quebec","#9fc7a2"],["Ideas","#b9b0f0"],["Receipts","#e8dccb"],["Music","#8ec5f2"]].map(([n,c])=>`<div class="fold" style="--c:${c}">${n}</div>`).join("")}</div>`,
   journal:()=>`<div class="m m-journal"><div class="page"><div class="lf">${px("leaf")}</div><div class="d">Dec 17</div>${[88,72,94,60,80,45].map(w=>`<div class="ln" style="width:${w}%"></div>`).join("")}</div></div>`,
   grid:()=>{const rows=[["kick","#b37bff","1000100010001000"],["snare","#ff6fae","0000100000001001"],["hat","#5ce1e6","1010101010111010"],["bass","#ffd166","1001001000100100"]];
     return `<div class="m m-grid"><div class="head"></div>${rows.map(([n,c,p])=>`<div class="row" style="--c:${c}"><span>${n}</span>${[...p].map(b=>`<b class="${b==="1"?"l":""}"></b>`).join("")}</div>`).join("")}</div>`},
