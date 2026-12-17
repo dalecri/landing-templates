@@ -352,7 +352,7 @@ const PROJECTS = [
     url:"" },
 ];
 
-// Keychain charms. len = chain length, rest = resting angle (radians, 0 = straight down),
+// Keychain charms. len = chain length, rest = angle it drops in from (radians, 0 = straight down),
 // chain = "beads" (metal ball chain) or "cord" (fabric string). art = which drawing (see ART below)
 const CHARMS = [
   { art:"cassette", len:150, rest:-0.64, chain:"beads" },
@@ -512,7 +512,6 @@ $("tag").innerHTML=`I make dense info feel calm: ${px("mic")}<b>media replies</b
    ============================================================ */
 const svg=$("keychain"), NS="http://www.w3.org/2000/svg";
 const RING={x:300,y:70,r:28};
-const STIFF=9000, DAMP=1.7;   // spring feel: higher STIFF = snappier, higher DAMP = settles faster
 const BEAD_GAP=7.2;           // distance between chain balls
 
 // shared materials: metal, gold, plastic shine, fuzzy plush, paper grain, soft shadow
@@ -642,87 +641,143 @@ scene.insertAdjacentHTML("beforeend",`
   <path d="M${RING.x-20} ${RING.y-19} A28 28 0 0 1 ${RING.x+6} ${RING.y-27.5}" stroke="#fff" stroke-width="1.4" fill="none" opacity=".8"/>`);
 
 const chainLayer=el("g",{},scene), charmLayer=el("g",{},scene);
+
+/* ---- real rope physics (Verlet): every chain ball is a little weight,
+   links can go slack but never stretch, charms swing on their own hinge
+   and bump into each other ---- */
+const GRAVITY=1500;     // pull down (px/s²). higher = heavier feel
+const AIR=0.993;        // 1 = never stops swinging, lower = settles faster
+const BREEZE=40;        // idle wind on the charms, 0 = perfectly still
+const ITER=16;          // solver passes; higher = stiffer links
+const pt=(x,y,im)=>({x,y,px:x,py:y,im});
+
 const charms=CHARMS.map((c,i)=>{
   const a=(i-(CHARMS.length-1)/2)*0.13;
   const ax=RING.x+Math.sin(a)*(RING.r-1), ay=RING.y+Math.cos(a)*(RING.r-1);
-  const o={...c, ax, ay, th:c.rest+(Math.random()-.5)*.7, v:0, spin:0, drag:false, beads:[]};
-  if(c.chain==="cord"){
-    o.cord=el("path",{fill:"none",stroke:"#e86a4a","stroke-width":3.2,"stroke-linecap":"round"},chainLayer);
-    o.twist=el("path",{fill:"none",stroke:"#fff","stroke-opacity":.45,"stroke-width":1.4,"stroke-dasharray":"2 3"},chainLayer);
-  }else{
-    const n=Math.ceil(c.len/BEAD_GAP)+1;
-    for(let k=0;k<n;k++) o.beads.push(el("circle",{r:2.9,fill:"url(#bead)"},chainLayer));
-  }
+  const o={...c, i, pts:[], beads:[], spin:0, lastPhi:0};
+  // the drawing
   o.g=el("g",{class:"charm","data-i":i},charmLayer);
   const art=typeof ART[c.art]==="function"?ART[c.art]():ART[c.art];
   o.g.innerHTML=art+`<circle cx="0" cy="0" r="5" fill="none" stroke="url(#metal)" stroke-width="2.3"/>`;
   o.spinners=[...o.g.querySelectorAll("[data-spin]")];
-  try{const b=o.g.getBBox(); o.h=b.y+b.height}catch(e){o.h=60}
+  let b={x:-30,y:0,width:60,height:60}; try{b=o.g.getBBox()}catch(e){}
+  const cx=b.x+b.width/2, cy=b.y+b.height/2;
+  o.arm=Math.hypot(cx,cy); o.off=Math.atan2(cx,cy); o.r=Math.min(b.width,b.height)*.3;
+  // the chain: start fanned out (rest = starting angle) so they drop in and settle
+  const n=Math.max(2,Math.round(c.len/BEAD_GAP)), dir=[Math.sin(c.rest),Math.cos(c.rest)];
+  for(let k=0;k<=n;k++) o.pts.push(pt(ax+dir[0]*k*BEAD_GAP, ay+dir[1]*k*BEAD_GAP, k===0?0:1));
+  const end=o.pts[n];
+  o.hang=end;
+  o.body=pt(end.x+dir[0]*o.arm, end.y+dir[1]*o.arm, .15);   // charm's centre of weight
+  if(c.chain==="cord"){
+    o.cord=el("path",{fill:"none",stroke:"#e86a4a","stroke-width":3.2,"stroke-linecap":"round","stroke-linejoin":"round"},chainLayer);
+    o.twist=el("path",{fill:"none",stroke:"#fff","stroke-opacity":.45,"stroke-width":1.4,"stroke-dasharray":"2 3"},chainLayer);
+  }else{
+    o.pts.forEach(()=>o.beads.push(el("circle",{r:2.9,fill:"url(#bead)"},chainLayer)));
+  }
   return o;
 });
 
+function link(a,b,len,rope){
+  const dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy)||.0001;
+  if(rope && d<=len) return;                 // slack chain: only pulls, never pushes
+  const w=a.im+b.im; if(!w) return;
+  const k=(d-len)/d;
+  a.x+=dx*k*a.im/w; a.y+=dy*k*a.im/w;
+  b.x-=dx*k*b.im/w; b.y-=dy*k*b.im/w;
+}
+function step(dt,t){
+  const all=[];
+  charms.forEach(c=>{all.push(...c.pts.slice(1),c.body)});
+  charms.forEach((c,i)=>{
+    const wind=Math.sin(t*.7+i*1.7)*BREEZE+Math.sin(t*1.9+i)*BREEZE*.4;
+    [...c.pts,c.body].forEach(p=>{
+      if(!p.im) return;
+      const vx=(p.x-p.px)*AIR, vy=(p.y-p.py)*AIR;
+      p.px=p.x; p.py=p.y;
+      p.x+=vx+(p===c.body?wind:wind*.2)*dt*dt;
+      p.y+=vy+GRAVITY*dt*dt;
+    });
+  });
+  for(let it=0;it<ITER;it++){
+    charms.forEach(c=>{
+      for(let k=1;k<c.pts.length;k++) link(c.pts[k-1],c.pts[k],BEAD_GAP,true);
+      link(c.hang,c.body,c.arm,false);       // charm is rigid around its hinge
+    });
+    // charms bump each other instead of overlapping
+    for(let i=0;i<charms.length;i++)for(let j=i+1;j<charms.length;j++){
+      const A=charms[i].body, B=charms[j].body, m=charms[i].r+charms[j].r;
+      const dx=B.x-A.x, dy=B.y-A.y, d=Math.hypot(dx,dy)||.001;
+      if(d<m){const w=A.im+B.im; if(!w) continue; const k=(d-m)/d*.5;
+        A.x+=dx*k*A.im/w*2; A.y+=dy*k*A.im/w*2; B.x-=dx*k*B.im/w*2; B.y-=dy*k*B.im/w*2;}
+    }
+  }
+}
+
+/* ---- grab, toss and brush ---- */
 function svgPoint(e){
   const p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY;
   return p.matrixTransform(svg.getScreenCTM().inverse());
 }
-let held=null, lastP=null, lastT=0;
+let held=null, lastP=null;
 charms.forEach(c=>{
   c.g.addEventListener("pointerdown",e=>{
-    held=c; c.drag=true; c.g.classList.add("drag"); c.lastT=performance.now();
+    held=c; c.g.classList.add("drag");
+    c.body.im=0;
+    const p=svgPoint(e); c.grab={x:c.body.x-p.x, y:c.body.y-p.y};
     try{svg.setPointerCapture(e.pointerId)}catch(_){}
     e.preventDefault();
   });
   c.g.addEventListener("touchstart",e=>e.preventDefault(),{passive:false}); // stop iPad scrolling while tugging
 });
 svg.addEventListener("pointermove",e=>{
-  const p=svgPoint(e), now=performance.now();
+  const p=svgPoint(e);
   if(held){
-    const th=Math.atan2(p.x-held.ax, p.y-held.ay);
-    const dt=Math.max(.008,(now-held.lastT)/1000);
-    held.v=(th-held.th)/dt; held.th=th; held.lastT=now;
+    const b=held.body; b.px=b.x; b.py=b.y;
+    b.x=p.x+held.grab.x; b.y=p.y+held.grab.y;
   }else if(lastP){
-    // brushing past the charms nudges them
-    const dt=Math.max(.008,(now-lastT)/1000), vx=(p.x-lastP.x)/dt;
+    const dx=p.x-lastP.x, dy=p.y-lastP.y;
     charms.forEach(c=>{
-      const r=c.len+c.h/2, cx=c.ax+Math.sin(c.th)*r, cy=c.ay+Math.cos(c.th)*r;
-      const d=Math.hypot(p.x-cx,p.y-cy);
-      if(d<70) c.v+=vx*0.00022*(1-d/70);
+      const d=Math.hypot(p.x-c.body.x,p.y-c.body.y);
+      if(d<c.r+30){const f=.35*(1-d/(c.r+30)); c.body.px-=dx*f; c.body.py-=dy*f*.5;}
     });
   }
-  lastP=p; lastT=now;
+  lastP=p;
 });
-function release(){ if(held){ held.v=Math.max(-14,Math.min(14,held.v)); held.drag=false; held.g.classList.remove("drag"); held=null; } }
+function release(){
+  if(!held) return;
+  const b=held.body; b.im=.15;
+  // keep the throw, but not too wild
+  let vx=(b.x-b.px)*.5, vy=(b.y-b.py)*.5, s=Math.hypot(vx,vy);
+  if(s>18){vx*=18/s; vy*=18/s}
+  b.px=b.x-vx; b.py=b.y-vy;
+  held.g.classList.remove("drag"); held=null;
+}
 svg.addEventListener("pointerup",release); svg.addEventListener("pointercancel",release);
 svg.addEventListener("pointerleave",()=>{lastP=null});
 
-let prevT=performance.now();
+/* ---- draw ---- */
+const H=1/120; let acc=0, prevT=performance.now();
 function frame(t){
-  const dt=Math.min(.033,(t-prevT)/1000); prevT=t;
-  charms.forEach((c,i)=>{
-    if(!c.drag){
-      const sway=Math.sin(t/1000*.8+i*1.7)*.35;   // gentle idle breeze
-      const a=-(STIFF/c.len)*(c.th-c.rest)-DAMP*c.v+sway;
-      c.v+=a*dt; c.th+=c.v*dt;
-    }
-    const x=c.ax+Math.sin(c.th)*c.len, y=c.ay+Math.cos(c.th)*c.len;
-    // the chain bows a little opposite to the swing, like a real one
-    const bend=Math.max(-22,Math.min(22,-c.v*5));
-    const mx=(c.ax+x)/2, my=(c.ay+y)/2, nx=Math.cos(c.th), ny=-Math.sin(c.th);
-    const qx=mx+nx*bend, qy=my+ny*bend;
+  acc+=Math.min(.05,(t-prevT)/1000); prevT=t;
+  while(acc>=H){ step(H,t/1000); acc-=H; }
+  charms.forEach(c=>{
     if(c.cord){
-      const d=`M${c.ax} ${c.ay} Q${qx} ${qy} ${x} ${y}`;
+      const P=c.pts; let d=`M${P[0].x} ${P[0].y}`;
+      for(let k=1;k<P.length-1;k++){const mx=(P[k].x+P[k+1].x)/2, my=(P[k].y+P[k+1].y)/2; d+=` Q${P[k].x} ${P[k].y} ${mx} ${my}`}
+      d+=` L${P[P.length-1].x} ${P[P.length-1].y}`;
       c.cord.setAttribute("d",d); c.twist.setAttribute("d",d);
     }else{
-      const n=c.beads.length-1;
-      c.beads.forEach((b,k)=>{const s=k/n, u=1-s;
-        b.setAttribute("cx",u*u*c.ax+2*u*s*qx+s*s*x);
-        b.setAttribute("cy",u*u*c.ay+2*u*s*qy+s*s*y);});
+      c.beads.forEach((b,k)=>{b.setAttribute("cx",c.pts[k].x); b.setAttribute("cy",c.pts[k].y)});
     }
-    c.g.setAttribute("transform",`translate(${x},${y}) rotate(${-c.th*180/Math.PI})`);
+    const phi=Math.atan2(c.body.x-c.hang.x, c.body.y-c.hang.y)-c.off;
+    c.g.setAttribute("transform",`translate(${c.hang.x},${c.hang.y}) rotate(${-phi*180/Math.PI})`);
     if(c.spinners.length){
-      c.spin+=c.v*dt*260;
+      let dphi=phi-c.lastPhi; if(dphi>Math.PI)dphi-=2*Math.PI; if(dphi<-Math.PI)dphi+=2*Math.PI;
+      c.spin+=dphi*-900+ (c.hang.x-(c.lastX??c.hang.x))*4; c.lastX=c.hang.x;
       c.spinners.forEach(s=>s.setAttribute("transform",`rotate(${c.spin} ${s.dataset.cx} ${s.dataset.cy})`));
     }
+    c.lastPhi=phi;
   });
   requestAnimationFrame(frame);
 }
