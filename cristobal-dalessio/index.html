@@ -328,28 +328,28 @@ const ME = {
 const PROJECTS = [
   { name:"Pocketful", kind:"web app · design + build", status:"live", icon:"folder", c:"#f5c84c", screen:"folders",
     blurb:"Little folders for photos and notes. Drop stuff in, find it later, no account needed.",
-    url:"https://heycristobal.com/tools/little-folders" },
+    url:"https://heycristobal.com/tools/little-folders/" },
   { name:"Softleaf Journal", kind:"web app · design + build", status:"live", icon:"leaf", c:"#6f9a4f", screen:"journal",
     blurb:"A soft paper journal that lives in your browser and keeps everything on your device.",
-    url:"https://heycristobal.com" },
+    url:"https://heycristobal.com/tools/archive/softleaf-journal.html" },
   { name:"HYPERGRID", kind:"music app · design + build", status:"in progress", icon:"note", c:"#b37bff", screen:"grid",
     blurb:"A beginner-friendly groove machine for iPad. Tap a grid, get a beat, keep going.",
-    url:"https://heycristobal.com/vault/music" },
+    url:"https://heycristobal.com/tools/hypergrid/" },
   { name:"CHROMODEPTH", kind:"generator · creative code", status:"live", icon:"smiley", c:"#3b5bff", screen:"chromo",
     blurb:"Pixel scenes that pop off the screen using red and blue depth tricks.",
-    url:"https://heycristobal.com" },
+    url:"https://heycristobal.com/visualizations/chromodepth.html" },
   { name:"2048 Bloom", kind:"game · design + build", status:"live", icon:"flower", c:"#e86aa8", screen:"bloom",
     blurb:"2048, but every merge grows a garden. Cozy instead of stressful.",
     url:"https://heycristobal.com/games/cozy-2048/" },
   { name:"Iso Pattern Forge", kind:"tool · creative code", status:"live", icon:"cube", c:"#2fbf71", screen:"iso",
     blurb:"Seeded isometric line art, made to be coloured in Procreate.",
-    url:"https://heycristobal.com" },
+    url:"https://heycristobal.com/procreate-generator/" },
   { name:"Cue", kind:"tool · social ops", status:"in progress", icon:"cali", c:"#ff8a4c", screen:"cue",
     blurb:"A post scheduler for four cats and one very busy human behind @twostorytails.",
-    url:"https://heycristobal.com" },
+    url:"https://heycristobal.com/Twostorycaptions/" },
   { name:"TraceMots", kind:"tool · learning", status:"live", icon:"pencil", c:"#2c3e7a", screen:"trace",
     blurb:"French handwriting sheets for memorizing vocab, one traced word at a time.",
-    url:"https://heycristobal.com" },
+    url:"" },
 ];
 
 // Keychain trinkets. len = chain length, rest = resting angle (radians, 0 = straight down), scale = pixel size
@@ -623,7 +623,7 @@ let cur=-1;
 function show(i){
   if(i===cur) return; cur=i; const p=PROJECTS[i];
   scrs.forEach((s,k)=>s.classList.toggle("on",k===i));
-  $("url").textContent=p.url.replace(/^https?:\/\//,"");
+  $("url").textContent=p.url?p.url.replace(/^https?:\/\//,""):"not live yet";
   $("ghost").innerHTML=px(p.icon);
   $("count").textContent=`${i+1}/${N}`;
   const body=$("infoBody"); body.classList.add("out");
@@ -633,7 +633,7 @@ function show(i){
       <span class="status mono" style="--dot:${live?"#2fbf71":"#f5a524"}">${p.status}</span>
       <h3>${p.name}</h3><div class="kind mono">${p.kind}</div>
       <p>${p.blurb}</p>
-      <a class="go" href="${p.url}" target="_blank" rel="noopener">${live?"open it ↗":"peek at it ↗"}</a>`;
+      ${p.url?`<a class="go" href="${p.url}" target="_blank" rel="noopener">${live?"open it ↗":"peek at it ↗"}</a>`:`<span class="go" style="opacity:.55;border-bottom-style:dotted">not live yet</span>`}`;
     body.classList.remove("out");
   },180);
 }
