@@ -275,6 +275,13 @@ footer{padding:0 56px 40px;color:var(--mute);display:flex;justify-content:space-
   <!-- ======================= STRIP ======================= -->
   <section class="strip"><div class="track" id="track"></div></section>
 
+  <!-- ======================= THE VAULT ======================= -->
+  <section class="vaultstrip" style="padding:30px clamp(24px,5vw,56px) 10px;max-width:900px">
+    <div class="mono" style="color:var(--mute)">the vault · everything else I make</div>
+    <p style="font-size:17px;line-height:1.65;margin:14px 0 10px;max-width:620px">This page is the short version. The long version lives in <a href="https://heycristobal.com/vault/" target="_blank" rel="noopener" style="color:inherit;font-weight:700">the vault</a>: <b>11 pages · 13 projects · 7 doors out</b>, plus 87 prompts, 48 interactive pieces and 24 landing templates, all one click from being used.</p>
+    <p style="font-size:17px;line-height:1.65;margin:0;max-width:620px">Want this kind of thing for your own work? <a href="https://heycristobal.com/cristobal-builds/" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Cristobal Builds</a> is where I help small creators with their social and web presence, Core and Plus plans, three clients at a time.</p>
+  </section>
+
   <!-- ======================= CTA ======================= -->
   <section class="cta">
     <div class="mono" style="color:var(--mute)" id="ctaLabel"></div>
@@ -315,7 +322,7 @@ footer{padding:0 56px 40px;color:var(--mute);display:flex;justify-content:space-
 const ME = {
   name: "cristobal d'alessio",
   role: "Communications &<br>operations specialist",
-  bio: "Communications Officer, Media Relations at Statistics Canada. I turn dense data into clear replies, run hotline workflows, and build small, calm web apps from Labelle, Quebec.",
+  bio: "Communications Officer, Media Relations at Statistics Canada. I turn dense data into clear replies, run hotline workflows, and build small, calm web apps and music tools from Labelle, Quebec.",
   email: "workwithcristobal@gmail.com",
   linkedin: "https://linkedin.com/in/cdalessio/",
   github: "https://github.com/dalecri",
@@ -329,27 +336,27 @@ const PROJECTS = [
   { name:"Pocketful", kind:"web app · design + build", status:"live", icon:"folder", c:"#f5c84c", screen:"folders",
     blurb:"Little folders for photos and notes. Drop stuff in, find it later, no account needed.",
     url:"https://heycristobal.com/tools/little-folders/" },
-  { name:"Softleaf Journal", kind:"web app · design + build", status:"archived", icon:"leaf", c:"#6f9a4f", screen:"journal",
-    blurb:"A soft paper journal that lives in your browser and keeps everything on your device.",
-    url:"https://heycristobal.com/tools/archive/softleaf-journal.html" },
+  { name:"Kotonoha", kind:"language app · design + build", status:"live", icon:"torii", c:"#e0443a", screen:"kana",
+    blurb:"Japanese from zero: kana first, then words, then kanji. I build the apps for the languages I'm learning.",
+    url:"https://heycristobal.com/vault/kotonoha/" },
+  { name:"WordNest", kind:"language app · design + build", status:"live", icon:"book", c:"#2c3e7a", screen:"cards",
+    blurb:"French flashcards with a paper feel, 800+ words deep. Kotonoha's older sibling.",
+    url:"https://heycristobal.com/Wordnest/" },
+  { name:"Loop Forge", kind:"music app · design + build", status:"live", icon:"note", c:"#ff7a59", screen:"loops",
+    blurb:"My main music maker. Sketch a loop, layer it, keep it moving. Built for iPad, played by ear.",
+    url:"https://heycristobal.com/Loop-Forge/" },
+  { name:"TwoStoryTails House", kind:"voxel scene · creative code", status:"live", icon:"house", c:"#6f9a4f", screen:"iso",
+    blurb:"Our actual house as a tiny voxel dollhouse, cats included. Two floors, hence the name.",
+    url:"https://heycristobal.com/vault/twostorytails-house/" },
   { name:"HYPERGRID", kind:"music app · design + build", status:"in progress", icon:"note", c:"#b37bff", screen:"grid",
     blurb:"A beginner-friendly groove machine for iPad. Tap a grid, get a beat, keep going.",
     url:"https://heycristobal.com/tools/hypergrid/" },
-  { name:"CHROMODEPTH", kind:"generator · creative code", status:"live", icon:"smiley", c:"#3b5bff", screen:"chromo",
-    blurb:"Pixel scenes that pop off the screen using red and blue depth tricks.",
-    url:"https://heycristobal.com/visualizations/chromodepth.html" },
-  { name:"2048 Bloom", kind:"game · design + build", status:"live", icon:"flower", c:"#e86aa8", screen:"bloom",
-    blurb:"2048, but every merge grows a garden. Cozy instead of stressful.",
-    url:"https://heycristobal.com/games/cozy-2048/" },
-  { name:"Iso Pattern Forge", kind:"tool · creative code", status:"live", icon:"cube", c:"#2fbf71", screen:"iso",
-    blurb:"Seeded isometric line art, made to be coloured in Procreate.",
-    url:"https://heycristobal.com/procreate-generator/" },
   { name:"Cue", kind:"tool · social ops", status:"in progress", icon:"cali", c:"#ff8a4c", screen:"cue",
     blurb:"A post scheduler for four cats and one very busy human behind @twostorytails.",
     url:"https://heycristobal.com/Twostorycaptions/" },
-  { name:"TraceMots", kind:"tool · learning", status:"in progress", icon:"pencil", c:"#2c3e7a", screen:"trace",
-    blurb:"French handwriting sheets for memorizing vocab, one traced word at a time.",
-    url:"" },
+  { name:"2048 Bloom", kind:"game · design + build", status:"live", icon:"flower", c:"#e86aa8", screen:"bloom",
+    blurb:"2048, but every merge grows a garden. Cozy instead of stressful.",
+    url:"https://heycristobal.com/games/cozy-2048/" },
 ];
 
 // Keychain charms. len = chain length, rest = angle it drops in from (radians, 0 = straight down),
@@ -383,7 +390,8 @@ const ABOUT = [
   "Nice to meet you, I'm Cris!",
   "I work as a Communications Officer in Media Relations at Statistics Canada, where I connect journalists with experts and shape technical answers into clear, friendly replies. Before that I ran social media, did IT support, and coached gymnastics.",
   "I studied Public Relations at the University of Ottawa, in a joint program with an Algonquin College diploma, and Mobile App Design at Algonquin College, and these days I direct little web apps in plain language: journals, music tools, games, colouring generators. Mostly on an iPad.",
-  "Native Spanish speaker, learning French, living in Labelle with my husband Tyler and four cats who run @twostorytails."
+  "Native Spanish speaker, learning French and Japanese, and building the study apps as I go. Living in Labelle with my husband Tyler and four cats who run @twostorytails.",
+  "Off-screen: I make Dalenzo rope camera straps by hand, named for Kenzo, my old dog. Around the house it's garden beds, winter wildlife, and mapping every walking trail near Labelle I can find."
 ];
 const XP = [
   ["Communications Officer, Media Relations", "Statistics Canada", "now"],
@@ -437,6 +445,14 @@ const SPRITES = {
     "...KKKK...",".KKWWWWKK.","KWWWWWWWWK","KKKWWWWKKK","KGGKKKKBBK","KGGGGKBBBK","KGGGGKBBBK",".KKGGKBBK.","...KKKK..."]},
   pencil:{p:{K,P:"#f29cb0",Y:"#f5c84c",T:"#e7c79a"},r:[
     ".......KK.","......KPPK",".....KYYK.","....KYYK..","...KYYK...","..KYYK....",".KTTK.....",".KTK......","KK........"]},
+  torii:{p:{R:"#e0443a",D:"#a82a22"},r:[
+    "RRRRRRRRRRRR",".RRRRRRRRRR.","..R..RR..R..","..R..RR..R..","..RRRRRRRR..","..R..RR..R..",
+    "..R..RR..R..","..R..RR..R..",".DRR.RR.RRD."]},
+  book:{p:{K,B:"#2c3e7a",W:"#f4f1ea"},r:[
+    "KKKKKKKKKK","KBBKWWWWBK","KBKKWWWWBK","KBBKWWWWBK","KBBKWKKWBK","KBBKWWWWBK","KBBKWWWWBK","KKKKKKKKKK"]},
+  house:{p:{K,R:"#c9472a",W:"#f7e3d3",G:"#6f9a4f",D:"#5a3d1c"},r:[
+    "....KK....","...KRRK...","..KRRRRK..",".KRRRRRRK.","KRRRRRRRRK","KWWKDDKWWK",
+    "KWWKDDKWWK","KWWKDDKWWK","KKKKKKKKKK","GGGGGGGGGG"]},
 };
 
 // turn a sprite into SVG rects (merges runs so it stays light)
@@ -816,6 +832,9 @@ const SCREENS={
   cue:()=>{const d=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], posts={0:[["Diego · reel","#f7c9a8"]],1:[["Cali · story","#f2d8b5"],["poll","#dfe9f7"]],3:[["Ramses · reel","#f4e3b0"]],4:[["Neo · nap pic","#e9e3f5"]],5:[["all 4 · carousel","#d8efd9"],["Diego · story","#f7c9a8"]]};
     return `<div class="m m-cue">${d.map((n,i)=>`<div class="day"><span class="dn">${n}</span>${(posts[i]||[]).map(([t,c])=>`<span class="chip" style="--c:${c}">${t}</span>`).join("")}</div>`).join("")}</div>`},
   trace:()=>`<div class="m m-trace"><div class="tl"><span class="ink">écureuil</span></div><div class="tl"><span>écureuil</span></div><div class="tl"><span>la grenouille</span></div></div>`,
+  kana:()=>`<div class="m" style="background:#fdf6ec;display:grid;place-items:center"><div style="text-align:center"><div style="font-size:64px;line-height:1;color:#1b1a19">あ</div><div class="mono" style="margin-top:10px;color:#a82a22">a · hiragana</div><div style="margin-top:14px;font-size:20px;letter-spacing:.35em;color:#8a7f6a">い う え お</div></div></div>`,
+  cards:()=>`<div class="m" style="background:#eef1f8;display:grid;place-items:center"><div style="background:#fffdf6;border:2px solid #1b1a19;border-radius:14px;padding:26px 40px;text-align:center;box-shadow:6px 6px 0 #2c3e7a"><div style="font-size:34px;font-weight:700;color:#1b1a19">le chat</div><div class="mono" style="margin-top:8px;color:#6b6258">the cat · tap to flip</div></div></div>`,
+  loops:()=>`<div class="m" style="background:#1d1a24;display:grid;place-items:center"><svg viewBox="0 0 200 140" style="width:72%"><circle cx="100" cy="70" r="52" fill="none" stroke="#ff7a59" stroke-width="7" stroke-dasharray="60 18"/><circle cx="100" cy="70" r="36" fill="none" stroke="#ffc857" stroke-width="7" stroke-dasharray="34 14"/><circle cx="100" cy="70" r="20" fill="none" stroke="#5ce1e6" stroke-width="7" stroke-dasharray="18 10"/><circle cx="100" cy="70" r="5" fill="#f4f1ea"/></svg></div>`,
 };
 $("screens").innerHTML=PROJECTS.map((p,i)=>`<div class="scr" data-i="${i}">${SCREENS[p.screen]()}</div>`).join("");
 const scrs=[...document.querySelectorAll(".scr")];
