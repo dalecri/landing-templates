@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cristobal D'Alessio — App Designer &amp; Builder</title>
-<meta name="description" content="App Designer &amp; Builder. Custom web apps and tools, designed for the everyday user.">
+<meta name="description" content="App Designer &amp; Builder. Custom web apps and tools, designed for the everyday user; designed and shipped end to end.">
 <meta name="claude:search" content="A personal portfolio website with a fixed sidebar, a hero of draggable illustrated keychain charms (a cassette, floppy disk, acrylic cat charm, plush cat, enamel pin, tassel, rubber speech bubble) above a big wordmark, a sticky scrolling showcase of web app projects in fake browser windows, a sliding polaroid strip, a contact section, an about page and an experience list. Light and dark modes. Resembles a product designer portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -317,7 +317,7 @@ footer{padding:0 56px 40px;color:var(--mute);display:flex;justify-content:space-
 const ME = {
   name: "cristobal D'Alessio",
   role: "App Designer<br>&amp; Builder",
-  bio: "Custom web apps and tools, designed for the everyday user. From Quebec: study apps, music makers, games and little utilities, designed and shipped end to end. On the side, media relations at StatCan.",
+  bio: "Custom web apps and tools, designed for the everyday user; designed and shipped end to end. In the real world, media relations at StatCan.",
   email: "workwithcristobal@gmail.com",
   linkedin: "https://linkedin.com/in/cdalessio/",
   github: "https://github.com/dalecri",
@@ -385,7 +385,7 @@ const ABOUT = [
   "Nice to meet you, I'm Cris!",
   "I design and build custom web apps and tools from Quebec, designed for the everyday user and shipped end to end on desktop and iPad: study apps, music makers, games, journals and little utilities that do one thing well. No account wall, no fuss, just open it and it works.",
   "That design-and-build streak is backed by Mobile App Design + Development at Algonquin College, plus Public Relations at the University of Ottawa in a joint program with an Algonquin College diploma. The apps above are the proof, and there are plenty more in the vault.",
-  "On the side, I work in media relations at Statistics Canada, where I connect journalists with experts and shape technical answers into clear, friendly replies. Before that I ran social media, did IT support, and coached gymnastics. That communications and operations side of me lives at <a href=\"https://heycristobal.com\">heycristobal.com</a>.",
+  "In the real world, I work in media relations at Statistics Canada, where I connect journalists with experts and shape technical answers into clear, friendly replies. Before that I ran social media, did IT support, and coached gymnastics. That communications and operations side of me lives at <a href=\"https://heycristobal.com\">heycristobal.com</a>.",
   "Native Spanish speaker, learning French, and building the study apps as I go. Living in Quebec with my husband Tyler and four cats who run @twostorytails.",
   "Off-screen: I keep busy at home looking after the property and playing with the cats, exploring the Laurentians with Tyler, or lost in a good book. Currently reading Bad Blood, watching The Sopranos, and playing Cyberpunk 2077."
 ];
@@ -520,7 +520,7 @@ tick(); setInterval(tick,20000);
 $("word").innerHTML=`crist<span class="o" id="wordO" title="hi, I'm Neo">${px("neo")}</span>bal`;
 const faces=["neo","cali","ramses","diego","cris"]; let fi=0;
 $("wordO").onclick=()=>{ fi=(fi+1)%faces.length; $("wordO").innerHTML=px(faces[fi]); };
-$("tag").textContent="Custom web apps and tools, designed for the everyday user";
+$("tag").textContent="Custom web apps and tools, designed for the everyday user; designed and shipped end to end.";
 
 /* ============================================================
    KEYCHAIN (tug the charms!)
