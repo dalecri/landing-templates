@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cristobal d'alessio</title>
+<meta name="claude:search" content="A personal portfolio website with a fixed sidebar, a hero of draggable pixel-art keychain charms (cats, a floppy disk, a maple leaf) above a big wordmark, a sticky scrolling showcase of web app projects in fake browser windows, a sliding polaroid strip, a contact section, an about page and an experience list. Light and dark modes. Resembles a product designer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<!--
+  ============================================================
+  CRIS'S PORTFOLIO (single file, works offline except fonts)
+  ------------------------------------------------------------
+  Want to change stuff? Everything editable lives in the
+  "SETTINGS" block inside the <script> near the bottom:
+    - ME        : your name, bio, links
+    - PROJECTS  : the work showcase (name, blurb, link, colour)
+    - CHARMS    : the keychain trinkets in the hero
+    - STRIP     : the little polaroids that scroll sideways
+    - DIEGO_SAYS: what Diego yells at the bottom of the page
+  Colours for light/dark mode are right below in :root.
+  ============================================================
+-->
+
+<style>
+/* ---------- COLOURS (light + dark) ---------- */
+:root{
+  --bg:#f3f2ee;      /* page background */
+  --ink:#151515;     /* main text */
+  --mute:#7b786f;    /* soft text */
+  --line:#dcd9d0;    /* thin borders */
+  --card:#ffffff;    /* cards / windows */
+  --accent:#ff5b2e;  /* little highlights */
+  --sidebar:270px;   /* sidebar width on big screens */
+}
+[data-theme="dark"]{
+  --bg:#0f0f10; --ink:#f1efe9; --mute:#8e8b84; --line:#262627; --card:#18181a;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif;
+  font-size:15px;line-height:1.5;transition:background .35s,color .35s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.02em}
+svg.px{shape-rendering:crispEdges;display:block}
+
+/* ---------- SIDEBAR ---------- */
+.side{position:fixed;inset:0 auto 0 0;width:var(--sidebar);padding:26px 26px 22px;
+  display:flex;flex-direction:column;gap:22px;border-right:1px solid var(--line);z-index:20;background:var(--bg);transition:background .35s}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.brand svg{width:22px;height:22px}
+.minis{display:flex;gap:8px}
+.minis svg{width:20px;height:20px;transition:transform .2s}
+.minis svg:hover{transform:translateY(-3px) rotate(-8deg)}
+.role{font-weight:800;font-size:17px;line-height:1.15;letter-spacing:-.01em}
+.bio{color:var(--mute);font-size:13.5px;margin-top:8px}
+.links{display:flex;flex-direction:column;gap:7px;font-size:13.5px}
+.links a{display:flex;align-items:center;gap:9px}
+.links a:hover{color:var(--accent)}
+.links .ic{width:14px;height:14px;opacity:.8}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:auto;font-size:14px}
+.nav a{color:var(--mute);padding:2px 0;transition:color .2s,padding .2s}
+.nav a.on{color:var(--ink);font-weight:700;padding-left:10px;position:relative}
+.nav a.on::before{content:"";position:absolute;left:0;top:50%;width:5px;height:5px;background:var(--accent);transform:translateY(-50%)}
+.foot{display:flex;align-items:center;justify-content:space-between;color:var(--mute);order:10}
+.toggle{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+  display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.toggle svg{width:16px;height:16px}
+
+main{margin-left:var(--sidebar)}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px 56px;position:relative}
+#keychain{width:min(640px,100%);height:auto;flex:1;max-height:62vh;overflow:visible}
+.charm{cursor:grab}
+.charm.drag{cursor:grabbing}
+.word{font-weight:800;font-size:clamp(64px,11.5vw,190px);letter-spacing:-.06em;line-height:.9;white-space:nowrap;user-select:none}
+.word .o{display:inline-block;height:.74em;width:.74em;vertical-align:-.02em;margin:0 .01em;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.word .o:hover{transform:rotate(-12deg) scale(1.08)}
+.word .o svg{width:100%;height:100%}
+.tag{margin-top:18px;color:var(--mute);font-size:15.5px;text-align:center;max-width:520px}
+.tag svg{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin:0 2px}
+.tag b{color:var(--ink);font-weight:500}
+
+/* ---------- WORK (sticky showcase) ---------- */
+.work{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(220px,.9fr);align-items:center;gap:48px;padding:0 56px}
+.ghost{position:absolute;right:-6%;top:50%;width:46%;transform:translateY(-50%);opacity:.22;filter:blur(38px);pointer-events:none;transition:opacity .5s}
+.ghost svg{width:100%;height:auto}
+.win{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.25);aspect-ratio:16/10.5;z-index:2}
+.bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.bar i{width:9px;height:9px;border-radius:50%;background:#ff605c}
+.bar i:nth-child(2){background:#ffbd44}.bar i:nth-child(3){background:#00ca4e}
+.bar .url{margin-left:12px;color:var(--mute)}
+.screens{position:absolute;inset:30px 0 0 0}
+.scr{position:absolute;inset:0;opacity:0;transform:translateY(14px) scale(.985);transition:opacity .45s,transform .45s;pointer-events:none}
+.scr.on{opacity:1;transform:none}
+.info{position:relative;z-index:2}
+.info .icon{width:64px;height:64px;margin-bottom:20px}
+.info .icon svg{width:100%;height:100%}
+.status{display:inline-flex;align-items:center;gap:6px;color:var(--mute)}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dot,#2fbf71)}
+.info h3{font-size:clamp(30px,3.4vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:6px 0 6px}
+.info .kind{color:var(--mute)}
+.info p{margin:16px 0 18px;max-width:320px;font-size:15px}
+.info .go{font-weight:700;border-bottom:2px solid currentColor;padding-bottom:1px}
+.info .go:hover{color:var(--accent)}
+.fade{transition:opacity .25s,transform .25s}
+.fade.out{opacity:0;transform:translateY(6px)}
+.pager{display:flex;align-items:center;gap:12px;margin-top:34px;color:var(--mute)}
+.pager button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.pager button:hover{border-color:var(--ink)}
+.prog{position:absolute;left:56px;right:56px;bottom:28px;height:2px;background:var(--line);z-index:3}
+.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .15s linear}
+
+/* --- mock screens: each project gets its own little fake UI --- */
+.m{width:100%;height:100%;padding:18px;font-family:"Schibsted Grotesk",sans-serif}
+.m-folders{background:#f3ecdf;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-content:center;padding:28px 40px}
+.fold{aspect-ratio:1.35;position:relative;border-radius:4px 10px 10px 10px;background:var(--c);display:flex;align-items:flex-end;padding:10px;font-weight:700;font-size:13px;color:#2b2416}
+.fold::before{content:"";position:absolute;left:0;top:-9px;width:42%;height:12px;border-radius:6px 6px 0 0;background:var(--c);filter:brightness(.93)}
+.m-journal{background:#e9e2d2;display:grid;place-items:center}
+.page{width:62%;height:88%;background:#fbf8f0;border-radius:3px 10px 10px 3px;box-shadow:6px 6px 0 #d5ccb8;padding:22px 26px;position:relative;
+  background-image:repeating-linear-gradient(transparent 0 23px,#e5ddcc 23px 24px);background-position:0 46px}
+.page .d{font-weight:800;font-size:18px;color:#4a6b3a}
+.page .ln{height:7px;border-radius:4px;background:#b8ad97;margin:17px 0 0;opacity:.75}
+.page .lf{position:absolute;right:20px;top:18px;width:30px}
+.m-grid{background:#121214;display:flex;flex-direction:column;gap:7px;justify-content:center;padding:24px 28px;position:relative}
+.row{display:grid;grid-template-columns:44px repeat(16,1fr);gap:4px;align-items:center}
+.row span{font-family:"JetBrains Mono",monospace;font-size:9px;color:#777}
+.row b{aspect-ratio:1;border-radius:3px;background:#242428}
+.row b.l{background:var(--c)}
+.head{position:absolute;top:18px;bottom:18px;width:calc((100% - 104px) / 16 - 3px);left:76px;background:rgba(255,255,255,.1);border-radius:4px;animation:play 3.2s steps(16) infinite}
+@keyframes play{from{left:76px}to{left:calc(100% - 28px)}}
+.m-chromo{background:#000;padding:0}
+.m-chromo svg{width:100%;height:100%}
+.m-bloom{background:#e7efdd;display:grid;place-items:center}
+.board{width:52%;aspect-ratio:1;background:#bccfa6;border-radius:12px;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{border-radius:7px;background:#d3e1c1;display:grid;place-items:center;font-weight:800;font-size:clamp(10px,1.4vw,18px);color:#3d5a2a}
+.m-iso{background:#fff;padding:0}
+.m-iso svg{width:100%;height:100%}
+.m-cue{background:#fbfaf7;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:22px}
+.day{border:1px solid #ebe7de;border-radius:8px;padding:7px;display:flex;flex-direction:column;gap:6px}
+.day .dn{font-family:"JetBrains Mono",monospace;font-size:9px;color:#999}
+.chip{border-radius:5px;padding:4px 5px;font-size:9.5px;font-weight:700;color:#222;background:var(--c);line-height:1.2}
+.m-trace{background:#fff;padding:26px 34px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.tl{position:relative;height:46px;border-top:1px solid #c9d6f2;border-bottom:1px solid #c9d6f2;display:flex;align-items:center;padding-left:6px}
+.tl::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed #e0e6f4}
+.tl span{font-family:"Snell Roundhand","Segoe Script",cursive;font-size:30px;color:#c7cfe0;position:relative;z-index:1;letter-spacing:.04em}
+.tl span.ink{color:#2c3e7a}
+
+/* ---------- POLAROID STRIP ---------- */
+.strip{padding:90px 0 40px;overflow:hidden}
+.track{display:flex;gap:22px;width:max-content;animation:slide 48s linear infinite;padding:20px 0}
+.strip:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.pol{width:170px;background:var(--card);border:1px solid var(--line);padding:9px 9px 12px;border-radius:3px;
+  box-shadow:0 14px 26px -18px rgba(0,0,0,.4);transform:rotate(var(--r));transition:transform .3s}
+.pol:hover{transform:rotate(0) translateY(-6px) scale(1.04)}
+.pol .ph{aspect-ratio:1;display:grid;place-items:center;background:var(--c)}
+.pol .ph svg{width:52%;height:auto}
+.pol .cap{margin-top:9px;font-size:13px;text-align:center}
+
+/* ---------- CTA ---------- */
+.cta{padding:70px 56px 150px;position:relative;max-width:900px}
+.cta h2{font-size:clamp(40px,6vw,76px);font-weight:800;letter-spacing:-.05em;line-height:.95;margin:12px 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);font-weight:700;background:var(--card)}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .2s}
+.peek{position:absolute;right:4%;bottom:0;width:110px;cursor:pointer;user-select:none}
+.peek svg{width:100%;height:auto;transition:transform .2s}
+.peek:active svg{transform:scale(.94)}
+.bubble{position:absolute;bottom:100%;right:40%;margin-bottom:6px;background:var(--card);border:2px solid var(--ink);padding:6px 10px;
+  font-family:"JetBrains Mono",monospace;font-size:12px;white-space:nowrap;border-radius:10px 10px 0 10px}
+
+/* ---------- ABOUT ---------- */
+.about{padding:110px 56px 60px;border-top:1px solid var(--line)}
+.about h2,.exp h2{font-size:clamp(40px,5.5vw,68px);font-weight:800;letter-spacing:-.05em;line-height:1;margin:8px 0 46px}
+.ab{display:grid;grid-template-columns:minmax(220px,.8fr) 1.2fr;gap:56px;align-items:start}
+.pics{position:relative;height:380px}
+.pic{position:absolute;background:var(--card);border:1px solid var(--line);padding:9px 9px 34px;border-radius:3px;box-shadow:0 20px 40px -24px rgba(0,0,0,.45)}
+.pic svg{width:100%;height:100%;display:block}
+.pic .cap{position:absolute;bottom:9px;left:0;right:0;text-align:center;font-size:12.5px}
+.pic.a{width:66%;height:250px;left:0;top:0;transform:rotate(-5deg)}
+.pic.b{width:58%;height:220px;right:0;bottom:0;transform:rotate(4deg)}
+.abtxt p{margin-bottom:16px;font-size:16px;max-width:540px}
+.abtxt p:first-child{font-weight:700}
+
+/* ---------- EXPERIENCE ---------- */
+.exp{padding:80px 56px 120px}
+.xrow{display:grid;grid-template-columns:1.3fr 1.3fr .5fr;gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.xrow:last-child{border-bottom:1px solid var(--line)}
+.xrow b{font-weight:700;font-size:16px}
+.xrow span{color:var(--mute)}
+.xrow em{font-style:normal;text-align:right;color:var(--mute)}
+.xhead{margin:40px 0 4px;color:var(--mute)}
+footer{padding:0 56px 40px;color:var(--mute);display:flex;justify-content:space-between}
+
+/* ---------- SMALLER SCREENS (iPad portrait, phones) ---------- */
+@media (max-width:1000px){
+  .side{position:relative;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:14px}
+  .side .minis,.side .bio,.side .links{grid-column:1/-1}
+  .side .roleblock{grid-column:1/-1}
+  .links{flex-direction:row;flex-wrap:wrap;gap:6px 18px}
+  .nav{flex-direction:row;gap:16px;margin:0;grid-column:1/-1}
+  .nav a.on{padding-left:10px}
+  .foot{grid-row:1;grid-column:2;gap:12px}
+  main{margin-left:0}
+  .stage{grid-template-columns:1fr;gap:26px;padding:70px 24px 60px;align-content:center}
+  .info p{max-width:none}
+  .pager{margin-top:18px}
+  .prog{left:24px;right:24px}
+  .cta,.about,.exp{padding-left:24px;padding-right:24px}
+  footer{padding:0 24px 30px}
+  .ab{grid-template-columns:1fr}
+  .xrow{grid-template-columns:1fr;gap:2px}.xrow em{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.track,.head{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- ======================= SIDEBAR ======================= -->
+<aside class="side">
+  <a class="brand" href="#home"><span id="brandIcon"></span><span id="brandName"></span></a>
+  <div class="foot" id="footTop"></div>
+  <div class="minis" id="minis"></div>
+  <div class="roleblock">
+    <div class="role" id="role"></div>
+    <div class="bio" id="bio"></div>
+  </div>
+  <div class="links" id="links"></div>
+  <nav class="nav" id="nav">
+    <a href="#home" data-s="home">Home</a>
+    <a href="#work" data-s="work">Work</a>
+    <a href="#about" data-s="about">About</a>
+    <a href="#experience" data-s="experience">Experience</a>
+  </nav>
+</aside>
+
+<main>
+  <!-- ======================= HERO ======================= -->
+  <section class="hero" id="home">
+    <svg id="keychain" class="px" viewBox="0 0 600 400" preserveAspectRatio="xMidYMax meet" aria-label="keychain of pixel charms you can tug"></svg>
+    <div class="word" id="word"></div>
+    <div class="tag" id="tag"></div>
+  </section>
+
+  <!-- ======================= WORK ======================= -->
+  <section class="work" id="work">
+    <div class="stage">
+      <div class="ghost" id="ghost"></div>
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span class="url mono" id="url"></span></div>
+        <div class="screens" id="screens"></div>
+      </div>
+      <div class="info">
+        <div class="fade" id="infoBody"></div>
+        <div class="pager mono">
+          <button id="prev" aria-label="previous project">‹</button>
+          <span id="count">1/8</span>
+          <button id="next" aria-label="next project">›</button>
+        </div>
+      </div>
+      <div class="prog"><i id="progBar"></i></div>
+    </div>
+  </section>
+
+  <!-- ======================= STRIP ======================= -->
+  <section class="strip"><div class="track" id="track"></div></section>
+
+  <!-- ======================= CTA ======================= -->
+  <section class="cta">
+    <div class="mono" style="color:var(--mute)" id="ctaLabel"></div>
+    <h2>Let's make something calm together.</h2>
+    <div class="btns" id="ctaBtns"></div>
+    <div class="peek" id="peek"><div class="bubble" id="bubble">mrrrow?</div></div>
+  </section>
+
+  <!-- ======================= ABOUT ======================= -->
+  <section class="about" id="about">
+    <div class="mono" style="color:var(--mute)">about</div>
+    <h2>About me</h2>
+    <div class="ab">
+      <div class="pics">
+        <div class="pic a"><div id="land" style="width:100%;height:100%"></div><div class="cap">Labelle, QC</div></div>
+        <div class="pic b"><div id="neoPic" style="width:100%;height:100%;background:#e9e3f5;display:grid;place-items:center"></div><div class="cap">Neo, on duty</div></div>
+      </div>
+      <div class="abtxt" id="aboutText"></div>
+    </div>
+  </section>
+
+  <!-- ======================= EXPERIENCE ======================= -->
+  <section class="exp" id="experience">
+    <div class="mono" style="color:var(--mute)">experience</div>
+    <h2>Where I've been</h2>
+    <div id="xp"></div>
+    <div class="xhead mono">education</div>
+    <div id="edu"></div>
+  </section>
+
+  <footer class="mono"><span id="footName"></span><span>made on an iPad in the Laurentians</span></footer>
+</main>
+
+<script>
+/* ============================================================
+   SETTINGS  (edit these, everything else reads from them)
+   ============================================================ */
+const ME = {
+  name: "cristobal d'alessio",
+  role: "Communications &<br>operations specialist",
+  bio: "Media relations at Statistics Canada. I turn dense data into clear replies, run hotline workflows, and build small, calm web apps from Labelle, Quebec.",
+  email: "workwithcristobal@gmail.com",
+  linkedin: "https://linkedin.com/in/cdalessio/",
+  github: "https://github.com/dalecri",
+  site: "https://heycristobal.com",
+  timezone: "America/Toronto",   // for the little clock in the sidebar
+  openTo: "open to remote roles in comms, ops + social"
+};
+
+// The work showcase. "c" = accent colour, "icon" = pixel sprite name, "screen" = which fake UI to draw.
+const PROJECTS = [
+  { name:"Pocketful", kind:"web app · design + build", status:"live", icon:"folder", c:"#f5c84c", screen:"folders",
+    blurb:"Little folders for photos and notes. Drop stuff in, find it later, no account needed.",
+    url:"https://heycristobal.com/tools/little-folders" },
+  { name:"Softleaf Journal", kind:"web app · design + build", status:"live", icon:"leaf", c:"#6f9a4f", screen:"journal",
+    blurb:"A soft paper journal that lives in your browser and keeps everything on your device.",
+    url:"https://heycristobal.com" },
+  { name:"HYPERGRID", kind:"music app · design + build", status:"in progress", icon:"note", c:"#b37bff", screen:"grid",
+    blurb:"A beginner-friendly groove machine for iPad. Tap a grid, get a beat, keep going.",
+    url:"https://heycristobal.com/vault/music" },
+  { name:"CHROMODEPTH", kind:"generator · creative code", status:"live", icon:"smiley", c:"#3b5bff", screen:"chromo",
+    blurb:"Pixel scenes that pop off the screen using red and blue depth tricks.",
+    url:"https://heycristobal.com" },
+  { name:"2048 Bloom", kind:"game · design + build", status:"live", icon:"flower", c:"#e86aa8", screen:"bloom",
+    blurb:"2048, but every merge grows a garden. Cozy instead of stressful.",
+    url:"https://heycristobal.com/games/cozy-2048/" },
+  { name:"Iso Pattern Forge", kind:"tool · creative code", status:"live", icon:"cube", c:"#2fbf71", screen:"iso",
+    blurb:"Seeded isometric line art, made to be coloured in Procreate.",
+    url:"https://heycristobal.com" },
+  { name:"Cue", kind:"tool · social ops", status:"in progress", icon:"cali", c:"#ff8a4c", screen:"cue",
+    blurb:"A post scheduler for four cats and one very busy human behind @twostorytails.",
+    url:"https://heycristobal.com" },
+  { name:"TraceMots", kind:"tool · learning", status:"live", icon:"pencil", c:"#2c3e7a", screen:"trace",
+    blurb:"French handwriting sheets for memorizing vocab, one traced word at a time.",
+    url:"https://heycristobal.com" },
+];
+
+// Keychain trinkets. len = chain length, rest = resting angle (radians, 0 = straight down), scale = pixel size
+const CHARMS = [
+  { sprite:"diego",  len:150, rest:-0.46, scale:6 },
+  { sprite:"floppy", len:98,  rest:-0.22, scale:5 },
+  { sprite:"neo",    len:205, rest:-0.03, scale:6.5 },
+  { sprite:"maple",  len:118, rest:0.2,   scale:5 },
+  { sprite:"ramses", len:168, rest:0.32,  scale:6 },
+  { sprite:"cali",   len:132, rest:0.56,  scale:6 },
+];
+
+// Sideways-scrolling polaroids
+const STRIP = [
+  { s:"neo", cap:"Neo, napping", c:"#e9e3f5" },
+  { s:"mic", cap:"media hotline", c:"#dfe9f7" },
+  { s:"diego", cap:"Diego, yelling", c:"#f7e3d3" },
+  { s:"maple", cap:"Labelle, QC", c:"#f6dede" },
+  { s:"note", cap:"Strudel loops", c:"#ebe3fb" },
+  { s:"ramses", cap:"Ramses, investigating", c:"#f4ecd2" },
+  { s:"pencil", cap:"français, en cours", c:"#e1e8f5" },
+  { s:"cali", cap:"Cali, in charge", c:"#f3e6dc" },
+  { s:"floppy", cap:"vibe coding", c:"#dde7fb" },
+];
+
+const DIEGO_SAYS = ["mrrrow?", "hire my human", "they're very good", "feed me first", "remote only pls", "MRRROW."];
+
+const ABOUT = [
+  "Nice to meet you, I'm Cris!",
+  "I work in media relations at Statistics Canada, where I connect journalists with experts and shape technical answers into clear, friendly replies. Before that I ran social media, did IT support, and coached gymnastics.",
+  "I studied Public Relations and Mobile App Design at Algonquin College, and these days I direct little web apps in plain language: journals, music tools, games, colouring generators. Mostly on an iPad.",
+  "Native Spanish speaker, learning French, living in Labelle with my husband Tyler and four cats who run @twostorytails."
+];
+const XP = [
+  ["Media relations", "Statistics Canada", "now"],
+  ["Social media", "Statistics Canada", ""],
+  ["IT deployment + support", "Statistics Canada", ""],
+  ["Gymnastics coach", "Nepean Corona School of Gymnastics", ""],
+];
+const EDU = [
+  ["Public Relations (degree + diploma)", "Algonquin College", ""],
+  ["Mobile App Design + Development", "Algonquin College", "2018"],
+];
+
+/* ============================================================
+   PIXEL SPRITES  (each letter = a colour, "." = empty)
+   ============================================================ */
+const K="#1b1a19";
+const SPRITES = {
+  neo:{p:{K,W:"#f7f5f0",T:"#6b6258",t:"#8f857a",E:"#2a2a2a",N:"#f2a0a8"},r:[
+    ".K........K.","KTK......KTK","KTTK....KTTK","KTtTKKKKTtTK","KTTtTtTtTtTK","KWEEWTTWEEWK",
+    "KWEEWWWWEEWK","KWWWWNNWWWWK","KWWWWWWWWWWK",".KWWWWWWWWK.","..KKKKKKKK.."]},
+  cali:{p:{K,W:"#fbf8f2",O:"#e98a3a",B:"#2b2622",E:"#2a2a2a",N:"#f2a0a8"},r:[
+    ".K........K.","KOK......KBK","KOOK....KBBK","KOOOKKKKBBBK","KOOOWWWWBBBK","KWEEWWWWEEBK",
+    "KWEEWWWWEEWK","KWWWWNNWWWWK","KOWWWWWWWWWK",".KOWWWWWWWK.","..KKKKKKKK.."]},
+  ramses:{p:{K,G:"#dcae5f",S:"#5a3d1c",E:"#2a2a2a",N:"#c97b6b"},r:[
+    "K..........K","KK........KK","KGK......KGK","KGGK....KGGK","KGSGKKKKGSGK","KGGGGSGGGGGK",
+    "KGEEGGGGEEGK","KGEEGGSGEEGK","KGGGGNNGGGGK","KGSGGGGGGSGK",".KGGGGGGGGK.","..KKKKKKKK.."]},
+  diego:{p:{K,R:"#c9772e",D:"#4e2c12",E:"#2a2a2a",N:"#a75a4a"},r:[
+    ".K........K.","KRK......KRK","KRRK....KRRK","KRDRKKKKRDRK","KRRRRDDRRRRK","KRDDRRRRDDRK",
+    "KREERRRREERK","KRRRRNNRRRRK","KRDRRRRRRDRK",".KRRRRRRRRK.","..KKKKKKKK.."]},
+  floppy:{p:{K,B:"#3d6df2",W:"#f4f1ea",G:"#b9bcc4"},r:[
+    "KKKKKKKKK.","KBWWWWWBKK","KBWWWWWBBK","KBWWWWWBBK","KBBBBBBBBK","KBBGGGGBBK",
+    "KBBGKGGBBK","KBBGKGGBBK","KBBGGGGBBK","KKKKKKKKKK"]},
+  maple:{p:{R:"#e0443a",D:"#a82a22"},r:[
+    ".....R.....","....RRR....",".R..RRR..R.",".RRRRRRRRR.","..RRRRRRR..","RRRRRRRRRRR",
+    ".RRRRRRRRR.","..RRRRRRR..","...RRRRR...",".....D.....",".....D....."]},
+  note:{p:{K},r:[
+    "....KK..","....KKK.","....K.KK","....K..K","....K...","....K...",".KKKK...","KKKKK...","KKKK....",".KK....."]},
+  mic:{p:{K,G:"#c5c8cf"},r:[
+    "...KKKK...","..KGGGGK..","..KGKGGK..","..KGGGGK..","..KGKGGK..","..KGGGGK..",
+    ".K.KKKK.K.",".K......K.","..KK..KK..","....KK....","....KK....","..KKKKKK.."]},
+  leaf:{p:{G:"#6f9a4f",L:"#3f6129"},r:[
+    "......GG","....GGGG","...GGGLG","..GGGLGG",".GGGLGGG",".GGLGGG.",".GLGGG..","L.GG...."]},
+  folder:{p:{K,Y:"#f5c84c"},r:[
+    "KKKK......","KYYYK.....","KKKKKKKKKK","KYYYYYYYYK","KYYYYYYYYK","KYYYYYYYYK","KYYYYYYYYK","KKKKKKKKKK"]},
+  smiley:{p:{K,B:"#3b5bff"},r:[
+    "..KKKKKK..",".KBBBBBBK.","KBBKBBKBBK","KBBKBBKBBK","KBBBBBBBBK","KBKBBBBKBK","KBBKKKKBBK",".KBBBBBBK.","..KKKKKK.."]},
+  flower:{p:{P:"#e86aa8",Y:"#f7d34a",G:"#4f8a3a"},r:[
+    "..P.P..",".PPPPP.","PPPYPPP",".PPPPP.","..PGP..","...G.G.","..GG...","...G..."]},
+  cube:{p:{K,W:"#f4f4f0",G:"#2fbf71",B:"#1f8a50"},r:[
+    "...KKKK...",".KKWWWWKK.","KWWWWWWWWK","KKKWWWWKKK","KGGKKKKBBK","KGGGGKBBBK","KGGGGKBBBK",".KKGGKBBK.","...KKKK..."]},
+  pencil:{p:{K,P:"#f29cb0",Y:"#f5c84c",T:"#e7c79a"},r:[
+    ".......KK.","......KPPK",".....KYYK.","....KYYK..","...KYYK...","..KYYK....",".KTTK.....",".KTK......","KK........"]},
+};
+
+// turn a sprite into SVG rects (merges runs so it stays light)
+function rects(name){
+  const s=SPRITES[name]; let out="", w=0;
+  s.r.forEach((row,y)=>{
+    w=Math.max(w,row.length);
+    for(let x=0;x<row.length;){
+      const ch=row[x], col=s.p[ch];
+      if(!col){x++;continue}
+      let n=1; while(row[x+n]===ch) n++;
+      out+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${col}"/>`; x+=n;
+    }
+  });
+  return {w, h:s.r.length, svg:out};
+}
+function px(name, extra=""){
+  const r=rects(name);
+  return `<svg class="px" viewBox="0 0 ${r.w} ${r.h}" ${extra}>${r.svg}</svg>`;
+}
+const $=id=>document.getElementById(id);
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+$("brandIcon").innerHTML=px("neo");
+$("brandName").textContent=ME.name;
+$("footName").textContent="© "+new Date().getFullYear()+" "+ME.name;
+$("minis").innerHTML=["cali","neo","ramses","diego"].map(n=>px(n,`title="${n}"`)).join("");
+$("role").innerHTML=ME.role;
+$("bio").textContent=ME.bio;
+const icons={
+  mail:'<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="M2 4l6 5 6-5"/></svg>',
+  link:'<svg class="ic" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="14" height="14" rx="3"/><rect x="3.5" y="6.5" width="2" height="6" fill="var(--bg)"/><circle cx="4.5" cy="4.3" r="1.2" fill="var(--bg)"/><path d="M7.5 6.5h2v1c.6-1 3.5-1.4 3.5 1.4v3.6h-2V9.3c0-1.3-1.5-1.2-1.5 0v3.2h-2z" fill="var(--bg)"/></svg>',
+  gh:'<svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 00-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 014 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 008 0z"/></svg>',
+  web:'<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2 11 0 13M8 1.5c-2 2-2 11 0 13"/></svg>',
+};
+$("links").innerHTML=`
+  <a href="mailto:${ME.email}">${icons.mail}${ME.email}</a>
+  <a href="${ME.linkedin}" target="_blank" rel="noopener">${icons.link}LinkedIn ↗</a>
+  <a href="${ME.github}" target="_blank" rel="noopener">${icons.gh}GitHub ↗</a>
+  <a href="${ME.site}" target="_blank" rel="noopener">${icons.web}heycristobal.com ↗</a>`;
+
+// theme toggle + local clock
+const moon='<svg viewBox="0 0 16 16" fill="currentColor"><path d="M10.5 1.5a6.5 6.5 0 104 11 5.5 5.5 0 01-4-11z"/></svg>';
+const sun='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="3.4"/><g stroke="currentColor" stroke-width="1.5"><path d="M8 0v2.5M8 13.5V16M0 8h2.5M13.5 8H16M2.3 2.3l1.8 1.8M11.9 11.9l1.8 1.8M2.3 13.7l1.8-1.8M11.9 4.1l1.8-1.8"/></g></svg>';
+$("footTop").innerHTML=`<span class="mono" id="clock"></span><button class="toggle" id="toggle" aria-label="toggle dark mode"></button>`;
+function setTheme(t){
+  document.documentElement.dataset.theme=t;
+  $("toggle").innerHTML=t==="dark"?sun:moon;
+  try{localStorage.setItem("cris-theme",t)}catch(e){}
+}
+let saved=null; try{saved=localStorage.getItem("cris-theme")}catch(e){}
+setTheme(saved||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+$("toggle").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+function tick(){
+  try{$("clock").textContent="Labelle "+new Intl.DateTimeFormat("en-CA",{timeZone:ME.timezone,hour:"numeric",minute:"2-digit"}).format(new Date())}
+  catch(e){$("clock").textContent="Labelle, QC"}
+}
+tick(); setInterval(tick,20000);
+
+/* ============================================================
+   HERO WORDMARK  ("crist" + Neo as the "o" + "bal")
+   ============================================================ */
+$("word").innerHTML=`crist<span class="o" id="wordO" title="hi, I'm Neo">${px("neo")}</span>bal`;
+const faces=["neo","cali","ramses","diego"]; let fi=0;
+$("wordO").onclick=()=>{ fi=(fi+1)%faces.length; $("wordO").innerHTML=px(faces[fi]); };
+$("tag").innerHTML=`I make dense info feel calm: ${px("mic")}<b>media replies</b>, ${px("cali")}<b>social stories</b>, and ${px("floppy")}<b>small web tools</b>.`;
+
+/* ============================================================
+   KEYCHAIN (tug the charms!)
+   ============================================================ */
+const svg=$("keychain"), NS="http://www.w3.org/2000/svg";
+const RING={x:300,y:58,r:24};
+const STIFF=9000, DAMP=1.7;   // spring feel: higher STIFF = snappier, higher DAMP = settles faster
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||svg).appendChild(e);return e}
+
+// clasp + ring
+el("rect",{x:291,y:-30,width:18,height:40,rx:7,fill:"none",stroke:"#9a9a9a","stroke-width":4});
+el("rect",{x:296,y:4,width:8,height:12,fill:"#9a9a9a"});
+el("circle",{cx:RING.x,cy:RING.y,r:RING.r,fill:"none",stroke:"#a9a9a9","stroke-width":6});
+el("circle",{cx:RING.x,cy:RING.y,r:RING.r,fill:"none",stroke:"#e4e4e4","stroke-width":1.5,"stroke-dasharray":"22 120"});
+
+const chainLayer=el("g",{}), charmLayer=el("g",{});
+const charms=CHARMS.map((c,i)=>{
+  const r=rects(c.sprite);
+  const ax=RING.x+(i-(CHARMS.length-1)/2)*4, ay=RING.y+RING.r-2;
+  const chain=el("line",{stroke:"#b4b4b4","stroke-width":4,"stroke-linecap":"round","stroke-dasharray":"0 7"},chainLayer);
+  const g=el("g",{class:"charm","data-i":i},charmLayer);
+  el("circle",{cx:0,cy:0,r:5,fill:"none",stroke:"#a9a9a9","stroke-width":2.5},g);
+  const art=el("g",{transform:`translate(${-r.w*c.scale/2},4) scale(${c.scale})`},g);
+  art.innerHTML=r.svg;
+  return {...c, ax, ay, th:c.rest+(Math.random()-.5)*.6, v:0, g, chain, w:r.w*c.scale, h:r.h*c.scale, drag:false};
+});
+
+function svgPoint(e){
+  const p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+let held=null, lastP=null, lastT=0;
+charms.forEach(c=>{
+  c.g.addEventListener("pointerdown",e=>{
+    held=c; c.drag=true; c.g.classList.add("drag");
+    c.lastTh=c.th; c.lastT=performance.now();
+    try{svg.setPointerCapture(e.pointerId)}catch(_){}
+    e.preventDefault();
+  });
+  c.g.addEventListener("touchstart",e=>e.preventDefault(),{passive:false}); // stop iPad scrolling while tugging
+});
+svg.addEventListener("pointermove",e=>{
+  const p=svgPoint(e), now=performance.now();
+  if(held){
+    const th=Math.atan2(p.x-held.ax, p.y-held.ay);
+    const dt=Math.max(.008,(now-held.lastT)/1000);
+    held.v=(th-held.th)/dt; held.th=th; held.lastT=now;
+  }else if(lastP){
+    // brushing past the charms nudges them
+    const dt=Math.max(.008,(now-lastT)/1000), vx=(p.x-lastP.x)/dt;
+    charms.forEach(c=>{
+      const cx=c.ax+Math.sin(c.th)*(c.len+c.h/2), cy=c.ay+Math.cos(c.th)*(c.len+c.h/2);
+      const d=Math.hypot(p.x-cx,p.y-cy);
+      if(d<70) c.v+=vx*0.00022*(1-d/70);
+    });
+  }
+  lastP=p; lastT=now;
+});
+function release(){ if(held){ held.v=Math.max(-14,Math.min(14,held.v)); held.drag=false; held.g.classList.remove("drag"); held=null; } }
+svg.addEventListener("pointerup",release); svg.addEventListener("pointercancel",release);
+svg.addEventListener("pointerleave",()=>{lastP=null});
+
+let prevT=performance.now();
+function frame(t){
+  const dt=Math.min(.033,(t-prevT)/1000); prevT=t;
+  charms.forEach((c,i)=>{
+    if(!c.drag){
+      const sway=Math.sin(t/1000*.8+i*1.7)*.35;   // gentle idle breeze
+      const a=-(STIFF/c.len)*(c.th-c.rest)-DAMP*c.v+sway;
+      c.v+=a*dt; c.th+=c.v*dt;
+    }
+    const x=c.ax+Math.sin(c.th)*c.len, y=c.ay+Math.cos(c.th)*c.len;
+    c.chain.setAttribute("x1",c.ax); c.chain.setAttribute("y1",c.ay);
+    c.chain.setAttribute("x2",x); c.chain.setAttribute("y2",y);
+    c.g.setAttribute("transform",`translate(${x},${y}) rotate(${-c.th*180/Math.PI})`);
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ============================================================
+   WORK SHOWCASE  (fake screens + sticky scroll)
+   ============================================================ */
+function iso(){
+  let s='<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#1d1d1d" stroke-width="1.1">';
+  const dx=26, dy=15;
+  for(let row=-2;row<9;row++)for(let col=-1;col<9;col++){
+    if((row*7+col*3)%5===0) continue;
+    const x=col*dx*2+(row%2?dx:0), y=row*dy*1.6+20, h=12+((row*3+col*5)%3)*10;
+    s+=`<path d="M${x} ${y-h} l${dx} ${-dy} l${dx} ${dy} l${-dx} ${dy}z M${x} ${y-h} v${h} l${dx} ${dy} v${-h} M${x+dx*2} ${y-h} v${h} l${-dx} ${dy}"/>`;
+  }
+  return s+"</svg>";
+}
+function chromo(){
+  let s='<svg viewBox="0 0 64 40" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges"><rect width="64" height="40" fill="#000"/>';
+  const layers=[["#1f3cff",14,.25,1],["#00c853",22,.4,3],["#ff1f1f",30,.6,5]];
+  for(let i=0;i<40;i++) s+=`<rect x="${(i*37)%64}" y="${(i*13)%14}" width="1" height="1" fill="#3b5bff"/>`;
+  layers.forEach(([c,base,f,seed])=>{for(let x=0;x<64;x++){const y=Math.round(base-4*Math.abs(Math.sin(x*f*.35+seed))-2*Math.sin(x*f+seed));s+=`<rect x="${x}" y="${y}" width="1" height="${40-y}" fill="${c}"/>`}});
+  return s+"</svg>";
+}
+const SCREENS={
+  folders:()=>`<div class="m m-folders">${[["Cats","#f5c84c"],["Recipes","#f2a28a"],["Labelle","#9fc7a2"],["Ideas","#b9b0f0"],["Receipts","#e8dccb"],["Music","#8ec5f2"]].map(([n,c])=>`<div class="fold" style="--c:${c}">${n}</div>`).join("")}</div>`,
+  journal:()=>`<div class="m m-journal"><div class="page"><div class="lf">${px("leaf")}</div><div class="d">Dec 17</div>${[88,72,94,60,80,45].map(w=>`<div class="ln" style="width:${w}%"></div>`).join("")}</div></div>`,
+  grid:()=>{const rows=[["kick","#b37bff","1000100010001000"],["snare","#ff6fae","0000100000001001"],["hat","#5ce1e6","1010101010111010"],["bass","#ffd166","1001001000100100"]];
+    return `<div class="m m-grid"><div class="head"></div>${rows.map(([n,c,p])=>`<div class="row" style="--c:${c}"><span>${n}</span>${[...p].map(b=>`<b class="${b==="1"?"l":""}"></b>`).join("")}</div>`).join("")}</div>`},
+  chromo:()=>`<div class="m m-chromo">${chromo()}</div>`,
+  bloom:()=>{const t=[["2","#d3e1c1"],["",""],["4","#c4dba8"],["8","#f4c7da"],["",""],["16","#eaa2c3"],["2","#d3e1c1"],["",""],["32","#e86aa8"],["4","#c4dba8"],["",""],["2","#d3e1c1"],["",""],["64","#f7d34a"],["8","#f4c7da"],["",""]];
+    return `<div class="m m-bloom"><div class="board">${t.map(([n,c])=>`<div class="tile" style="${c?`background:${c}`:""}">${n}</div>`).join("")}</div></div>`},
+  iso:()=>`<div class="m m-iso">${iso()}</div>`,
+  cue:()=>{const d=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], posts={0:[["Diego · reel","#f7c9a8"]],1:[["Cali · story","#f2d8b5"],["poll","#dfe9f7"]],3:[["Ramses · reel","#f4e3b0"]],4:[["Neo · nap pic","#e9e3f5"]],5:[["all 4 · carousel","#d8efd9"],["Diego · story","#f7c9a8"]]};
+    return `<div class="m m-cue">${d.map((n,i)=>`<div class="day"><span class="dn">${n}</span>${(posts[i]||[]).map(([t,c])=>`<span class="chip" style="--c:${c}">${t}</span>`).join("")}</div>`).join("")}</div>`},
+  trace:()=>`<div class="m m-trace"><div class="tl"><span class="ink">écureuil</span></div><div class="tl"><span>écureuil</span></div><div class="tl"><span>la grenouille</span></div></div>`,
+};
+$("screens").innerHTML=PROJECTS.map((p,i)=>`<div class="scr" data-i="${i}">${SCREENS[p.screen]()}</div>`).join("");
+const scrs=[...document.querySelectorAll(".scr")];
+const work=$("work"), N=PROJECTS.length;
+work.style.height=`calc(${N} * 75vh + 100vh)`;
+let cur=-1;
+function show(i){
+  if(i===cur) return; cur=i; const p=PROJECTS[i];
+  scrs.forEach((s,k)=>s.classList.toggle("on",k===i));
+  $("url").textContent=p.url.replace(/^https?:\/\//,"");
+  $("ghost").innerHTML=px(p.icon);
+  $("count").textContent=`${i+1}/${N}`;
+  const body=$("infoBody"); body.classList.add("out");
+  setTimeout(()=>{
+    const live=p.status==="live";
+    body.innerHTML=`<div class="icon">${px(p.icon)}</div>
+      <span class="status mono" style="--dot:${live?"#2fbf71":"#f5a524"}">${p.status}</span>
+      <h3>${p.name}</h3><div class="kind mono">${p.kind}</div>
+      <p>${p.blurb}</p>
+      <a class="go" href="${p.url}" target="_blank" rel="noopener">${live?"open it ↗":"peek at it ↗"}</a>`;
+    body.classList.remove("out");
+  },180);
+}
+function onScroll(){
+  const r=work.getBoundingClientRect(), span=r.height-innerHeight;
+  const prog=Math.min(1,Math.max(0,-r.top/span));
+  $("progBar").style.width=(prog*100)+"%";
+  show(Math.min(N-1,Math.floor(prog*N*0.999)));
+}
+function jump(i){
+  i=(i+N)%N; const top=work.offsetTop, span=work.offsetHeight-innerHeight;
+  scrollTo({top:top+span*(i+.5)/N,behavior:"smooth"});
+}
+$("prev").onclick=()=>jump(cur-1); $("next").onclick=()=>jump(cur+1);
+let ticking=false;
+addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{onScroll();ticking=false})}},{passive:true});
+addEventListener("resize",onScroll); onScroll();
+
+/* ============================================================
+   POLAROID STRIP + CTA + DIEGO
+   ============================================================ */
+const pol=STRIP.map((s,i)=>`<div class="pol" style="--r:${[-4,3,-2,5,-3,2,-5,4,-1][i%9]}deg"><div class="ph" style="--c:${s.c}">${px(s.s)}</div><div class="cap">${s.cap}</div></div>`).join("");
+$("track").innerHTML=pol+pol;   // doubled so the loop is seamless
+
+$("ctaLabel").textContent=ME.openTo;
+$("ctaBtns").innerHTML=`<a class="btn dark" href="mailto:${ME.email}">${icons.mail} Email me</a>
+  <a class="btn" href="${ME.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>
+  <a class="btn" href="${ME.github}" target="_blank" rel="noopener">GitHub ↗</a>`;
+$("peek").insertAdjacentHTML("beforeend",px("diego"));
+let di=0; $("peek").onclick=()=>{di=(di+1)%DIEGO_SAYS.length;$("bubble").textContent=DIEGO_SAYS[di]};
+
+/* ============================================================
+   ABOUT + EXPERIENCE
+   ============================================================ */
+function landscape(){
+  const W=48,H=36; let r=`<rect width="${W}" height="${H}" fill="#f4c9a0"/><rect x="33" y="6" width="5" height="5" fill="#ffe9b8"/>`;
+  const ridge=(base,amp,f,col,seed)=>{for(let x=0;x<W;x++){const y=Math.round(base-amp*(.5+.5*Math.sin(x*f+seed))-amp*.4*Math.sin(x*f*2.3+seed*2));r+=`<rect x="${x}" y="${y}" width="1" height="${H-y}" fill="${col}"/>`}};
+  ridge(19,6,.18,"#c4958d",1); ridge(23,5,.26,"#7f6274",3); ridge(26,3,.42,"#3f4b50",5);
+  r+=`<rect x="0" y="27" width="${W}" height="9" fill="#5f8fa3"/>`;
+  for(let i=0;i<14;i++) r+=`<rect x="${(i*11)%W}" y="${28+(i*5)%7}" width="${2+i%3}" height="1" fill="#9cc3d1"/>`;
+  [3,7,40,44].forEach((x,k)=>{const b=27,h=7+k%2*2;for(let j=0;j<h;j++){const w=Math.max(1,Math.floor(j/2)*2+1);r+=`<rect x="${x-Math.floor(w/2)}" y="${b-h+j}" width="${w}" height="1" fill="#22312a"/>`}});
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">${r}</svg>`;
+}
+$("land").innerHTML=landscape();
+$("neoPic").innerHTML=px("neo",'style="width:46%;height:auto"');
+$("aboutText").innerHTML=ABOUT.map(t=>`<p>${t}</p>`).join("");
+const rowsHTML=a=>a.map(([r,o,y])=>`<div class="xrow"><b>${r}</b><span>${o}</span><em class="mono">${y}</em></div>`).join("");
+$("xp").innerHTML=rowsHTML(XP); $("edu").innerHTML=rowsHTML(EDU);
+
+/* ============================================================
+   SIDEBAR NAV: highlight the section you're in
+   ============================================================ */
+const navLinks=[...document.querySelectorAll("#nav a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle("on",a.dataset.s===e.target.id))})},{rootMargin:"-45% 0px -50% 0px"});
+["home","work","about","experience"].forEach(id=>io.observe($(id)));
+</script>
+</body>
+</html>
