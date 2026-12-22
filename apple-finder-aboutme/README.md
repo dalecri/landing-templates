@@ -1,18 +1,20 @@
-# Apple Finder — About Me
+# Apple Finder, About Me
 
-An about-me page styled as a macOS Finder window: sidebar folders, a file grid, and a preview pane, all in one self-contained HTML file.
+An about-me page you browse like a Mac Finder window (computer and iPad) or the iPhone Files app (phone): folders, icon and list views, search, and previews for a note, a résumé, pictures and web projects.
 
-Origin: built April 2026 as dalecri/apple-finder-aboutme; shelved 2026-10-28 during the repo consolidation.
+Persona: Noa Castell, a fictional product designer in Halifax. All links point to example.com.
+
+Origin: built April 2026 as dalecri/apple-finder-aboutme; shelved 2026-10-28 during the repo consolidation. Rebuilt 2026-12-22 in plain JavaScript (was React + Babel + Tailwind from CDNs), with broken controls fixed and the personal content replaced by a made-up person.
 
 ## Files
 
-- `index.html` — everything (35,703 B).
+- `index.html` — everything (43,421 B).
 
 ## Dependencies
 
-One HTML file, no build, but NOT offline-self-contained: at runtime it loads React, ReactDOM, Babel standalone, Tailwind, and Lucide from public CDNs (unpkg) plus Google Fonts, so it needs an internet connection.
+None. One HTML file with no outside scripts, fonts or images (the pictures are drawn as inline SVG), so it works offline.
 
 ## Reuse hooks
 
-- Replace the name, bio, and folder contents in the markup to make it anyone's Finder.
-- The window chrome, sidebar, and preview pane are plain HTML/CSS; restyle by editing the embedded stylesheet.
+- **Look:** the "MAIN KNOBS" block at the top of the `<style>` (accent colour, window size, sidebar width, icon size).
+- **Content:** the "MAIN KNOBS" block at the top of the `<script>`: `PROFILE` (name, role, email), `FILES` (every folder and file), `SIDEBAR` and `TABS`.
