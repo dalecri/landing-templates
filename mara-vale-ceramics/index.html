@@ -1,66 +1,681 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mara Vale — ceramics, Montréal</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mara Vale · Ceramics, Montréal</title>
+<meta name="claude:search" content="A one-page portfolio for a fictional ceramicist. A lit, speckled pot spins on a potter's wheel in front of a giant raised name; drag the clay to reshape it and it is fired and glazed when you let go. Five forms to pick from, a short studio note and an email. Pottery wheel, ceramics landing page template.">
 <meta name="description" content="Small-batch ceramic vessels for the everyday table. A fictional portfolio template for Mara Vale, Montréal.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-/* TEMPLATE INPUTS: Mara Vale / ceramics / Montréal / rotational drag physics.
-   Edit the static copy and project rows below. Artwork is inline SVG, not an asset.
-   Accent: fired copper. No requests other than the optional Google Font. */
-:root{--ground:#171918;--ink:#eee9dc;--muted:#a2a59c;--line:#383c37;--accent:#d69670;--font:'Space Mono',monospace}
-*{box-sizing:border-box}html{background:var(--ground);color:var(--ink)}body{margin:0;font-family:var(--font);font-size:12px}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit}a{color:inherit;text-underline-offset:6px}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}button{cursor:pointer}::selection{background:var(--accent);color:var(--ground)}.page{max-width:1600px;margin:auto;padding:28px 42px 0}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:23px;gap:15px}.identity{font-weight:700;letter-spacing:-.05em;font-size:19px}.place{color:var(--muted);font-size:11px}.place:before{content:'▪';color:var(--accent);margin-right:12px}main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,.85fr);position:relative}.workbench{position:relative;min-height:720px;border-right:1px solid var(--line);padding:38px 38px 30px 0;display:flex;flex-direction:column}h1{font-size:clamp(27px,3.3vw,49px);font-weight:400;line-height:1.25;letter-spacing:-.065em;margin:0;max-width:650px}h1 span{color:var(--accent)}.wheel{position:relative;display:grid;place-items:center;flex:1;min-height:400px;isolation:isolate}.wheel{overflow:hidden}.wheel:before,.wheel:after{pointer-events:none}.wheel:before{position:absolute;content:'';width:92%;height:80%;border:1px solid var(--line);border-radius:50%;transform:rotate(-18deg);opacity:.55}.wheel:after{content:'+';position:absolute;left:0;top:51%;color:var(--muted);font-size:17px}.sculpture{width:100%;height:auto;max-height:490px;overflow:visible;touch-action:pan-y;cursor:grab;outline-offset:-20px!important}.sculpture.dragging{cursor:grabbing}.grooves{transform-origin:300px 395px}.pot{transform-origin:300px 300px;transition:opacity .12s}.piece{display:none}.piece.active{display:inline}.floor{fill:#111312}.ceramic{fill:url(#clay);stroke:#ba8666;stroke-width:1.1}.rim{fill:#523f32;stroke:#d5a382;stroke-width:2}.inside{fill:#2c2922}.ring{fill:none;stroke:#797c6e;stroke-width:.65;opacity:.35}.scratch{fill:none;stroke:#edc2a0;stroke-width:.7;opacity:.18}.wheel-footer{display:flex;align-items:center;justify-content:space-between;gap:15px}.selected-caption{display:flex;gap:14px;align-items:baseline}.selected-caption span:first-child{color:var(--accent)}.selected-caption span:last-child{color:var(--muted);font-size:11px}.arrows{display:flex;gap:8px}.arrows button{background:transparent;border:1px solid var(--line);border-radius:50%;width:39px;height:39px;font-size:19px}.arrows button:hover{color:var(--accent);border-color:var(--accent)}.ledger{padding:40px 0 0 36px;display:flex;flex-direction:column}.ledger-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:25px;color:var(--muted)}h2{font-size:11px;font-weight:400;margin:0}.ledger-title span{font-size:10px}ol{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line)}li:last-child{border-bottom:1px solid var(--line)}.project{display:grid;grid-template-columns:24px 1fr 15px;gap:13px;padding:22px 0;width:100%;background:none;border:0;text-align:left;align-items:start}.number{font-size:10px;color:var(--muted);padding-top:6px}.project strong{font-size:21px;letter-spacing:-.05em;font-weight:400;display:block;margin-bottom:7px}.project small{font-size:11px;color:var(--muted);line-height:1.7;display:block;max-width:300px}.mark{color:var(--muted);padding-top:4px}.project[aria-pressed=true] strong,.project[aria-pressed=true] .number,.project[aria-pressed=true] .mark{color:var(--accent)}.project:hover strong{color:var(--accent)}.about{margin:35px 0 32px;max-width:400px;color:var(--muted);font-size:11px;line-height:1.9}.about em{font-style:normal;color:var(--ink)}footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:25px 0 28px;gap:20px}footer a{font-size:14px;text-decoration:none}footer a span{color:var(--accent);margin-left:15px}footer p{margin:0;color:var(--muted);font-size:10px}.enhanced-only{visibility:hidden}.enhanced .enhanced-only{visibility:visible}noscript p{color:var(--muted);font-size:11px} @media(min-width:1300px){.workbench{min-height:800px}.project{padding:27px 0}.ledger{padding-left:52px}.about{margin-top:42px}}@media(max-width:760px){.page{padding:22px 22px 0}header{padding-bottom:20px}.identity{font-size:17px}.place{font-size:10px}main{grid-template-columns:1fr}.workbench{min-height:0;border-right:0;padding:30px 0 26px}h1{font-size:31px;max-width:440px}.wheel{min-height:310px;margin:8px -8px}.sculpture{max-height:350px}.wheel-footer{padding-top:0}.ledger{padding:27px 0 0;border-top:1px solid var(--line)}.ledger-title{margin-bottom:20px}.project{padding:21px 0}.project strong{font-size:22px}.project small{max-width:270px}.about{margin:28px 0}footer{align-items:flex-start;flex-direction:column;gap:18px;padding:24px 0 30px}footer a{font-size:13px}.selected-caption{gap:11px}.selected-caption span:last-child{font-size:10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.maker{display:flex;align-items:flex-start;gap:19px;margin:35px 0 32px}.portrait{width:80px;height:90px;flex:0 0 80px;image-rendering:pixelated;border:1px solid var(--line)}.maker .about{margin:0;flex:1;min-width:0}@media(max-width:760px){.maker{gap:16px;margin:28px 0}.portrait{width:64px;height:72px;flex-basis:64px}}
+/* =====================================================================
+   MARA VALE · CERAMICS  (fictional persona, one-file template)
+   The big idea: a real-looking pot spins on a potter's wheel in front of
+   a giant raised name. Drag the clay to reshape it. Let go and it is
+   fired in a quick kiln flash and comes out glazed.
+   ===================================================================== */
+
+/* ---------- COLOURS & FONTS (easy knobs) ---------- */
+:root{
+  --plaster:#e7ddcc;      /* page background, like a studio wall */
+  --relief:#f4eee3;       /* front face of the big raised name */
+  --relief-side:#cdbb9f;  /* the 3D side of the big name (set in the script too) */
+  --ink:#2d231c;          /* main text */
+  --muted:#7b6d5e;        /* quieter text */
+  --clay:#b4542f;         /* the one accent: raw terracotta */
+  --font:'Archivo',system-ui,sans-serif;   /* one family: wide and heavy for the name, plain for text */
+}
+
+*{box-sizing:border-box}
+html{background:var(--plaster);color:var(--ink);color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:16px;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--clay);outline-offset:4px}
+::selection{background:var(--clay);color:var(--relief)}
+
+/* Fine grain over the whole page so it feels like plaster, not a screen */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .12 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- HERO: the wheel ---------- */
+.hero{position:relative;height:100svh;min-height:620px;max-height:1100px;display:flex;flex-direction:column;
+  padding:20px clamp(18px,4vw,52px) 18px;
+  /* a soft studio light falling from the upper left */
+  background:radial-gradient(120% 90% at 30% 20%,rgba(255,250,240,.55),rgba(255,250,240,0) 60%)}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--muted);position:relative;z-index:3}
+.top a{text-decoration:none}
+.top a:hover{color:var(--clay)}
+
+.stage{position:relative;flex:1;min-height:0}
+
+/* The giant raised name. It sits BEHIND the pot, so the pot overlaps it. */
+.name{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-bottom:16%;font-weight:900;font-stretch:118%;
+  font-size:clamp(92px,21vw,300px);line-height:.82;letter-spacing:-.045em;color:var(--relief);
+  user-select:none;-webkit-user-select:none;pointer-events:none}
+.name span{display:block}
+.name span:last-child{margin-left:.55em}
+
+/* The canvas that draws the wheel and the pot, on top of the name */
+#wheel{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-8px}
+#wheel.dragging{cursor:grabbing}
+
+.below{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;position:relative;z-index:3;min-height:2.4em}
+.line{font-size:clamp(18px,2.1vw,26px);font-weight:400;letter-spacing:-.01em;line-height:1.2;margin:0;max-width:32ch}
+.hint{color:var(--clay);font-size:14px;white-space:nowrap;transition:opacity .6s}
+.hint.gone{opacity:0}
+
+.forms{display:flex;flex-wrap:wrap;gap:4px clamp(14px,2.6vw,38px);margin-top:12px;padding-top:12px;
+  border-top:1px solid rgba(45,35,28,.16);position:relative;z-index:3;list-style:none;padding-left:0}
+.form{background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;color:var(--muted);font-weight:500;font-size:16px}
+.form:hover{color:var(--ink)}
+.form[aria-pressed=true]{color:var(--ink)}
+.form[aria-pressed=true] .label{text-decoration:underline 2px var(--clay);text-underline-offset:7px}
+
+/* ---------- STUDIO ---------- */
+.studio{max-width:1400px;margin:0 auto;padding:clamp(80px,12vw,160px) clamp(18px,4vw,52px) clamp(50px,7vw,90px);
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,80px);align-items:end}
+.studio h2{margin:0;font-weight:900;font-stretch:118%;font-size:clamp(46px,7.4vw,112px);line-height:.88;letter-spacing:-.05em;color:var(--clay)}
+.studio p{margin:0 0 30px;max-width:44ch;color:var(--muted)}
+.mail{font-weight:700;font-size:clamp(22px,3vw,38px);letter-spacing:-.02em;text-decoration:none;border-bottom:3px solid var(--clay);padding-bottom:2px}
+.mail:hover{color:var(--clay)}
+
+@media (max-width:760px){
+  .hero{min-height:640px}
+  .name{padding-bottom:30%;font-size:clamp(80px,26vw,190px)}
+  .name span:last-child{margin-left:.35em}
+  .studio{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body><div class="page">
-<header><div class="identity">Mara Vale</div><div class="place">Ceramics · Montréal</div></header>
-<main>
-<section class="workbench" aria-label="Ceramic work">
-<h1>Quiet vessels.<br>For tables <span>lived around.</span></h1>
-<div class="wheel">
-<svg class="sculpture" viewBox="0 0 600 510" role="img" aria-label="Terracotta ceramic bowl on a potter’s wheel">
-<defs><linearGradient id="clay" x1="0" x2="1"><stop stop-color="#72513d"/><stop offset=".28" stop-color="#c08a66"/><stop offset=".6" stop-color="#d19b74"/><stop offset="1" stop-color="#856147"/></linearGradient><radialGradient id="plate"><stop stop-color="#525649"/><stop offset="1" stop-color="#282e28"/></radialGradient><pattern id="speckle" width="17" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="8" r=".7" fill="#211e19" opacity=".25"/><circle cx="12" cy="2" r=".5" fill="#f5d1ac" opacity=".2"/></pattern></defs>
-<ellipse class="floor" cx="300" cy="425" rx="232" ry="58"/>
-<path d="M74 389v16c0 76 452 76 452 0v-16" fill="#292e28" stroke="#484e41"/>
-<ellipse cx="300" cy="389" rx="226" ry="66" fill="url(#plate)" stroke="#737969"/>
-<g class="grooves"><ellipse class="ring" cx="300" cy="389" rx="204" ry="55"/><ellipse class="ring" cx="300" cy="389" rx="174" ry="46"/><ellipse class="ring" cx="300" cy="389" rx="142" ry="36"/><path class="ring" d="M98 403Q300 348 501 401M106 369Q300 430 490 372"/><g id="wheel-tick"><path d="M496 389h18" stroke="#d69670" stroke-width="3"/></g></g>
-<g class="pot">
-<g class="piece active" data-art="0"><ellipse cx="301" cy="389" rx="112" ry="24" fill="#121713" opacity=".6"/><path class="ceramic" d="M148 263Q155 355 240 389Q300 408 360 389Q445 355 452 263Z"/><path d="M148 263Q155 355 240 389Q300 408 360 389Q445 355 452 263Z" fill="url(#speckle)"/><ellipse class="rim" cx="300" cy="263" rx="152" ry="54"/><ellipse class="inside" cx="300" cy="264" rx="139" ry="43"/><path d="M166 273Q300 331 434 273" fill="none" stroke="#9f7355" stroke-width="6" opacity=".5"/><path class="scratch" d="M163 296Q300 369 437 296M180 325Q300 393 420 325M208 357Q300 401 392 357"/></g>
-<g class="piece" data-art="1"><path class="ceramic" d="M229 166L211 342Q213 392 300 398Q387 392 389 342L371 166Z"/><path class="scratch" d="M216 310Q300 344 384 310M219 281Q300 315 381 281M224 223Q300 257 376 223"/><ellipse class="rim" cx="300" cy="166" rx="71" ry="24"/><ellipse class="inside" cx="300" cy="166" rx="60" ry="17"/></g>
-<g class="piece" data-art="2"><path class="ceramic" d="M135 340Q150 390 300 398Q450 390 465 340Z"/><ellipse class="rim" cx="300" cy="340" rx="165" ry="49"/><ellipse class="ceramic" cx="300" cy="338" rx="142" ry="35"/><ellipse class="scratch" cx="300" cy="338" rx="120" ry="27"/></g>
-<g class="piece" data-art="3"><path d="M358 247Q444 237 433 303Q428 347 366 336" fill="none" stroke="#a87756" stroke-width="18"/><path class="ceramic" d="M220 246L232 365Q300 405 368 365L380 246Z"/><ellipse class="rim" cx="300" cy="246" rx="80" ry="28"/><ellipse class="inside" cx="300" cy="246" rx="69" ry="20"/><path class="scratch" d="M227 302Q300 339 373 302M231 330Q300 365 369 330"/></g>
-<g class="piece" data-art="4"><path class="ceramic" d="M267 171L260 225Q180 254 188 329Q192 396 300 398Q408 396 412 329Q420 254 340 225L333 171Z"/><ellipse class="rim" cx="300" cy="171" rx="33" ry="12"/><ellipse class="inside" cx="300" cy="171" rx="24" ry="7"/><path class="scratch" d="M199 293Q300 342 401 293M193 324Q300 371 407 324M213 363Q300 400 387 363"/></g>
-</g></svg></div>
-<div class="wheel-footer"><div class="selected-caption" aria-live="polite"><span id="current-number">01</span><span id="current-name">Gathering bowl</span></div><div class="arrows enhanced-only"><button id="previous" aria-label="Previous ceramic project">←</button><button id="next" aria-label="Next ceramic project">→</button></div></div>
+<body>
+
+<section class="hero" aria-label="Mara Vale, ceramics">
+  <div class="top"><span>Ceramics · Montréal</span><a href="#studio">Studio ↓</a></div>
+
+  <div class="stage" id="stage">
+    <h1 class="name" id="name"><span>Mara</span><span>Vale</span></h1>
+    <canvas id="wheel" tabindex="0" role="img" aria-label="A ceramic bowl turning on a potter's wheel. Drag it to reshape the clay."></canvas>
+  </div>
+
+  <div class="below">
+    <p class="line" id="line" aria-live="polite">A broad, low bowl that gives shared meals a centre.</p>
+    <span class="hint" id="hint">Drag the clay</span>
+  </div>
+
+  <!-- The five forms. Tap one and it rises from the clay, then gets fired. -->
+  <ul class="forms" id="forms">
+    <li><button class="form" aria-pressed="true"><span class="label">Gathering bowl</span></button></li>
+    <li><button class="form" aria-pressed="false"><span class="label">Window vase</span></button></li>
+    <li><button class="form" aria-pressed="false"><span class="label">Evening plate</span></button></li>
+    <li><button class="form" aria-pressed="false"><span class="label">First cup</span></button></li>
+    <li><button class="form" aria-pressed="false"><span class="label">Still bottle</span></button></li>
+  </ul>
 </section>
-<section class="ledger" aria-labelledby="ledger-heading"><div class="ledger-title"><h2 id="ledger-heading">Selected forms</h2><span>01—05</span></div>
-<ol>
-<li><button class="project" aria-pressed="true"><span class="number">01</span><span><strong>Gathering bowl</strong><small>A broad, low bowl that gives shared meals a centre.</small></span><span class="mark" aria-hidden="true">↗</span></button></li>
-<li><button class="project" aria-pressed="false"><span class="number">02</span><span><strong>Window vase</strong><small>A slender vessel for a branch, a stem, or nothing.</small></span><span class="mark" aria-hidden="true">↗</span></button></li>
-<li><button class="project" aria-pressed="false"><span class="number">03</span><span><strong>Evening plate</strong><small>A generous rim and a shallow well for slow dinners.</small></span><span class="mark" aria-hidden="true">↗</span></button></li>
-<li><button class="project" aria-pressed="false"><span class="number">04</span><span><strong>First cup</strong><small>Warm clay, a full handle, and room for a little more.</small></span><span class="mark" aria-hidden="true">↗</span></button></li>
-<li><button class="project" aria-pressed="false"><span class="number">05</span><span><strong>Still bottle</strong><small>A round-bellied form with a narrow, unhurried neck.</small></span><span class="mark" aria-hidden="true">↗</span></button></li>
-</ol>
-<div class="maker"><svg class="portrait" viewBox="0 0 32 36" role="img" aria-labelledby="portrait-title" shape-rendering="crispEdges"><title id="portrait-title">Pixel portrait of fictional ceramicist Mara Vale</title><rect width="32" height="36" fill="#292e28"/><path d="M0 29h32v7H0z" fill="#343b31"/><path d="M8 12h2V7h3V5h9v2h3v4h2v13H7V12z" fill="#171918"/><path d="M11 11h3V9h7v3h3v9h-2v3h-3v4h-6v-4h-3v-4H9v-7h2z" fill="#d69670"/><path d="M11 11h3V9h7v3h3v3h-3v-3h-7v3h-3z" fill="#bb7e59"/><path d="M13 16h2v2h-2zm7 0h2v2h-2z" fill="#242823"/><path d="M17 17h1v4h-2v-1h1zM15 23h5v1h-5z" fill="#986348"/><path d="M13 25h2v2h4v-2h2v2h4v2h3v7H4v-5h2v-3h7z" fill="#bbbca9"/><path d="M11 27h2v5h8v-5h2v9H10v-5h1z" fill="#686f5f"/><path d="M13 33h7v1h-7z" fill="#909781"/><path d="M24 18h1v3h-1z" fill="#eee9dc"/><path d="M3 4h4v1H3zM3 4h1v4H3zM25 31h4v1h-4zM28 28h1v4h-1z" fill="#656d5e"/></svg><p class="about"><em>Clay, in small quantities.</em> Mara Vale is a ceramicist in Montréal, making small-batch tableware and vessels. The work follows simple curves, earthy surfaces, and the small irregularities that let a handmade object feel at home.</p></div>
-</section></main>
-<footer><a href="mailto:hello@maravale.example">hello@maravale.example <span aria-hidden="true">↗</span></a><p>Mara Vale · Montréal</p></footer>
-</div>
+
+<section class="studio" id="studio">
+  <h2>Clay, in small quantities.</h2>
+  <div>
+    <p>Mara Vale throws small batches of tableware in a shared studio in Montréal: simple curves, earthy glazes, and the small irregularities that let a handmade piece feel at home.</p>
+    <a class="mail" href="mailto:hello@maravale.example">hello@maravale.example</a>
+  </div>
+</section>
+
 <script>
-(()=>{'use strict';
-const rows=[...document.querySelectorAll('.project')],arts=[...document.querySelectorAll('.piece')],svg=document.querySelector('.sculpture'),tick=document.querySelector('#wheel-tick'),pot=document.querySelector('.pot'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let selected=0,angle=0,target=0,raf=0,drag=null,last=0;
-function choose(index,turn=true){selected=(index+rows.length)%rows.length;rows.forEach((row,i)=>row.setAttribute('aria-pressed',String(i===selected)));arts.forEach((art,i)=>art.classList.toggle('active',i===selected));const title=rows[selected].querySelector('strong').textContent;document.querySelector('#current-name').textContent=title;document.querySelector('#current-number').textContent=String(selected+1).padStart(2,'0');svg.setAttribute('aria-label',title+'. Drag horizontally to turn the wheel, or use the arrow keys.');if(turn){target+=72;start();}}
-function paint(){const rad=angle*Math.PI/180,x=300+204*Math.cos(rad),y=389+55*Math.sin(rad);tick.setAttribute('transform',`translate(${x-505} ${y-389})`);pot.style.transform=reduce.matches?'':`skewX(${Math.sin(rad)*1.4}deg)`;}
-function frame(t){const dt=Math.min((t-last)||16,40);last=t;angle+=(target-angle)*(1-Math.exp(-dt/95));paint();if(Math.abs(target-angle)>.05)raf=requestAnimationFrame(frame);else{angle=target;paint();raf=0;}}
-function start(){if(reduce.matches){angle=target;paint();return;}if(!raf){last=0;raf=requestAnimationFrame(frame);}}
-rows.forEach((row,i)=>row.addEventListener('click',()=>choose(i)));document.querySelector('#previous').onclick=()=>choose(selected-1);document.querySelector('#next').onclick=()=>choose(selected+1);
-svg.setAttribute('tabindex','0');svg.setAttribute('role','group');svg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(selected+(e.key==='ArrowRight'?1:-1));}});
-svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,start:target,selected};svg.setPointerCapture(e.pointerId);svg.classList.add('dragging');});
-svg.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const distance=e.clientX-drag.x;target=drag.start+distance*.8;const next=((drag.selected+Math.round(distance/90))%rows.length+rows.length)%rows.length;if(next!==selected)choose(next,false);start();});
-function release(e){if(!drag||e.pointerId!==drag.id)return;drag=null;svg.classList.remove('dragging');if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);}
-svg.addEventListener('pointerup',release);svg.addEventListener('pointercancel',release);svg.addEventListener('lostpointercapture',release);document.documentElement.classList.add('enhanced');choose(0,false);
+(() => {
+'use strict';
+
+/* =====================================================================
+   EASY KNOBS: change these numbers and reload
+   ===================================================================== */
+const START_FORM       = 0;    // which form opens on the wheel (0 = Gathering bowl, 4 = Still bottle)
+const SPIN_IDLE        = 0.35; // how fast a finished piece turns (bigger = faster)
+const SPIN_THROWING    = 5.5;  // how fast the wheel spins while the clay is wet
+const MORPH_SECONDS    = 1.0;  // how long a form takes to rise when you tap its name
+const WAIT_BEFORE_FIRE = 0.7;  // pause after you let go, before the kiln flash (seconds)
+const FIRE_SECONDS     = 1.8;  // how long the kiln flash lasts (seconds)
+const CAMERA_TILT      = 0.24; // how far we look down into the pot (0 = flat side view, 0.4 = from above)
+const RENDER_SCALE     = 1;    // detail of the pot drawing (lower it to 0.7 if an older iPad stutters)
+const EXTRUDE          = 12;   // depth of the raised big name, in pixels
+const RELIEF_SIDE      = '#cdbb9f'; // colour of the big name's 3D side
+
+/* The five forms.
+   pts  = the pot's outline from foot (0) to rim (1): [height, width] pairs.
+   h    = how tall it is.  glaze = which glaze it comes out of the kiln with.  */
+const FORMS = [
+  { name:'Gathering bowl', line:'A broad, low bowl that gives shared meals a centre.', glaze:'celadon', h:0.62,
+    pts:[[0,.44],[.18,.66],[.45,.92],[.75,1.12],[1,1.2]] },
+  { name:'Window vase', line:'A slender vessel for a branch, a stem, or nothing.', glaze:'ash', h:1.75,
+    pts:[[0,.36],[.22,.5],[.48,.53],[.72,.42],[.9,.3],[1,.37]] },
+  { name:'Evening plate', line:'A generous rim and a shallow well for slow dinners.', glaze:'shino', h:0.22,
+    pts:[[0,.72],[.45,.98],[.85,1.32],[1,1.4]] },
+  { name:'First cup', line:'Warm clay, a full handle, and room for a little more.', glaze:'tenmoku', h:0.84, handle:true,
+    pts:[[0,.42],[.2,.5],[.6,.56],[1,.6]] },
+  { name:'Still bottle', line:'A round-bellied form with a narrow, unhurried neck.', glaze:'copper', h:1.38,
+    pts:[[0,.55],[.25,.82],[.5,.84],[.68,.6],[.79,.24],[.9,.17],[1,.21]] },
+];
+
+/* Glazes: base colour, edge colour (where the glaze runs thin, at the rim and on ridges),
+   pool colour (where it gathers in the bottom), shine, and how much the clay specks show through. */
+const GLAZES = {
+  celadon: { base:[138,174,152], edge:[200,216,196], pool:[86,132,110],  gloss:.75, shin:60, speck:.35, dip:.2 },
+  ash:     { base:[104,128,142], edge:[184,166,128], pool:[66,92,108],   gloss:.6,  shin:40, speck:.55, dip:.24 },
+  shino:   { base:[234,224,206], edge:[214,128,76],  pool:[242,234,220], gloss:.45, shin:30, speck:.7,  dip:.15 },
+  tenmoku: { base:[42,28,21],    edge:[156,72,34],   pool:[22,13,10],    gloss:.9,  shin:80, speck:.2,  dip:.22 },
+  copper:  { base:[142,28,36],   edge:[214,192,174], pool:[92,12,22],    gloss:.85, shin:70, speck:.25, dip:.2 },
+};
+const CUSTOM_GLAZES = ['shino','celadon','tenmoku','ash','copper']; // order used for pots you throw yourself
+
+const WET_CLAY  = [116,96,82];   // colour of wet clay on the wheel
+const FIRED_FOOT = [198,162,126]; // bare fired clay at the foot, below the glaze
+
+/* =====================================================================
+   Below here is the machinery. Comments say what each part does.
+   ===================================================================== */
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('wheel');
+const ctx = canvas.getContext('2d');
+const lineEl = document.getElementById('line');
+const hintEl = document.getElementById('hint');
+const buttons = [...document.querySelectorAll('.form')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Give the big name its 3D side: a stack of 1px shadows, then a soft cast shadow.
+(() => {
+  const s = [];
+  for (let i = 1; i <= EXTRUDE; i++) s.push(`${i*.7}px ${i}px 0 ${RELIEF_SIDE}`);
+  s.push(`${EXTRUDE*.7+6}px ${EXTRUDE+10}px 24px rgba(70,45,25,.22)`);
+  document.getElementById('name').style.textShadow = s.join(',');
 })();
-</script></body></html>
+
+/* ---------- Pot shape: 64 widths from foot to rim ---------- */
+const N = 64;
+const WALL = 0.07;        // wall thickness
+const FLOOR = 0.09;       // floor thickness
+const MIN_R = 0.12, MAX_R = 1.45, MIN_H = 0.2, MAX_H = 2.0;
+
+function outline(pts){
+  // Smooth curve through the [height, width] points (Catmull-Rom spline)
+  const out = new Float32Array(N);
+  for (let i = 0; i < N; i++){
+    const t = i/(N-1);
+    let k = 0; while (k < pts.length-2 && t > pts[k+1][0]) k++;
+    const p0 = pts[Math.max(0,k-1)], p1 = pts[k], p2 = pts[k+1], p3 = pts[Math.min(pts.length-1,k+2)];
+    const span = (p2[0]-p1[0]) || 1, u = (t-p1[0])/span;
+    const m1 = (p2[1]-p0[1])/((p2[0]-p0[0])||1)*span, m2 = (p3[1]-p1[1])/((p3[0]-p1[0])||1)*span;
+    const u2 = u*u, u3 = u2*u;
+    out[i] = (2*u3-3*u2+1)*p1[1] + (u3-2*u2+u)*m1 + (-2*u3+3*u2)*p2[1] + (u3-u2)*m2;
+  }
+  return out;
+}
+
+const pot = { r: outline([[0,.62],[.5,.68],[.85,.52],[1,.24]]), h: 0.5 }; // starts as a lump of clay
+let morph = null;            // {fromR, fromH, toR, toH, t}
+let custom = false;          // true once you've shaped it yourself
+let current = START_FORM;
+let customCount = 0;
+
+function rAt(t){
+  const f = Math.min(1, Math.max(0, t))*(N-1), i = Math.min(N-2, f|0), a = f-i;
+  return pot.r[i]*(1-a) + pot.r[i+1]*a;
+}
+
+/* ---------- Kiln state ---------- */
+let phase = 'wet';           // 'wet' (being shaped), 'waiting', 'firing', 'shown'
+let phaseTime = 0;
+let fireMix = 0;             // 0 = wet clay, 1 = fired and glazed
+let glow = 0;                // kiln heat, 0..1
+let glaze = GLAZES[FORMS[START_FORM].glaze];
+let nextGlaze = glaze;
+let spin = 0, rot = 0;       // wheel speed and angle
+let handleAlpha = 0, handleWanted = 0;
+
+/* ---------- Clay specks and the dipped glaze line (made once) ---------- */
+const TEX_A = 512;   // how finely the glaze edge is drawn around the pot
+function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+
+// Iron specks in the clay: a tiny dot here and there, the same size wherever they are on the pot
+const SPECK_SIZE = .013, SPECK_AMOUNT = 18;   // dot size, and how many in every 1000 spots
+function speck(arc, yu){
+  let x = Math.floor(arc/SPECK_SIZE), y = Math.floor(yu/SPECK_SIZE);
+  let k = Math.imul(x, 374761393) ^ Math.imul(y, 668265263);
+  k = Math.imul(k ^ (k >>> 13), 1274126177); k ^= k >>> 16;
+  const v = (k >>> 0) % 1000;
+  return v < SPECK_AMOUNT ? .45 + v/SPECK_AMOUNT*.55 : 0;
+}
+
+let dipLine = new Float32Array(TEX_A); // wobble + drips of the glaze edge, in height units
+function makeDipLine(seed){
+  const R = rng(seed), a1 = R()*6.28, a2 = R()*6.28, line = new Float32Array(TEX_A);
+  for (let i = 0; i < TEX_A; i++){ const ang = i/TEX_A*Math.PI*2; line[i] = .014*Math.sin(ang*3+a1) + .008*Math.sin(ang*8+a2); }
+  for (let d = 0; d < 8; d++){            // drips running down from the glaze edge
+    const c = (R()*TEX_A)|0, w = 3 + R()*6, len = .03 + R()*.09;
+    for (let o = -Math.ceil(w); o <= Math.ceil(w); o++){ const q = o/w; if (Math.abs(q) < 1) line[(c+o+TEX_A)%TEX_A] -= len*Math.sqrt(1-q*q); }
+  }
+  return line;
+}
+
+/* ---------- Light ---------- */
+const norm3 = (x,y,z) => { const l = Math.hypot(x,y,z); return [x/l,y/l,z/l]; };
+const [LX,LY,LZ] = norm3(-.55,.62,.56);                        // light from the upper left
+const VY = CAMERA_TILT, VZ = Math.sqrt(1-VY*VY);
+const [HX,HY,HZ] = norm3(LX, LY+VY, LZ+VZ);                    // for the shiny highlight
+const AMB = .3, DIF = .82, RING = .055;
+
+/* ---------- Canvas sizes ---------- */
+let W = 0, H = 0, dpr = 1, u = 100, cx = 0, baseY = 0, ppu = 100, scale = RENDER_SCALE;
+let buf = document.createElement('canvas'), bctx = buf.getContext('2d'), img = null, px = null;
+let BW = 0, BH = 0, bcx = 0, by0 = 0;
+const MAXNS = 700;
+const rS = new Float32Array(MAXNS), yS = new Float32Array(MAXNS), sS = new Float32Array(MAXNS),
+      iN = new Float32Array(MAXNS), tS = new Float32Array(MAXNS), ringS = new Float32Array(MAXNS);
+
+function resize(){
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = stage.clientWidth; H = stage.clientHeight;
+  canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  u = Math.min(W/3.3, H*.34);        // size of one "unit" of clay on screen
+  cx = W/2; baseY = H*.8;
+  ppu = u*scale;
+  BW = Math.ceil(2*(MAX_R+.05)*ppu)+4;
+  BH = Math.ceil((MAX_H+2*CAMERA_TILT*(MAX_R+.05)+.05)*ppu)+4;
+  buf.width = BW; buf.height = BH;
+  img = bctx.createImageData(BW, BH); px = new Uint32Array(img.data.buffer); potRegion = null;
+  bcx = BW/2; by0 = BH - Math.ceil(CAMERA_TILT*(MAX_R+.05)*ppu) - 2;
+  wake();
+}
+
+/* ---------- Colour of the clay or glaze at one spot ---------- */
+const M = new Float64Array(5);   // the colour, shine and shininess that material() works out
+function material(t, yu, arc, th, part, ring){
+  // part: 0 = outside, 1 = inside wall, 2 = floor, 3 = rim
+  let R, G, B, gl, sh;
+  const g = glaze;
+  const edgeY = g.dip*pot.h + dipLine[th];
+  const glazed = part !== 0 || yu >= edgeY;
+  if (glazed){
+    if (part === 2){ R = g.pool[0]; G = g.pool[1]; B = g.pool[2]; } else { R = g.base[0]; G = g.base[1]; B = g.base[2]; }
+    let e = part === 3 ? .9 : 0;
+    if (part === 0){ const above = yu - edgeY; if (above < .035) e = .75*(1-above/.035); }
+    if (part < 2 && t > .9) e = Math.max(e, (t-.9)*7);
+    if (ring > .85) e += (ring-.85)*1.2;   // glaze breaks thin over throwing ridges
+    if (e > 1) e = 1;
+    if (e > 0){ R += (g.edge[0]-R)*e; G += (g.edge[1]-G)*e; B += (g.edge[2]-B)*e; }
+    gl = g.gloss; sh = g.shin;
+  } else { R = FIRED_FOOT[0]; G = FIRED_FOOT[1]; B = FIRED_FOOT[2]; gl = .05; sh = 6; }
+  const f = fireMix;
+  if (f < 1){                              // blend toward wet clay
+    R = WET_CLAY[0] + (R-WET_CLAY[0])*f; G = WET_CLAY[1] + (G-WET_CLAY[1])*f; B = WET_CLAY[2] + (B-WET_CLAY[2])*f;
+    gl = .55 + (gl-.55)*f; sh = 14 + (sh-14)*f;
+  }
+  if (part < 2){
+    const sp = speck(arc, yu);
+    if (sp){ const d = 1 - sp*(glazed ? g.speck*f + .55*(1-f) : .55); R *= d; G *= d; B *= d; }
+  }
+  M[0] = R; M[1] = G; M[2] = B; M[3] = gl; M[4] = sh;
+}
+
+/* Shiny highlight curves, worked out once per shininess so drawing stays fast */
+const SPEC_LUT = [];
+function specPow(x, p){
+  const k = p|0; let lut = SPEC_LUT[k];
+  if (!lut){ lut = SPEC_LUT[k] = new Float32Array(1025); for (let i = 0; i <= 1024; i++) lut[i] = Math.pow(i/1024, k || 1); }
+  return lut[(x*1024)|0];
+}
+
+/* ---------- Light one spot and pack it into a pixel ---------- */
+function shade(nx, ny, nz, ao, bump){
+  const d = nx*LX + ny*LY + nz*LZ, diff = d > 0 ? d : 0;
+  const hd = nx*HX + ny*HY + nz*HZ, spec = hd > 0 ? M[3]*specPow(hd, M[4]) : 0;
+  const lum = (AMB + DIF*diff)*ao*(1+bump);
+  let r = M[0]*lum + spec*245 + glow*190, g = M[1]*lum + spec*238 + glow*70, b = M[2]*lum + spec*228 + glow*14;
+  r = r > 255 ? 255 : r < 0 ? 0 : r; g = g > 255 ? 255 : g < 0 ? 0 : g; b = b > 255 ? 255 : b < 0 ? 0 : b;
+  return (255 << 24) | (b << 16) | (g << 8) | r;
+}
+
+/* ---------- Draw the pot, pixel by pixel, into a small buffer ----------
+   The pot is a shape spun around its middle. For each column of pixels we walk
+   up the pot (outside front, rim, shoulders, inside wall, floor) and keep
+   whichever spot is nearest to you, so every part overlaps the right way. */
+let NS = 0, kp = 0, floorT = 0, floorJ = 0, ringAmp = 0, ry0 = 0, ry1 = 0, zb = new Float32Array(1);
+const TAU = Math.PI*2, ITAU = 1/TAU;
+
+// One little run of pixels in a column, from height ya (depth da) to yb (depth db).
+// visible() asks: is any of it nearer than what's already there? paint() fills it in.
+function visible(lo, hi, ya, yb, da, db){
+  const dy = yb - ya;
+  for (let y = lo; y <= hi; y++){
+    let f = dy ? (y + .5 - ya)/dy : 1; f = f < 0 ? 0 : f > 1 ? 1 : f;
+    if (zb[y] < da + (db - da)*f) return true;
+  }
+  return false;
+}
+function paint(c, lo, hi, ya, yb, da, db, col){
+  const dy = yb - ya;
+  for (let y = lo; y <= hi; y++){
+    let f = dy ? (y + .5 - ya)/dy : 1; f = f < 0 ? 0 : f > 1 ? 1 : f;
+    const d = da + (db - da)*f;
+    if (zb[y] < d){ zb[y] = d; px[y*BW+c] = col; }
+  }
+}
+
+function sweep(c, xu, mode){
+  // mode 0: outside back (only shoulders show), 1: inside back wall, 2: outside front, 3: inside front wall
+  const inner = mode === 1 || mode === 3, sign = mode >= 2 ? 1 : -1, ax = xu < 0 ? -xu : xu, h = pot.h;
+  const top = ry0, bottom = ry1 - 1;
+  let prev = NaN, prevD = 0, lastRad = 0, lastCol = 0;
+  for (let j = inner ? floorJ : 0; j < NS; j++){
+    const rad = inner ? rS[j]-WALL : rS[j];
+    if (rad <= ax){
+      // leaving the pot's edge in this column: finish the run right up to the edge
+      if (prev === prev && lastCol){
+        const f = (lastRad - ax)/(lastRad - rad), yc = yS[j-1] + (yS[j]-yS[j-1])*f, dc = (tS[j-1] + (tS[j]-tS[j-1])*f)*h*VY;
+        let lo = Math.floor(prev < yc ? prev : yc), hi = Math.floor(prev < yc ? yc : prev);
+        if (lo < top) lo = top; if (hi > bottom) hi = bottom;
+        paint(c, lo, hi, prev, yc, prevD, dc, lastCol);
+      }
+      prev = NaN; lastRad = rad; continue;
+    }
+    if (mode === 0 && sS[j] > -.05){ prev = NaN; lastRad = rad; lastCol = 0; continue; }
+    const zz = Math.sqrt(rad*rad - xu*xu), Y = yS[j] + sign*kp*zz;
+    const sinp = xu/rad, cosp = sign*zz/rad, inv = iN[j], s = sS[j];
+    let nx, ny, nz;
+    if (inner){ nx = -sinp*inv; ny = s*inv; nz = -cosp*inv; }
+    else { nx = sinp*inv; ny = -s*inv; nz = (mode === 0 && cosp < 0 ? -cosp : cosp)*inv; }
+    if (mode === 3 && ny*VY + nz*VZ < 0){ prev = NaN; lastRad = rad; lastCol = 0; continue; }   // facing away from you
+    const d = sign*zz*VZ + tS[j]*h*VY;                                 // how near you this spot is
+    if (prev !== prev && j > 0 && lastRad <= ax && lastRad > 0){
+      // entering the pot's edge in this column: start the run exactly at the edge, not one step late
+      const f = (ax - lastRad)/(rad - lastRad);
+      prev = yS[j-1] + (yS[j]-yS[j-1])*f; prevD = (tS[j-1] + (tS[j]-tS[j-1])*f)*h*VY;
+    }
+    const ya = prev === prev ? prev : Y, da = prev === prev ? prevD : d;
+    prev = Y; prevD = d; lastRad = rad;
+    let lo = Math.floor(ya < Y ? ya : Y), hi = Math.floor(ya < Y ? Y : ya);
+    if (lo < top) lo = top; if (hi > bottom) hi = bottom;
+    if (!visible(lo, hi, ya, Y, da, d)){ lastCol = 0; continue; }
+    let a = (Math.atan2(sinp, cosp) - rot)*ITAU; a -= Math.floor(a);
+    let ao = 1;
+    if (inner){ const dd = (tS[j]-floorT)/(1-floorT); ao = .5 + .5*(dd < 0 ? 0 : dd > 1 ? 1 : Math.sqrt(dd)); }
+    else if (tS[j] < .06) ao = .72 + tS[j]*4.6;
+    material(tS[j], tS[j]*h, a*TAU*rad, (a*TEX_A)|0, inner ? 1 : 0, ringS[j]);
+    lastCol = shade(nx, ny, nz, ao, ringAmp*ringS[j]);
+    paint(c, lo, hi, ya, Y, da, d, lastCol);
+  }
+}
+
+// A flat ring or disc seen from above (the rim, or the inside floor). Depth changes down the column.
+// For the floor (shadeIt true) each pixel gets its own light, with the throwing rings swirling round.
+function disc(c, xu, rOut, rIn, yc, yu, col, shadeIt){
+  const ax = xu < 0 ? -xu : xu;
+  if (rOut <= ax) return;
+  const zo = Math.sqrt(rOut*rOut - xu*xu), zi = rIn > ax ? Math.sqrt(rIn*rIn - xu*xu) : -1;
+  let lo = Math.floor(yc - kp*zo), hi = Math.floor(yc + kp*zo);
+  if (lo < ry0) lo = ry0; if (hi >= ry1) hi = ry1 - 1;
+  for (let y = lo; y <= hi; y++){
+    const z = (y + .5 - yc)/kp;
+    if (zi > 0 && z > -zi && z < zi) continue;                       // the opening in the middle of the rim
+    const d = z*VZ + yu*VY;
+    if (zb[y] < d){
+      zb[y] = d;
+      if (shadeIt){
+        const rho = Math.sqrt(xu*xu + z*z), ring = Math.sin(rho/RING*TAU*.8);
+        const bowl = rho/(rOut || 1), nx = xu/(rho || 1)*bowl*-.25, nz = z/(rho || 1)*bowl*-.25;
+        col = shade(nx, .96, nz, .85 + .15*(1 - bowl), ringAmp*ring*.8);
+      }
+      px[y*BW+c] = col;
+    }
+  }
+}
+
+function renderPot(){
+  const h = pot.h;
+  kp = CAMERA_TILT*ppu;
+  let maxR = 0; for (let i = 0; i < N; i++) if (pot.r[i] > maxR) maxR = pot.r[i];
+  NS = Math.max(10, Math.min(MAXNS, Math.ceil(h*ppu/1.6)+2));
+  const de = 1/(N-1);
+  for (let j = 0; j < NS; j++){
+    const t = j/(NS-1), r = rAt(t), t1 = Math.min(1, t+de), t0 = Math.max(0, t-de);
+    const s = (rAt(t1)-rAt(t0))/((t1-t0)*h);
+    rS[j] = r; yS[j] = by0 - t*h*ppu; sS[j] = s; iN[j] = 1/Math.sqrt(1+s*s); tS[j] = t;
+    ringS[j] = Math.sin(t*h/RING*TAU + Math.sin(t*h*9)*1.3);   // throwing rings, slightly uneven
+  }
+  ringAmp = .09*(1-fireMix) + .02*fireMix;
+  floorT = Math.min(.5, FLOOR/h); floorJ = Math.round(floorT*(NS-1));
+  const x0 = Math.max(0, Math.floor(bcx - (maxR+.03)*ppu)), x1 = Math.min(BW, Math.ceil(bcx + (maxR+.03)*ppu));
+  ry0 = Math.max(0, Math.floor(by0 - h*ppu - kp*maxR - 3)); ry1 = Math.min(BH, Math.ceil(by0 + kp*maxR + 3));
+  if (zb.length < BH) zb = new Float32Array(BH);
+  for (let y = ry0; y < ry1; y++) px.fill(0, y*BW + x0, y*BW + x1);
+
+  const jT = NS-1, r1 = rS[jT], ri1 = r1 - WALL, yT = yS[jT], open = ri1 > .02;
+  material(1, h, 0, 0, 3, 0); const rimCol = shade(-.1, .93, .35, 1, 0);
+  const rf = rS[floorJ] - WALL, yF = yS[floorJ];
+  for (let c = x0; c < x1; c++){
+    const xu = (c + .5 - bcx)/ppu;
+    zb.fill(-1e9, ry0, ry1);
+    sweep(c, xu, 2);                                   // outside front: most of what you see
+    disc(c, xu, r1, open ? ri1 : 0, yT, h, rimCol, false);    // the rim
+    sweep(c, xu, 0);                                   // back of a shoulder, seen from above
+    if (open){
+      sweep(c, xu, 1);                                 // inside wall, far side
+      material(floorT, floorT*h, 0, 0, 2, 0);
+      disc(c, xu, rf, 0, yF, floorT*h, 0, true);      // inside floor
+      sweep(c, xu, 3);                                 // inside wall, near side (shallow forms)
+    }
+  }
+  bctx.putImageData(img, 0, 0, x0, ry0, x1 - x0, ry1 - ry0);
+  return [x0, ry0, x1 - x0, ry1 - ry0];
+}
+
+/* ---------- The wheel head under the pot (plain canvas drawing) ---------- */
+const SMEARS = Array.from({length:16}, (_, i) => { const R = rng(30+i); return { r:.35 + R()*.6, a:R()*TAU, len:.3 + R()*1.2, w:1 + R()*3, o:.06 + R()*.14 }; });
+function drawWheel(maxR){
+  const RW = Math.max(1.5, maxR + .16)*u, ry = RW*CAMERA_TILT, side = .13*u;
+  // shadow on the floor
+  let g = ctx.createRadialGradient(cx + .15*u, baseY + side + ry*.6, 0, cx + .15*u, baseY + side + ry*.6, RW*1.25);
+  g.addColorStop(0, 'rgba(60,38,22,.28)'); g.addColorStop(1, 'rgba(60,38,22,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx + .15*u, baseY + side + ry*.6, RW*1.25, ry*1.7, 0, 0, TAU); ctx.fill();
+  // side of the wheel head
+  g = ctx.createLinearGradient(cx - RW, 0, cx + RW, 0);
+  g.addColorStop(0, '#5d544c'); g.addColorStop(.35, '#3b342e'); g.addColorStop(1, '#231e1a');
+  ctx.fillStyle = g; ctx.beginPath();
+  ctx.ellipse(cx, baseY + side, RW, ry, 0, 0, Math.PI); ctx.lineTo(cx - RW, baseY); ctx.ellipse(cx, baseY, RW, ry, 0, Math.PI, 0, true);
+  ctx.closePath(); ctx.fill();
+  // top of the wheel head, wet with slip
+  g = ctx.createRadialGradient(cx - RW*.3, baseY - ry*.4, 0, cx, baseY, RW);
+  g.addColorStop(0, '#8a7a6b'); g.addColorStop(.7, '#64584d'); g.addColorStop(1, '#4b423a');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, baseY, RW, ry, 0, 0, TAU); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,245,230,.25)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(cx, baseY, RW - 1, ry - .5, 0, Math.PI*1.05, Math.PI*1.95); ctx.stroke();
+  // slip smears that turn with the wheel
+  for (const m of SMEARS){
+    const rr = m.r*RW; ctx.strokeStyle = `rgba(214,190,166,${m.o})`; ctx.lineWidth = m.w; ctx.beginPath();
+    for (let k = 0; k <= 10; k++){ const a = m.a + rot + m.len*k/10, x = cx + rr*Math.sin(a), y = baseY + rr*CAMERA_TILT*Math.cos(a); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.stroke();
+  }
+  // soft contact shadow under the pot
+  const r0 = pot.r[0]*u;
+  g = ctx.createRadialGradient(cx + .08*u, baseY + 2, 0, cx + .08*u, baseY + 2, r0*1.35);
+  g.addColorStop(0, 'rgba(20,12,8,.5)'); g.addColorStop(1, 'rgba(20,12,8,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx + .08*u, baseY + 2, r0*1.35, r0*1.35*CAMERA_TILT + 4, 0, 0, TAU); ctx.fill();
+}
+
+/* ---------- The cup handle (only for First cup) ---------- */
+function drawHandle(front){
+  if (handleAlpha < .02) return;
+  const phi = 1.1 + rot, sp = Math.sin(phi), cp = Math.cos(phi);
+  if ((cp >= 0) !== front) return;
+  const h = pot.h, t1 = .76, t2 = .3, r1 = rAt(t1), r2 = rAt(t2);
+  const P = (rad, yu) => [cx + rad*sp*u, baseY - yu*u + CAMERA_TILT*rad*cp*u];
+  const a = P(r1 - .03, t1*h), b = P(r1 + .46, t1*h + .07), c = P(r2 + .48, t2*h - .03), d = P(r2 - .03, t2*h);
+  material(.6, .6*h, 20, 0, 1, 0);
+  const lit = shade(sp*.8, .2, cp*.8 + .2, 1, 0);
+  const R = lit & 255, G = (lit >> 8) & 255, B = (lit >> 16) & 255;
+  const w = u*(.06 + .07*Math.abs(cp));
+  ctx.save(); ctx.globalAlpha = handleAlpha; ctx.lineCap = 'round';
+  ctx.strokeStyle = `rgb(${R*.75|0},${G*.75|0},${B*.75|0})`; ctx.lineWidth = w;
+  ctx.beginPath(); ctx.moveTo(...a); ctx.bezierCurveTo(...b, ...c, ...d); ctx.stroke();
+  ctx.strokeStyle = `rgb(${R},${G},${B})`; ctx.lineWidth = w*.55;
+  ctx.beginPath(); ctx.moveTo(a[0], a[1] - w*.15); ctx.bezierCurveTo(b[0], b[1] - w*.2, c[0], c[1] - w*.2, d[0], d[1] - w*.15); ctx.stroke();
+  ctx.restore();
+}
+
+/* ---------- One frame ---------- */
+let finger = null, potRegion = null, frameNo = 0;
+function draw(){
+  ctx.clearRect(0, 0, W, H);
+  let maxR = 0; for (let i = 0; i < N; i++) if (pot.r[i] > maxR) maxR = pot.r[i];
+  // kiln heat lights up the wall behind
+  if (glow > .01){
+    const g = ctx.createRadialGradient(cx, baseY - pot.h*u*.5, 0, cx, baseY - pot.h*u*.5, u*2.6);
+    g.addColorStop(0, `rgba(255,120,40,${.42*glow})`); g.addColorStop(1, 'rgba(255,120,40,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  drawWheel(maxR);
+  drawHandle(false);
+  // a slowly turning finished piece only needs a fresh pot drawing every other frame
+  if (!potRegion || !(frameNo++ & 1) || spin > 1.2 || drag || morph || glow > 0) potRegion = renderPot();
+  const [sx, sy, sw, sh] = potRegion;
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(buf, sx, sy, sw, sh, cx + (sx - bcx)/scale, baseY + (sy - by0)/scale, sw/scale, sh/scale);
+  drawHandle(true);
+  // a wet fingertip where you're touching the clay
+  if (finger){
+    const g = ctx.createRadialGradient(finger.x - 3, finger.y - 3, 0, finger.x, finger.y, 16);
+    g.addColorStop(0, 'rgba(255,250,240,.55)'); g.addColorStop(1, 'rgba(255,250,240,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(finger.x, finger.y, 16, 0, TAU); ctx.fill();
+  }
+}
+
+/* ---------- What happens over time ---------- */
+const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+function update(dt){
+  // reshape toward a chosen form
+  if (morph){
+    morph.t = Math.min(1, morph.t + dt/(reduce ? .001 : MORPH_SECONDS));
+    const e = ease(morph.t);
+    for (let i = 0; i < N; i++) pot.r[i] = morph.fromR[i] + (morph.toR[i] - morph.fromR[i])*e;
+    pot.h = morph.fromH + (morph.toH - morph.fromH)*e;
+    if (morph.t >= 1){ morph = null; if (!drag) { phase = 'waiting'; phaseTime = 0; } }
+  }
+  phaseTime += dt;
+  if (phase === 'wet'){ fireMix = Math.max(0, fireMix - dt*4); glow = Math.max(0, glow - dt*3); }
+  else if (phase === 'waiting' && phaseTime > (reduce ? 0 : WAIT_BEFORE_FIRE)){
+    phase = 'firing'; phaseTime = 0; glaze = nextGlaze; dipLine = makeDipLine(1 + (Math.random()*1e6|0));
+  }
+  else if (phase === 'firing'){
+    const p = reduce ? 1 : Math.min(1, phaseTime/FIRE_SECONDS);
+    glow = reduce ? 0 : (p < .4 ? p/.4 : 1 - (p-.4)/.6);
+    const q = Math.min(1, Math.max(0, (p-.35)/.65));
+    fireMix = q*q*(3-2*q);
+    if (p >= 1){ phase = 'shown'; glow = 0; fireMix = 1; }
+  }
+  // wheel speed: fast while wet, gentle once fired
+  const want = reduce ? 0 : (phase === 'wet' || phase === 'waiting') ? SPIN_THROWING : phase === 'firing' ? .15 : SPIN_IDLE;
+  spin += (want - spin)*(1 - Math.exp(-dt*2.2));
+  rot += spin*dt;
+  handleWanted = FORMS[current].handle && !custom && !morph && phase !== 'wet' ? 1 : 0;
+  handleAlpha += (handleWanted - handleAlpha)*Math.min(1, dt*5);
+}
+
+/* ---------- Choosing a form ---------- */
+function setCaption(){
+  buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(!custom && i === current)));
+  const f = FORMS[current];
+  lineEl.textContent = custom ? 'Thrown just now, by you.' : f.line;
+  canvas.setAttribute('aria-label', (custom ? 'Your own pot' : f.name) + ' turning on a potter’s wheel. Drag it to reshape the clay.');
+}
+function choose(i){
+  current = (i + FORMS.length) % FORMS.length; custom = false;
+  const f = FORMS[current];
+  morph = { fromR: Float32Array.from(pot.r), fromH: pot.h, toR: outline(f.pts), toH: f.h, t: 0 };
+  nextGlaze = GLAZES[f.glaze];
+  phase = 'wet'; phaseTime = 0;
+  setCaption(); wake();
+}
+buttons.forEach((b, i) => b.addEventListener('click', () => {
+  choose(i);
+  const r = stage.getBoundingClientRect();
+  if (r.bottom < 80 || r.top > innerHeight - 80) stage.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+}));
+canvas.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); choose(current + (e.key === 'ArrowRight' ? 1 : -1)); }
+});
+
+/* ---------- Throwing: drag the clay ----------
+   Drag sideways to push the wall in or out at that height.
+   Drag up to pull the pot taller (it gets thinner), down to squash it. */
+let drag = null;
+function toClay(e){
+  const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  return { x, y, cu: (x - cx)/u, hu: (baseY - y)/u };
+}
+canvas.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  const p = toClay(e), t = p.hu/pot.h;
+  if (t < -.25 || t > 1.3 || Math.abs(p.cu) > rAt(t) + .6) return;   // not near the clay
+  e.preventDefault();
+  drag = { id: e.pointerId, last: p, side: p.cu >= 0 ? 1 : -1 };
+  canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging');
+  morph = null; custom = true; phase = 'wet'; phaseTime = 0;
+  nextGlaze = GLAZES[CUSTOM_GLAZES[customCount++ % CUSTOM_GLAZES.length]];
+  hintEl.classList.add('gone'); finger = p; setCaption(); wake();
+});
+canvas.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const p = toClay(e), dx = p.cu - drag.last.cu, dy = p.hu - drag.last.hu;
+  drag.last = p; finger = p;
+  const t0 = Math.min(1, Math.max(0, p.hu/pot.h));
+  // sideways: widen or narrow the wall around the finger's height
+  for (let i = 0; i < N; i++){
+    const d = (i/(N-1) - t0)/.2, w = Math.exp(-d*d);
+    pot.r[i] = Math.min(MAX_R, Math.max(MIN_R, pot.r[i] + dx*drag.side*.9*w));
+  }
+  // up/down: pull taller or press lower, keeping roughly the same amount of clay
+  if (dy){
+    const hOld = pot.h; pot.h = Math.min(MAX_H, Math.max(MIN_H, hOld + dy*.75));
+    const f = Math.pow(hOld/pot.h, .45);
+    for (let i = 0; i < N; i++) pot.r[i] = Math.min(MAX_R, Math.max(MIN_R, pot.r[i]*f));
+  }
+  // keep the curve smooth like real clay, and keep a solid foot
+  for (let i = 1; i < N-1; i++) pot.r[i] = pot.r[i]*.6 + (pot.r[i-1] + pot.r[i+1])*.2;
+  pot.r[0] = Math.min(1.1, Math.max(.28, pot.r[0]));
+});
+function release(e){
+  if (!drag || e.pointerId !== drag.id) return;
+  drag = null; finger = null; canvas.classList.remove('dragging');
+  if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+  phase = 'waiting'; phaseTime = 0;
+}
+canvas.addEventListener('pointerup', release);
+canvas.addEventListener('pointercancel', release);
+canvas.addEventListener('lostpointercapture', release);
+
+/* ---------- Animation loop (pauses when the wheel is off screen) ---------- */
+let raf = 0, last = 0, onScreen = true, slow = 0;
+function frame(now){
+  raf = 0;
+  const dt = Math.min(.05, last ? (now - last)/1000 : .016); last = now;
+  update(dt);
+  const t0 = performance.now(); draw(); const took = performance.now() - t0;
+  // if drawing is slow on this device, draw the pot with a little less detail
+  slow = took > 22 ? slow + 1 : Math.max(0, slow - 1);
+  if (slow > 20 && scale > .6){ scale *= .85; slow = 0; resize(); }
+  const busy = !reduce || morph || drag || phase !== 'shown' || Math.abs(handleWanted - handleAlpha) > .01;
+  if (onScreen && busy) raf = requestAnimationFrame(frame); else last = 0;
+}
+function wake(){ if (!raf && onScreen){ last = 0; raf = requestAnimationFrame(frame); } }
+new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; if (onScreen) wake(); }).observe(stage);
+new ResizeObserver(resize).observe(stage);
+
+resize();
+setCaption();
+choose(START_FORM);   // the lump of clay rises into the first form, then gets fired
+})();
+</script>
+</body>
+</html>
