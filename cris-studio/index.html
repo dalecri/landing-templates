@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cristobal D'Alessio · Studio</title>
+<meta name="claude:search" content="Cristobal D'Alessio's portfolio page, built around a small isometric voxel room. Every object in the room is one of his web apps (a keyboard, a drum pad, an iPad, books, a folder box, a dollhouse, a plant, a phone on a tripod) and his four cats lounge in it. Tap an object to see the app; the window and desk lamp follow the time of day in Quebec. Below are a plain list of work, an about section with the cats, experience and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!--
+  ============================================================
+  CRIS'S STUDIO (one file, works offline except the fonts)
+  ------------------------------------------------------------
+  Want to change stuff? Everything editable lives in the
+  SETTINGS block at the top of the <script> near the bottom:
+    - ME        : name, role, links
+    - PROJECTS  : each app, and which object in the room it is
+    - CATS      : the four residents
+    - ABOUT / XP / EDU : the text further down the page
+  Page colours are right below in :root.
+  The room itself is built in buildRoom() from little boxes,
+  like voxels. Each part has a comment saying what it is.
+  ============================================================
+-->
+<style>
+/* ---------- MAIN KNOBS: colours and sizes ---------- */
+:root{
+  --bg:#F2EEE6;        /* page background */
+  --ink:#171512;       /* main text */
+  --mute:#7B7469;      /* soft text */
+  --line:#DCD5C8;      /* thin rules */
+  --accent:#FF5B2E;    /* the one accent: selection, links, live dots */
+  --name-size:clamp(54px, 7.4vw, 118px);   /* size of the big name */
+  --room-width:min(760px, 100%);           /* how wide the room can get */
+  color-scheme:light;
+}
+:root[data-theme=dark]{ --bg:#141311; --ink:#F1ECE3; --mute:#9C958A; --line:#2C2925; color-scheme:dark; }
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){ --bg:#141311; --ink:#F1ECE3; --mute:#9C958A; --line:#2C2925; color-scheme:dark; }
+}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:22px;padding-bottom:6px}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.04em;text-decoration:none}
+.brand b{color:var(--accent)}
+.top nav{display:flex;gap:22px;flex-wrap:wrap}
+.top nav a{text-decoration:none;color:var(--mute)}
+.top nav a:hover{color:var(--ink)}
+.clock{color:var(--mute);white-space:nowrap}
+.clock i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px}
+
+/* ---------- first screen ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);grid-template-rows:auto auto;column-gap:clamp(20px,4vw,56px);
+  align-content:center;min-height:calc(100svh - 70px);padding-top:16px;padding-bottom:48px}
+.intro{grid-column:1;grid-row:1;align-self:end}
+.room{grid-column:2;grid-row:1 / span 2;align-self:center}
+.pick{grid-column:1;grid-row:2;align-self:start}
+h1{margin:0;font-weight:800;font-size:var(--name-size);line-height:.86;letter-spacing:-.06em}
+h1 span{display:block}
+.role{margin:26px 0 0;font-size:clamp(18px,1.6vw,21px);line-height:1.4;max-width:30ch}
+
+/* the card that shows whatever is picked in the room */
+.pick{margin-top:clamp(28px,5vh,52px);border-top:1px solid var(--line);padding-top:20px;max-width:440px;min-height:236px}
+.pick .meta{display:flex;gap:14px;color:var(--mute);align-items:center}
+.dot{display:inline-flex;align-items:center;gap:7px}
+.dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot,#2FBF71)}
+.pick h3{margin:8px 0 6px;font-size:clamp(30px,3vw,40px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.pick p{margin:0 0 16px;font-size:16px;max-width:36ch}
+.pick .row{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:6px}
+.go{font-weight:800;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:1px}
+.go:hover{color:var(--accent)}
+.pager{display:flex;align-items:center;gap:10px;color:var(--mute)}
+.pager button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font:500 18px/1 Geist,sans-serif;cursor:pointer}
+.pager button:hover{border-color:var(--ink)}
+.fade{transition:opacity .2s ease,transform .2s ease}
+.fade.out{opacity:0;transform:translateY(5px)}
+
+/* the room */
+.room{width:var(--room-width);margin-left:auto;position:relative}
+.room svg{display:block;width:100%;height:auto;overflow:visible;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.room .hit{cursor:pointer}
+.room .b{transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.room .b.on{transform:translateY(-5px)}
+.room .b.on polygon{stroke:var(--accent);stroke-width:1.3}
+.room .eye{animation:blink 6s infinite}
+@keyframes blink{0%,95%,100%{opacity:1}96%,98%{opacity:0}}
+.room .glow{mix-blend-mode:screen;pointer-events:none}
+
+/* ---------- sections ---------- */
+section{border-top:1px solid var(--line);padding:72px 0 96px}
+h2{margin:0 0 36px;font-weight:800;font-size:clamp(44px,7vw,92px);line-height:.9;letter-spacing:-.055em}
+.two{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(20px,4vw,56px)}
+
+/* plain rows, for work / cats / experience */
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{border-bottom:1px solid var(--line)}
+.rows .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:18px;align-items:baseline;padding:16px 0;text-decoration:none}
+.rows .n{font-weight:800;font-size:19px;letter-spacing:-.02em}
+.rows .d{color:var(--mute)}
+.rows .y{color:var(--mute);text-align:right;white-space:nowrap}
+.rows a.r:hover .n{color:var(--accent)}
+.rows a.r:hover .y{color:var(--ink)}
+.sub{margin:48px 0 14px;color:var(--mute)}
+.about p{margin:0 0 18px;font-size:18px;max-width:58ch}
+.about p:first-child{font-weight:800;font-size:22px;letter-spacing:-.02em}
+
+/* contact */
+.contact h2{max-width:14ch}
+.email{display:inline-block;font-weight:800;font-size:clamp(24px,4vw,52px);letter-spacing:-.04em;text-decoration:none;border-bottom:3px solid var(--accent);overflow-wrap:anywhere}
+.email:hover{color:var(--accent)}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px}
+.links a{text-decoration:none;border-bottom:1px solid var(--line)}
+.links a:hover{border-color:var(--ink)}
+.open{margin-top:34px;color:var(--mute);max-width:46ch}
+
+footer{border-top:1px solid var(--line);padding:22px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute)}
+
+/* ---------- iPad portrait and phones ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:28px}
+  .intro{grid-column:1;grid-row:1}
+  .room{grid-column:1;grid-row:2;margin:28px auto 0}
+  .pick{grid-column:1;grid-row:3;max-width:none}
+  .two{grid-template-columns:1fr}
+  .rows .r{grid-template-columns:1fr auto;gap:2px 14px}
+  .rows .d{grid-column:1/-1;grid-row:2}
+  .top nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .room .b,.fade{transition:none}
+  .room .eye{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="#top">cris<b>.</b></a>
+  <nav class="mono">
+    <a href="#work">work</a>
+    <a href="#about">about</a>
+    <a href="#contact">contact</a>
+  </nav>
+  <span class="clock mono" id="clock"><i></i>Quebec</span>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="intro">
+      <h1 id="name"></h1>
+      <p class="role" id="role"></p>
+    </div>
+
+    <!-- THE ROOM: drawn by buildRoom() further down -->
+    <div class="room" id="room"></div>
+
+    <div class="pick">
+      <div class="fade" id="pickBody"></div>
+      <div class="row">
+        <div class="pager mono">
+          <button id="prev" aria-label="Previous app">‹</button>
+          <span id="count"></span>
+          <button id="next" aria-label="Next app">›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Work</h2>
+      <ul class="rows" id="workRows"></ul>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap two">
+      <h2>About</h2>
+      <div>
+        <div id="aboutText"></div>
+        <div class="sub mono">the residents</div>
+        <ul class="rows" id="catRows"></ul>
+        <div class="sub mono">where I've been</div>
+        <ul class="rows" id="xpRows"></ul>
+        <div class="sub mono">school</div>
+        <ul class="rows" id="eduRows"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Looking to create a custom web app or tool?</h2>
+      <a class="email" id="email" href="#"></a>
+      <div class="links mono" id="links"></div>
+      <p class="open" id="open"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap mono"><span id="footName"></span><span>made on desktop and iPad in the Laurentians</span></footer>
+
+<script>
+{
+/* ============================================================
+   SETTINGS  (edit these, everything else reads from them)
+   ============================================================ */
+const ME = {
+  first: "Cristobal",
+  last: "D'Alessio",
+  role: "Product designer. Custom web apps and tools for the everyday user, designed and shipped end to end.",
+  email: "workwithcristobal@gmail.com",
+  links: [
+    ["LinkedIn", "https://linkedin.com/in/cdalessio/"],
+    ["GitHub", "https://github.com/dalecri"],
+    ["The vault", "https://heycristobal.com/vault/"],
+    ["@twostorytails", "https://beacons.ai/twostorytails"],
+  ],
+  openTo: "Also open to remote roles in social media strategy, comms operations and technical writing.",
+  timezone: "America/Toronto",   // the window and desk lamp follow this clock
+};
+
+// Each app. "obj" = which object in the room it is (see buildRoom).
+// status "live" gets a green dot, anything else an amber one.
+const PROJECTS = [
+  { obj:"keys",   name:"Loop Forge",  kind:"music app", status:"live", c:"#FF7A59",
+    blurb:"My main music maker. Sketch a loop, layer it, keep it moving. Built for iPad, played by ear.",
+    url:"https://heycristobal.com/Loop-Forge/" },
+  { obj:"folder", name:"Pocketful",   kind:"web app", status:"live", c:"#F5C84C",
+    blurb:"Little folders for photos and notes. Drop stuff in, find it later, no account needed.",
+    url:"https://heycristobal.com/tools/little-folders/" },
+  { obj:"plant",  name:"2048 Bloom",  kind:"game", status:"live", c:"#E86AA8",
+    blurb:"2048, but every merge grows a garden. Cozy instead of stressful.",
+    url:"https://heycristobal.com/games/cozy-2048/" },
+  { obj:"navy",   name:"WordNest",    kind:"language app", status:"live", c:"#2C3E7A",
+    blurb:"French flashcards with a paper feel, 800+ words deep.",
+    url:"https://heycristobal.com/Wordnest/" },
+  { obj:"phone",  name:"Cue",         kind:"social ops tool", status:"in progress", c:"#FF8A4C",
+    blurb:"A post scheduler for four cats and one very busy human behind @twostorytails.",
+    url:"https://heycristobal.com/Twostorycaptions/" },
+  { obj:"pads",   name:"HYPERGRID",   kind:"music app", status:"in progress", c:"#B37BFF",
+    blurb:"A beginner-friendly groove machine for iPad. Tap a grid, get a beat, keep going.",
+    url:"https://heycristobal.com/tools/hypergrid/" },
+  { obj:"red",    name:"Kotonoha",    kind:"language app", status:"live", c:"#E0443A",
+    blurb:"Japanese from zero: kana first, then words, then kanji. I build the apps for the languages I'm learning.",
+    url:"https://heycristobal.com/vault/kotonoha/" },
+  { obj:"house",  name:"TwoStoryTails House", kind:"voxel scene", status:"live", c:"#6F9A4F",
+    blurb:"Our actual house as a tiny voxel dollhouse, cats included. Two floors, hence the name.",
+    url:"https://heycristobal.com/vault/twostorytails-house/" },
+  { obj:"ipad",   name:"The vault",   kind:"everything else", status:"live", c:"#171512",
+    blurb:"Thirty-odd single-file apps, games and toys, all open in a browser with nothing to install.",
+    url:"https://heycristobal.com/vault/" },
+];
+
+// The four residents. "obj" matches a cat in the room.
+const CATS = [
+  { obj:"cali",   name:"Cali",   line:"The Princess · domestic shorthair · downstairs" },
+  { obj:"neo",    name:"Neo",    line:"The Cuddler · domestic shorthair · downstairs" },
+  { obj:"ramses", name:"Ramses", line:"The Adventurer · savannah · upstairs" },
+  { obj:"diego",  name:"Diego",  line:"The Loyalist · bengal · upstairs" },
+];
+const CAT_LINK = "https://beacons.ai/twostorytails";
+
+const ABOUT = [
+  "Nice to meet you, I'm Cris.",
+  "I design and build web apps and tools for the everyday user: study apps, music makers, games, journals and little utilities that do one thing well. No account wall, no fuss. Open it and it works, on a desktop or an iPad.",
+  "In the real world I do media relations at Statistics Canada, connecting journalists with experts and shaping technical answers into clear, friendly replies. Before that: social media, IT support and gymnastics coaching.",
+  "Native Spanish speaker, learning French (and some Japanese), living in the Laurentians with my husband and four cats who run @twostorytails.",
+];
+const XP = [
+  ["Product designer", "heycristobal.com", "now"],
+  ["Media relations", "Statistics Canada", "now"],
+  ["Social media", "Statistics Canada", ""],
+  ["IT deployment + support", "Statistics Canada", ""],
+  ["Gymnastics coach", "Nepean Corona School of Gymnastics", ""],
+];
+const EDU = [
+  ["Honours Bachelor of Public Relations", "University of Ottawa", "2023"],
+  ["Public Relations", "Algonquin College", "2020"],
+  ["Mobile App Design + Development", "Algonquin College", "2018"],
+];
+
+const TOUR_SECONDS = 4.5;   // how long the room shows each app before moving on (until someone taps)
+
+/* ============================================================
+   THE ROOM
+   Everything is a box: x, y, z, width, depth, height, colour.
+   x runs along the left wall, y along the right wall, z is up.
+   The floor is 12 x 12. Boxes can carry "decals": flat shapes
+   painted on one face (top, px = left-front face, py = right-front face),
+   given as points from 0 to 1 across that face.
+   ============================================================ */
+const S = 24, C30 = Math.cos(Math.PI / 6);
+const P = (x, y, z) => [(x - y) * C30 * S, (x + y) * 0.5 * S - z * S];
+const rect = (f, u0, v0, u1, v1, c, cls) => ({ f, pts: [[u0, v0], [u1, v0], [u1, v1], [u0, v1]], c, cls });
+const poly = (f, pts, c) => ({ f, pts, c });
+
+function buildRoom(t) {   // t = { night, dusk }
+  const B = [];
+  // box(x,y,z,w,d,h, colour, options)  options: o = object id, top/px/py = face colours, dec = decals, glow = stays bright at night
+  const box = (x, y, z, w, d, h, c, opt = {}) => { B.push({ x, y, z, w, d, h, c, ...opt, dec: opt.dec || [] }); };
+
+  /* --- the shell: floor and two walls --- */
+  const planks = [];
+  for (let i = 1; i < 10; i++) planks.push(rect('top', 0, i / 10 - .003, 1, i / 10 + .003, '#C79E74'));
+  box(0, 0, -.5, 12, 12, .5, '#D9B48C', { dec: planks });                           // wooden floor
+
+  // the window on the right wall shows the sky for the time of day
+  const sky = t.night ? '#1F2747' : t.dusk ? '#F0B48C' : '#BFE0EF';
+  const hillA = t.night ? '#2C3838' : t.dusk ? '#8A6E74' : '#86AD6E';
+  const hillB = t.night ? '#232D2E' : t.dusk ? '#6C5862' : '#5F8A55';
+  const W0 = 6.4 / 12, W1 = 10.6 / 12, Z0 = 3.5 / 8, Z1 = 7.1 / 8;               // window edges on the wall
+  const wu = u => W0 + (W1 - W0) * u, wv = v => Z0 + (Z1 - Z0) * v;                  // 0..1 inside the window
+  const win = [
+    rect('py', W0 - .012, Z0 - .02, W1 + .012, Z1 + .02, '#FBF8F2'),                // frame
+    rect('py', wu(0), wv(0), wu(1), wv(1), sky, 'sky'),                               // sky
+  ];
+  if (t.night) [[.1, .8], [.3, .9], [.55, .78], [.9, .92], [.42, .7]].forEach(([u, v]) =>
+    win.push(rect('py', wu(u), wv(v), wu(u) + .005, wv(v) + .01, '#F3EFD8', 'sky')));
+  win.push(
+    t.night ? rect('py', wu(.72), wv(.74), wu(.8), wv(.86), '#F3EFD8', 'sky')      // moon
+            : rect('py', wu(.16), wv(.72), wu(.25), wv(.85), t.dusk ? '#FFD9A0' : '#FFF6D8', 'sky'),   // sun
+    poly('py', [[wu(0), wv(0)], [wu(0), wv(.42)], [wu(.22), wv(.6)], [wu(.45), wv(.38)], [wu(.7), wv(.56)], [wu(1), wv(.3)], [wu(1), wv(0)]], hillA),
+    poly('py', [[wu(0), wv(0)], [wu(0), wv(.2)], [wu(.3), wv(.34)], [wu(.62), wv(.18)], [wu(1), wv(.26)], [wu(1), wv(0)]], hillB),
+    rect('py', wu(.495), wv(0), wu(.505), wv(1), '#FBF8F2'),                         // window bars
+    rect('py', wu(0), wv(.495), wu(1), wv(.505), '#FBF8F2'),
+  );
+  // a little framed print of hills on the left wall
+  const fr = [
+    rect('px', 6.6 / 12, 3.4 / 8, 9.2 / 12, 6.2 / 8, '#2A2622'),
+    rect('px', 6.75 / 12, 3.6 / 8, 9.05 / 12, 6.0 / 8, '#F4EDE0'),
+    poly('px', [[6.75 / 12, 3.6 / 8], [7.4 / 12, 4.9 / 8], [7.9 / 12, 4.3 / 8], [8.5 / 12, 5.3 / 8], [9.05 / 12, 4.2 / 8], [9.05 / 12, 3.6 / 8]], '#FF5B2E'),
+    rect('px', 8.1 / 12, 5.35 / 8, 8.35 / 12, 5.6 / 8, '#2A2622'),
+  ];
+  box(-.5, 0, 0, .5, 12, 8, '#EFE7DA', { px: '#EFE7DA', dec: fr });               // left wall
+  box(0, -.5, 0, 12, .5, 8, '#E4DACB', { py: '#E4DACB', dec: win });              // right wall
+  box(-.5, -.5, 0, .5, .5, 8, '#EFE7DA');                                          // corner
+  box(0, 0, 0, .14, 12, .42, '#FBF8F2');                                           // baseboards
+  box(.14, 0, 0, 11.86, .14, .42, '#FBF8F2');
+  box(2.6, 5.4, 0, 6.2, 4.6, .06, '#C9CCAF');                                      // rug
+
+  /* --- desk against the right wall --- */
+  box(3.4, .14, 2.4, 7.8, 2.6, .25, '#B98A5E');                                   // desk top
+  [[3.5, .3], [3.5, 2.45], [11, 2.45]].forEach(([x, y]) => box(x, y, 0, .22, .22, 2.4, '#9C7149'));   // legs
+  box(9.4, .3, 0, 1.6, 2.3, 2.4, '#C99A6C', { dec: [rect('py', .1, .52, .9, .55, '#9C7149'), rect('py', .42, .72, .58, .78, '#9C7149'), rect('py', .42, .26, .58, .32, '#9C7149')] });  // drawers
+
+  // HYPERGRID: the drum pad
+  const pads = [];
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    const lit = (i * 3 + j * 5) % 7 === 0;
+    pads.push(rect('top', .08 + i * .22, .08 + j * .22, .26 + i * .22, .26 + j * .22, lit ? '#FF5B2E' : (i + j) % 2 ? '#B37BFF' : '#8F5FDB'));
+  }
+  box(3.75, .8, 2.65, 1.6, 1.5, .22, '#2A2730', { o: 'pads', dec: pads });
+
+  // the vault: an iPad on a stand, its screen is a grid of app colours
+  box(6.1, .45, 2.65, 1.5, .55, .22, '#A3A7AD', { o: 'ipad' });                   // stand
+  const icons = [];
+  PROJECTS.slice(0, 8).forEach((p, i) => {
+    const u = .12 + (i % 4) * .2, v = .54 - Math.floor(i / 4) * .34;
+    icons.push(rect('py', u, v, u + .14, v + .24, p.c));
+  });
+  box(5.85, 1.0, 2.87, 2.0, .14, 1.45, '#26262B', { o: 'ipad', glow: true,
+    dec: [rect('py', .05, .07, .95, .93, t.night ? '#2E3350' : '#DDE6EE'), ...icons] });
+
+  // Loop Forge: the little MIDI keyboard
+  const keys = [rect('top', .04, .4, .96, .94, '#F4F2EE')];
+  for (let k = 1; k < 16; k++) keys.push(rect('top', .04 + k * .0575 - .003, .4, .04 + k * .0575 + .003, .94, '#B8B4AD'));
+  [1, 2, 4, 5, 6, 8, 9, 11, 12, 13].forEach(k => keys.push(rect('top', .04 + k * .0575 - .016, .4, .04 + k * .0575 + .016, .7, '#26262B')));
+  keys.push(rect('top', .08, .1, .16, .28, '#FF7A59'), rect('top', .22, .1, .3, .28, '#FF7A59'), rect('top', .7, .12, .92, .26, '#55545C'));
+  box(8.0, 1.05, 2.65, 2.3, 1.05, .2, '#34343A', { o: 'keys', dec: keys });
+
+  // desk lamp (orange) and a mug
+  box(10.45, .35, 2.65, .6, .6, .1, '#FF5B2E');
+  box(10.68, .55, 2.75, .14, .14, 1.45, '#2A2622');
+  box(10.2, .5, 4.15, .8, .7, .36, '#FF5B2E', { glow: true });
+  box(10.55, 1.75, 2.65, .38, .38, .42, '#F6F2EA', { dec: [rect('py', .2, .3, .8, .7, '#FF5B2E')] });
+
+  /* --- chair, with Diego on it --- */
+  box(5.9, 3.05, 1.45, 1.6, 1.5, .25, '#6E7F86');
+  [[6.0, 3.15], [7.25, 3.15], [6.0, 4.3], [7.25, 4.3]].forEach(([x, y]) => box(x, y, 0, .15, .15, 1.45, '#4F5C61'));
+  cat(B, 'diego', 6.3, 3.35, 1.7, 'y', 'sit');
+  box(5.9, 4.4, 1.7, 1.6, .2, .95, '#6E7F86');                                   // chair back (low, so Diego peeks over)
+
+  /* --- bookcase on the left wall --- */
+  const wood = '#C99A6C';
+  box(0, 1.0, 0, 1.7, .18, 6.4, wood);                                             // sides
+  box(0, 5.22, 0, 1.7, .18, 6.4, wood);
+  box(0, 1.18, 0, 1.7, 4.04, .3, wood);                                            // shelves
+  box(0, 1.18, 2.1, 1.7, 4.04, .16, wood);
+  box(0, 1.18, 4.2, 1.7, 4.04, .16, wood);
+  box(0, 1.0, 6.4, 1.7, 4.4, .18, wood);                                           // top
+
+  // bottom shelf: the Pocketful folder box, and a basket
+  box(.25, 1.45, .3, 1.25, 1.6, 1.1, '#F5C84C', { o: 'folder', dec: [rect('px', .15, .55, .85, .75, '#FBF3D6')] });
+  box(.45, 1.7, 1.4, .1, 1.1, .35, '#FF7A59', { o: 'folder' });
+  box(.75, 1.75, 1.4, .1, 1.0, .28, '#7BB3E0', { o: 'folder' });
+  box(.25, 3.4, .3, 1.25, 1.6, .95, '#D9CDB6', { dec: [rect('px', 0, .3, 1, .36, '#C4B596'), rect('px', 0, .62, 1, .68, '#C4B596')] });
+
+  // middle shelf: WordNest (navy) and Kotonoha (red)
+  [[1.35, 1.5], [1.66, 1.35], [1.97, 1.55], [2.28, 1.42]].forEach(([y, h], i) =>
+    box(.3, y, 2.26, 1.15, .28, h, i % 2 ? '#3A4E8F' : '#2C3E7A', { o: 'navy', dec: [rect('px', .15, .7, .85, .76, '#F4F1EA')] }));
+  box(.3, 2.62, 2.26, 1.15, .5, .5, '#F4F1EA', { o: 'navy', dec: [rect('top', .1, .2, .9, .8, '#2C3E7A')] });   // card box
+  [[3.4, 1.6], [3.72, 1.45], [4.04, 1.52]].forEach(([y, h], i) =>
+    box(.3, y, 2.26, 1.15, .28, h, i === 1 ? '#C9352C' : '#E0443A', { o: 'red', dec: [rect('px', .3, .55, .7, .62, '#FBF3D6')] }));
+  box(.3, 4.5, 2.26, 1.1, .55, .55, '#F6F2EA', { o: 'red', dec: [rect('py', .2, .25, .8, .75, '#E0443A')] });
+
+  // top shelf: the TwoStoryTails dollhouse and a cactus
+  const houseWin = [rect('py', .14, .2, .34, .42, '#5A86B8'), rect('py', .62, .2, .82, .42, '#5A86B8'),
+                    rect('py', .14, .6, .34, .82, '#5A86B8'), rect('py', .62, .6, .82, .82, '#5A86B8'),
+                    rect('px', .4, .05, .6, .4, '#8A5A3A')];
+  box(.3, 1.6, 4.36, 1.2, 1.5, 1.15, '#F7E3D3', { o: 'house', dec: houseWin });
+  box(.25, 1.55, 5.51, 1.3, 1.6, .2, '#6F9A4F', { o: 'house' });
+  box(.25, 1.8, 5.71, 1.3, 1.1, .2, '#6F9A4F', { o: 'house' });
+  box(.25, 2.05, 5.91, 1.3, .6, .18, '#6F9A4F', { o: 'house' });
+  box(.55, 3.9, 4.36, .6, .6, .45, '#E9E1D2');
+  box(.7, 4.05, 4.81, .3, .3, .75, '#7FA36B');
+
+  // a trailing plant on top of the bookcase
+  box(.45, 2.9, 6.58, .8, .8, .55, '#E9E1D2');
+  box(.4, 2.8, 7.13, .9, .9, .45, '#5F8A55');
+  box(.95, 3.45, 6.95, .5, .5, .35, '#6F9A4F');
+
+  /* --- 2048 Bloom: the big plant in the corner --- */
+  box(.45, 8.9, 0, 1.2, 1.2, 1.05, '#E9E1D2', { o: 'plant', dec: [rect('px', 0, .75, 1, .82, '#D3C8B4')] });
+  [[.5, 9.0, 1.05, 1.1, 1.0, .9, '#5F8A55'], [.75, 9.2, 1.95, .8, .75, .8, '#6F9A4F'], [.35, 9.6, 1.7, .6, .6, .6, '#86AD6E'],
+   [1.2, 8.7, 1.6, .6, .6, .55, '#86AD6E'], [.9, 9.35, 2.7, .55, .55, .5, '#86AD6E']].forEach(([x, y, z, w, d, h, c]) => box(x, y, z, w, d, h, c, { o: 'plant' }));
+  [[.6, 9.7, 2.3], [1.45, 9.1, 2.15], [1.05, 9.55, 3.2], [.4, 9.15, 2.0]].forEach(([x, y, z]) =>
+    box(x, y, z, .26, .26, .26, '#E86AA8', { o: 'plant', dec: [rect('top', .35, .35, .65, .65, '#F7D34A')] }));
+
+  /* --- cat bed on the rug: Cali curled in it, Neo beside --- */
+  box(3.9, 6.3, .06, 2.1, 1.8, .38, '#8D6E5A', { dec: [rect('top', .12, .14, .88, .86, '#E9D8C4')] });
+  cat(B, 'cali', 4.35, 6.75, .3, 'y', 'loaf');
+  cat(B, 'neo', 6.7, 6.5, .06, 'x', 'sit');
+
+  /* --- cat tree by the window, Ramses on top --- */
+  box(9.9, 3.3, 0, 2.0, 2.0, .3, '#D9CDB6');
+  const sisal = []; for (let i = 1; i < 9; i++) sisal.push(rect('py', 0, i / 9 - .01, 1, i / 9 + .01, '#B39D72'));
+  box(10.65, 4.05, .3, .5, .5, 3.0, '#CDB98F', { dec: sisal });
+  box(10.0, 3.4, 3.3, 1.8, 1.8, .25, '#D9CDB6');
+  cat(B, 'ramses', 10.45, 3.8, 3.55, 'y', 'sit');
+
+  /* --- Cue: a phone on a tripod, filming the cats --- */
+  [[3.62, 9.7], [4.12, 9.7], [3.87, 10.1]].forEach(([x, y]) => box(x, y, 0, .07, .07, 1.75, '#2A2622', { o: 'phone' }));
+  box(3.72, 9.78, 1.75, .4, .32, .14, '#2A2622', { o: 'phone' });
+  box(3.55, 9.86, 1.89, .74, .12, 1.25, '#FF8A4C', { o: 'phone', dec: [rect('py', .12, .78, .34, .92, '#2A2622')] });
+
+  return B;
+}
+
+// a voxel cat. pose "sit" or "loaf"; face "x" looks left-front, "y" looks right-front
+const CAT_LOOK = {
+  cali:   { body:'#FBF8F2', head:'#FBF8F2', earA:'#E98A3A', earB:'#2B2622', tail:'#E98A3A', patch:['#E98A3A', '#2B2622'] },
+  neo:    { body:'#8F857A', head:'#8F857A', face:'#F7F5F0', earA:'#6B6258', earB:'#6B6258', tail:'#6B6258', patch:['#6B6258'] },
+  ramses: { body:'#DCAE5F', head:'#DCAE5F', earA:'#DCAE5F', earB:'#DCAE5F', tail:'#DCAE5F', patch:['#5A3D1C'] },
+  diego:  { body:'#C9772E', head:'#C9772E', earA:'#C9772E', earB:'#C9772E', tail:'#4E2C12', patch:['#4E2C12'] },
+};
+function cat(B, id, x, y, z, face, pose) {
+  const L = CAT_LOOK[id], o = id;
+  const spots = f => [rect(f, .15, .5, .35, .7, L.patch[0]), rect(f, .6, .2, .8, .4, L.patch[L.patch.length - 1])];
+  const add = (bx, by, bz, w, d, h, c, extra = {}) => B.push({ x: bx, y: by, z: bz, w, d, h, c, o, dec: [], ...extra });
+  const eyesOn = f => (pose === 'loaf'
+    ? [rect(f, .18, .5, .38, .56, '#2A2622'), rect(f, .62, .5, .82, .56, '#2A2622')]           // asleep
+    : [rect(f, .2, .45, .36, .66, '#2A2622', 'eye'), rect(f, .64, .45, .8, .66, '#2A2622', 'eye'), rect(f, .44, .3, .56, .4, '#E59A9A')]);
+  const fy = face === 'y';
+  if (pose === 'sit') {
+    add(x, y, z, .8, .8, .8, L.body, { dec: [...spots('top'), ...spots(fy ? 'px' : 'py')] });
+    const hx = fy ? x + .08 : x + .3, hy = fy ? y + .3 : y + .08;
+    const fc = L.face || L.head;
+    add(hx, hy, z + .8, fy ? .64 : .6, fy ? .6 : .64, .55, L.head, { [fy ? 'py' : 'px']: fc, dec: eyesOn(fy ? 'py' : 'px') });
+    if (fy) { add(hx + .04, hy + .32, z + 1.35, .16, .16, .2, L.earA); add(hx + .44, hy + .32, z + 1.35, .16, .16, .2, L.earB); }
+    else    { add(hx + .32, hy + .04, z + 1.35, .16, .16, .2, L.earA); add(hx + .32, hy + .44, z + 1.35, .16, .16, .2, L.earB); }
+    if (fy) add(x + .8, y + .05, z, .55, .18, .14, L.tail); else add(x + .05, y + .8, z, .18, .55, .14, L.tail);
+  } else {
+    add(x, y, z, 1.1, .8, .46, L.body, { dec: spots('top') });
+    add(x + .58, y + .42, z + .22, .5, .5, .42, L.head, { dec: eyesOn('py') });
+    add(x + .6, y + .72, z + .64, .14, .14, .16, L.earA); add(x + .92, y + .72, z + .64, .14, .14, .16, L.earB);
+    add(x + .02, y + .8, z, .6, .18, .14, L.tail);
+  }
+}
+
+/* ---------- drawing the boxes (you don't need to touch this) ---------- */
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const toHex = a => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+const shade = (h, f) => toHex(hex(h).map(v => v * f));
+const mix = (h, k, t) => { const a = hex(h), b = hex(k); return toHex(a.map((v, i) => v + (b[i] - v) * t)); };
+
+function render(t) {
+  const B = buildRoom(t);
+  const dim = c => t.night ? mix(c, '#22264A', .46) : c;     // everything goes blue-dark at night
+  for (const b of B) {                                       // where each box lands on screen
+    const xs = [], ys = [];
+    for (let k = 0; k < 8; k++) {
+      const [sx, sy] = P(b.x + (k & 1) * b.w, b.y + (k >> 1 & 1) * b.d, b.z + (k >> 2 & 1) * b.h);
+      xs.push(sx); ys.push(sy);
+    }
+    b.sx0 = Math.min(...xs); b.sx1 = Math.max(...xs); b.sy0 = Math.min(...ys); b.sy1 = Math.max(...ys);
+  }
+  let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9, out = '';
+  const pts = arr => arr.map(([x, y, z]) => {
+    const [a, b] = P(x, y, z);
+    if (a < minX) minX = a; if (a > maxX) maxX = a; if (b < minY) minY = b; if (b > maxY) maxY = b;
+    return a.toFixed(1) + ',' + b.toFixed(1);
+  }).join(' ');
+  const onFace = (b, f, u, v) => f === 'top' ? [b.x + u * b.w, b.y + v * b.d, b.z + b.h]
+                               : f === 'px' ? [b.x + b.w, b.y + u * b.d, b.z + v * b.h]
+                                            : [b.x + u * b.w, b.y + b.d, b.z + v * b.h];
+  for (const b of sortBoxes(B)) {
+    const col = c => (b.glow && t.night) ? c : dim(c);
+    const top = col(b.top || b.c), px = col(b.px || shade(b.c, .9)), py = col(b.py || shade(b.c, .78));
+    const X = b.x + b.w, Y = b.y + b.d, Z = b.z + b.h;
+    let g = `<g class="b${b.o ? ' hit' : ''}"${b.o ? ` data-o="${b.o}"` : ''}>`;
+    g += `<polygon points="${pts([[X, b.y, b.z], [X, Y, b.z], [X, Y, Z], [X, b.y, Z]])}" fill="${px}" stroke="${px}" stroke-width=".6"/>`;
+    g += `<polygon points="${pts([[b.x, Y, b.z], [X, Y, b.z], [X, Y, Z], [b.x, Y, Z]])}" fill="${py}" stroke="${py}" stroke-width=".6"/>`;
+    g += `<polygon points="${pts([[b.x, b.y, Z], [X, b.y, Z], [X, Y, Z], [b.x, Y, Z]])}" fill="${top}" stroke="${top}" stroke-width=".6"/>`;
+    for (const d of b.dec) {
+      const sideShade = d.f === 'px' ? (b.px ? 1 : .9) : d.f === 'py' ? (b.py ? 1 : .78) : 1;
+      const c = d.cls === 'sky' || (b.glow && t.night) ? d.c : dim(sideShade === 1 ? d.c : shade(d.c, sideShade));
+      g += `<polygon${d.cls ? ` class="${d.cls}"` : ''} points="${pts(d.pts.map(([u, v]) => onFace(b, d.f, u, v)))}" fill="${c}"/>`;
+    }
+    out += g + '</g>';
+  }
+  let glow = '';                                             // warm light from the desk lamp at night
+  if (t.night) {
+    const [gx, gy] = P(10.4, 1.4, 2.7);
+    glow = `<defs><radialGradient id="lamp"><stop offset="0" stop-color="#FFC979" stop-opacity=".55"/><stop offset="1" stop-color="#FFC979" stop-opacity="0"/></radialGradient></defs>` +
+           `<ellipse class="glow" cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" rx="${S * 5.5}" ry="${S * 3.6}" fill="url(#lamp)"/>`;
+  }
+  const pad = 14;
+  return `<svg viewBox="${(minX - pad).toFixed(0)} ${(minY - pad).toFixed(0)} ${(maxX - minX + pad * 2).toFixed(0)} ${(maxY - minY + pad * 2).toFixed(0)}" role="img" aria-label="An isometric room: a desk, a bookcase, plants and four cats. Each object is one of Cris's apps.">${out}${glow}</svg>`;
+}
+
+// draw far boxes first: if a box is fully behind another along any axis, it goes first
+function sortBoxes(B) {
+  const n = B.length, deps = B.map(() => []), e = 1e-6;
+  const behind = (a, b) => a.x + a.w <= b.x + e || a.y + a.d <= b.y + e || a.z + a.h <= b.z + e;
+  const depth = b => b.x + b.w / 2 + b.y + b.d / 2 + b.z + b.h / 2;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+    const a = B[i], b = B[j];
+    if (a.sx1 <= b.sx0 || b.sx1 <= a.sx0 || a.sy1 <= b.sy0 || b.sy1 <= a.sy0) continue;   // not touching on screen
+    const ab = behind(a, b), ba = behind(b, a);
+    if (ab && !ba) deps[j].push(i);
+    else if (ba && !ab) deps[i].push(j);
+    else if (depth(a) <= depth(b)) deps[j].push(i); else deps[i].push(j);
+  }
+  const state = new Array(n).fill(0), out = [];
+  const visit = k => { if (state[k]) return; state[k] = 1; for (const d of deps[k]) visit(d); state[k] = 2; out.push(B[k]); };
+  for (let k = 0; k < n; k++) visit(k);
+  return out;
+}
+
+/* ============================================================
+   THE PAGE
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+$('name').innerHTML = `<span>${esc(ME.first)}</span><span>${esc(ME.last)}</span>`;
+$('role').textContent = ME.role;
+$('email').textContent = ME.email; $('email').href = 'mailto:' + ME.email;
+$('links').innerHTML = ME.links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('');
+$('open').textContent = ME.openTo;
+$('footName').textContent = ME.first + ' ' + ME.last;
+$('aboutText').innerHTML = ABOUT.map(p => `<p>${esc(p)}</p>`).join('');
+$('workRows').innerHTML = PROJECTS.map(p => `<li><a class="r" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="n">${esc(p.name)}</span><span class="d">${esc(p.blurb)}</span><span class="y mono">${esc(p.kind)} ↗</span></a></li>`).join('');
+$('catRows').innerHTML = CATS.map(c => { const [a, b, f] = c.line.split(' · ');
+  return `<li><div class="r"><span class="n">${esc(c.name)}</span><span class="d">${esc(a + ' · ' + b)}</span><span class="y mono">${esc(f)}</span></div></li>`; }).join('');
+const rowsOf = list => list.map(([a, b, c]) => `<li><div class="r"><span class="n">${esc(a)}</span><span class="d">${esc(b)}</span><span class="y mono">${esc(c)}</span></div></li>`).join('');
+$('xpRows').innerHTML = rowsOf(XP);
+$('eduRows').innerHTML = rowsOf(EDU);
+
+/* ---------- the clock, and day or night in the room ---------- */
+function hourNow() {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: ME.timezone, hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+  return (+parts.find(p => p.type === 'hour').value % 24) + (+parts.find(p => p.type === 'minute').value) / 60;
+}
+// rough sunrise and sunset for southern Quebec, shifting with the seasons
+function timeState() {
+  const h = hourNow(), now = new Date();
+  const day = (now - new Date(now.getFullYear(), 0, 0)) / 864e5;
+  const season = Math.cos(2 * Math.PI * (day - 172) / 365);   // 1 in late June, -1 in late December
+  const rise = 6.3 - 1.2 * season, set = 18.5 + 2.25 * season;
+  return { night: h > set + .4 || h < rise - .3, dusk: (h >= set - 1 && h <= set + .4) || (h >= rise - .3 && h < rise + .7) };
+}
+function tickClock() {
+  const s = new Date().toLocaleTimeString('en-US', { timeZone: ME.timezone, hour: 'numeric', minute: '2-digit' }).toLowerCase();
+  $('clock').innerHTML = `<i></i>Quebec ${esc(s)}`;
+}
+
+/* ---------- picking things in the room ---------- */
+const roomEl = $('room');
+let tstate = timeState(), picked = null, tourIndex = 0, touring = true, timer = null, swap = null;
+
+function drawRoom() {
+  roomEl.innerHTML = render(tstate); mark();
+  roomEl.querySelectorAll('.eye').forEach((e, i) => e.style.animationDelay = (i >> 1) * 1.7 + 's');   // cats blink at different times
+}
+function mark() { roomEl.querySelectorAll('.b.hit').forEach(g => g.classList.toggle('on', g.dataset.o === picked)); }
+
+function show(obj) {
+  picked = obj; mark();
+  const p = PROJECTS.find(q => q.obj === obj), c = CATS.find(q => q.obj === obj);
+  const body = $('pickBody');
+  body.classList.add('out');
+  clearTimeout(swap);
+  swap = setTimeout(() => {
+    if (p) {
+      const live = p.status === 'live';
+      body.innerHTML = `<div class="meta mono"><span>${esc(p.kind)}</span><span class="dot" style="--dot:${live ? '#2FBF71' : '#F2B33D'}">${esc(p.status)}</span></div>
+        <h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p><a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">Open ${esc(p.name)} ↗</a>`;
+      $('count').textContent = (PROJECTS.indexOf(p) + 1) + '/' + PROJECTS.length;
+    } else if (c) {
+      body.innerHTML = `<div class="meta mono"><span>resident</span><span class="dot" style="--dot:var(--accent)">mrrrow?</span></div>
+        <h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><a class="go" href="${esc(CAT_LINK)}" target="_blank" rel="noopener">@twostorytails ↗</a>`;
+      $('count').textContent = '·/' + PROJECTS.length;
+    }
+    body.classList.remove('out');
+  }, 180);
+}
+function stopTour() { touring = false; clearInterval(timer); }
+function step(dir) {
+  const i = PROJECTS.findIndex(q => q.obj === picked);
+  tourIndex = ((i < 0 ? tourIndex : i) + dir + PROJECTS.length) % PROJECTS.length;
+  show(PROJECTS[tourIndex].obj);
+}
+
+roomEl.addEventListener('click', e => {
+  const g = e.target.closest('.hit'); if (!g) return;
+  stopTour(); show(g.dataset.o);
+});
+if (matchMedia('(hover:hover)').matches) roomEl.addEventListener('pointerover', e => {
+  const g = e.target.closest('.hit'); if (!g || g.dataset.o === picked) return;
+  stopTour(); show(g.dataset.o);
+});
+$('prev').addEventListener('click', () => { stopTour(); step(-1); });
+$('next').addEventListener('click', () => { stopTour(); step(1); });
+
+/* ---------- start ---------- */
+tickClock();
+drawRoom();
+show(PROJECTS[0].obj);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (touring) step(1); }, TOUR_SECONDS * 1000);
+setInterval(() => {
+  tickClock();
+  const n = timeState();
+  if (n.night !== tstate.night || n.dusk !== tstate.dusk) { tstate = n; drawRoom(); }
+}, 30000);
+}
+</script>
+</body>
+</html>
