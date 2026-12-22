@@ -55,6 +55,18 @@
   .code{color:var(--muted); text-decoration:none}
   .code:hover{color:var(--ink); text-decoration:underline}
 
+
+  .shelf{margin-top:48px}
+  .shelf-head{display:flex; align-items:baseline; gap:12px; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .shelf-title{margin:0; font-size:24px}
+  .shelf-main .shelf-title{color:var(--amber)}
+  .shelf-count{color:var(--faint); font-size:12px; letter-spacing:0.14em}
+  .shelf-sub{margin:10px 0 0; color:var(--muted); font-size:14px}
+  .shelf .grid{margin-top:24px}
+  .shelf-wip .card{border-style:dashed; background:var(--panel2)}
+  .shelf-wip .card:hover{border-color:var(--blue)}
+  .shelf-wip .card h2 a:hover{color:var(--blue)}
+
   .reuse{margin-top:44px; background:var(--panel2); border:1px dashed var(--line); border-radius:14px; padding:22px 24px}
   .reuse h2{margin:0 0 8px; font-size:16px}
   .reuse ol{margin:0; padding-left:20px; color:var(--muted); font-size:14px}
@@ -79,13 +91,15 @@
  <span class="b">~  pond  ~</span>      <span class="a">( rain )</span>      <span class="m">~ glass ~</span></pre>
     <h1>Landing Templates<span class="dot">.</span></h1>
     <p class="lede">Reusable landing pages, each in its own self-contained folder. Copy one, swap the copy, ship it. Both grew out of the ASCII visual experiments, so each is alive in ways a static mockup is not.</p>
-    <p class="meta"><b>24</b> templates &nbsp;·&nbsp; self-contained &nbsp;·&nbsp; Quiet Pixel styling</p>
+    <p class="meta"><b>7</b> main templates &nbsp;·&nbsp; <b>17</b> in progress &nbsp;·&nbsp; self-contained &nbsp;·&nbsp; Quiet Pixel styling</p>
     <pre id="wave" aria-hidden="true"></pre>
   </header>
 
-  <div class="grid">
-
-    <article class="card">
+  <section class="shelf shelf-main">
+    <div class="shelf-head"><h2 class="shelf-title">Main templates</h2><span class="shelf-count">7</span></div>
+    <p class="shelf-sub">The finished ones. Start here.</p>
+    <div class="grid">
+<article class="card">
       <pre class="glyphs" aria-hidden="true"> [o]--&lt;&gt;--*
   |  keychain</pre>
       <h2><a href="cristobal-dalessio/">Cristobal D'Alessio, Portfolio</a></h2>
@@ -94,8 +108,7 @@
       <div class="foot"><a class="view" href="cristobal-dalessio/">View →</a><a class="code" href="https://github.com/dalecri/landing-templates/tree/main/cristobal-dalessio">Code</a></div>
     </article>
 
-
-    <article class="card">
+<article class="card">
       <pre class="glyphs" aria-hidden="true"> *  *  *
   /___\</pre>
       <h2><a href="cris-home/">Cris Home, a Quiet Corner in Labelle</a></h2>
@@ -104,6 +117,57 @@
       <div class="foot"><a class="view" href="cris-home/">View →</a><a class="code" href="https://github.com/dalecri/landing-templates/tree/main/cris-home">Code</a></div>
     </article>
 
+<article class="card">
+      <pre class="glyphs" aria-hidden="true">✿  &gt;&lt;  ✿
+  ~~~~</pre>
+      <h2><a href="botanical-koi-portfolio/">Botanical Koi Portfolio</a></h2>
+      <p>The landing page that kicked the ASCII series off, now shelved where it belongs: the owner's own portfolio over an ASCII botanical koi pond hero, with a built-in vibe studio for palettes, glyph sets, koi count and speed, and feeding. The petrichor-rain template descends from this page.</p>
+      <p class="stack"><b>Stack:</b> one single HTML file; Tailwind via CDN + Google Fonts (needs internet)</p>
+      <div class="foot"><a class="view" href="botanical-koi-portfolio/">View →</a><a class="code" href="https://github.com/dalecri/landing-templates/tree/main/botanical-koi-portfolio">Code</a></div>
+      </article>
+
+<article class="card">
+      <pre class="glyphs" aria-hidden="true">╱╲╱╲╱╲
+╲╱╲╱╲╱</pre>
+      <h2><a href="https://heycristobal.com/dalenzo/">Dalenzo, Rope Strap Atelier</a></h2>
+      <p>The live storefront for Dalenzo, Cris's small-batch handmade rope strap atelier in the Laurentians: an Atelier Noir catalogue of bag straps, phone straps, and offcut charms, woven from polyester rope. Not a template but the real shop window, shelved here as the shelf's style put to work.</p>
+      <p class="stack"><b>Stack:</b> split files (html / css / js), vanilla JS catalogue, Archivo type; lives in its own repo</p>
+      <div class="foot"><a class="view" href="https://heycristobal.com/dalenzo/">View →</a><a class="code" href="https://github.com/dalecri/dalenzo">Code</a></div>
+    </article>
+
+<article class="card">
+      <pre class="glyphs" aria-hidden="true">░ o  ' ░
+ '  O ░  '</pre>
+      <h2><a href="petrichor-rain/">Petrichor, Rain on Glass</a></h2>
+      <p>A personal portfolio behind a rainy window: the name is written into the fog with a finger, mists over and gets written again, while drops run down the glass and a drag wipes it. Scroll and a paper sheet slides up with an expandable project index, about, experience and contact. Persona: Wren Okada, a fictional Vancouver interaction designer. Three scenes: City, Forest, Harbour.</p>
+      <p class="stack"><b>Stack:</b> one single HTML file, rain engine in vanilla JS, Google Fonts only</p>
+      <div class="foot"><a class="view" href="petrichor-rain/">View →</a><a class="code" href="https://github.com/dalecri/landing-templates/tree/main/petrichor-rain">Code</a></div>
+    </article>
+
+<article class="card">
+      <pre class="glyphs" aria-hidden="true"> \|/
+--*--</pre>
+      <h2><a href="isla-moreau-pressed/">Isla Moreau, Pressed</a></h2>
+      <p>A botanical illustrator's portfolio on a dark moss table: hold the button and a walnut flower press comes down on a fresh sprig, then lifts to show it pressed flat, its colour bled into the paper and a typed label stamped with today's date and live Asheville weather. Four pressed herbarium sheets follow, then a big studio email. Persona: Isla Moreau, a fictional Asheville illustrator and herbalist recording Southern Appalachian flora.</p>
+      <p class="stack"><b>Stack:</b> one single HTML file, hold-to-press interaction and code-drawn SVG plants in vanilla JS, Fraunces + Courier Prime via Google Fonts, Open-Meteo fetch (needs internet)</p>
+      <div class="foot"><a class="view" href="isla-moreau-pressed/">View →</a><a class="code" href="https://github.com/dalecri/landing-templates/tree/main/isla-moreau-pressed">Code</a></div>
+      </article>
+
+<article class="card">
+      <pre class="glyphs" aria-hidden="true"> \|/
+--o--</pre>
+      <h2><a href="eirik-solheim-cyanotype/">Eirik Solheim, Cyanotype</a></h2>
+      <p>A calm cyanotype portfolio: hold one button and a kelp-and-gable print turns from pale coated paper to Prussian blue, at a speed set by Bergen's live UV. Six prints develop as you scroll, then three short steps and an email. Persona: Eirik Solheim, a fictional Bergen printmaker.</p>
+      <p class="stack"><b>Stack:</b> one single HTML file (about 19 KB), vanilla JS, Newsreader and Space Mono via Google Fonts, Open-Meteo fetch (needs internet)</p>
+      <div class="foot"><a class="view" href="eirik-solheim-cyanotype/">View →</a><a class="code" href="https://github.com/dalecri/landing-templates/tree/main/eirik-solheim-cyanotype">Code</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="shelf shelf-wip">
+    <div class="shelf-head"><h2 class="shelf-title">Templates in progress</h2><span class="shelf-count">17</span></div>
+    <p class="shelf-sub">Still being worked on. Shelved here so they are easy to find, not ready to copy yet.</p>
+    <div class="grid">
 <article class="card">
       <pre class="glyphs" aria-hidden="true"> (())
 ((  ))</pre>
@@ -123,15 +187,6 @@
     </article>
 
 <article class="card">
-      <pre class="glyphs" aria-hidden="true">✿  &gt;&lt;  ✿
-  ~~~~</pre>
-      <h2><a href="botanical-koi-portfolio/">Botanical Koi Portfolio</a></h2>
-      <p>The landing page that kicked the ASCII series off, now shelved where it belongs: the owner's own portfolio over an ASCII botanical koi pond hero, with a built-in vibe studio for palettes, glyph sets, koi count and speed, and feeding. The petrichor-rain template descends from this page.</p>
-      <p class="stack"><b>Stack:</b> one single HTML file; Tailwind via CDN + Google Fonts (needs internet)</p>
-      <div class="foot"><a class="view" href="botanical-koi-portfolio/">View →</a><a class="code" href="https://github.com/dalecri/landing-templates/tree/main/botanical-koi-portfolio">Code</a></div>
-      </article>
-
-<article class="card">
       <pre class="glyphs" aria-hidden="true"># . # . #
 = | = | =</pre>
       <h2><a href="marisol-ayala-weaver/">Marisol Ayala, Weaver</a></h2>
@@ -148,26 +203,6 @@
       <p class="stack"><b>Stack:</b> one single HTML file, canvas ASCII simulation in vanilla JS, Google Fonts + Open-Meteo fetch (needs internet)</p>
       <div class="foot"><a class="view" href="mateo-valdes-acoustic-plasterwork/">View →</a><a class="code" href="https://github.com/dalecri/landing-templates/tree/main/mateo-valdes-acoustic-plasterwork">Code</a></div>
       </article>
-
-    <article class="card">
-      <pre class="glyphs" aria-hidden="true">╱╲╱╲╱╲
-╲╱╲╱╲╱</pre>
-      <h2><a href="https://heycristobal.com/dalenzo/">Dalenzo, Rope Strap Atelier</a></h2>
-      <p>The live storefront for Dalenzo, Cris's small-batch handmade rope strap atelier in the Laurentians: an Atelier Noir catalogue of bag straps, phone straps, and offcut charms, woven from polyester rope. Not a template but the real shop window, shelved here as the shelf's style put to work.</p>
-      <p class="stack"><b>Stack:</b> split files (html / css / js), vanilla JS catalogue, Archivo type; lives in its own repo</p>
-      <div class="foot"><a class="view" href="https://heycristobal.com/dalenzo/">View →</a><a class="code" href="https://github.com/dalecri/dalenzo">Code</a></div>
-    </article>
-
-
-
-<article class="card">
-      <pre class="glyphs" aria-hidden="true">░ o  ' ░
- '  O ░  '</pre>
-      <h2><a href="petrichor-rain/">Petrichor, Rain on Glass</a></h2>
-      <p>A personal portfolio behind a rainy window: the name is written into the fog with a finger, mists over and gets written again, while drops run down the glass and a drag wipes it. Scroll and a paper sheet slides up with an expandable project index, about, experience and contact. Persona: Wren Okada, a fictional Vancouver interaction designer. Three scenes: City, Forest, Harbour.</p>
-      <p class="stack"><b>Stack:</b> one single HTML file, rain engine in vanilla JS, Google Fonts only</p>
-      <div class="foot"><a class="view" href="petrichor-rain/">View →</a><a class="code" href="https://github.com/dalecri/landing-templates/tree/main/petrichor-rain">Code</a></div>
-    </article>
 
 <article class="card">
       <pre class="glyphs" aria-hidden="true">  / \  ^
@@ -233,7 +268,7 @@ Dd Ee Ff</pre>
       <div class="foot"><a class="view" href="mara-vale-ceramics/">View →</a><a class="code" href="https://github.com/dalecri/landing-templates/tree/main/mara-vale-ceramics">Code</a></div>
       </article>
 
-    <article class="card">
+<article class="card">
       <pre class="glyphs" aria-hidden="true">_/‾\_/‾\_
 ‾\_/‾\_/‾</pre>
       <h2><a href="soren-lindqvist-acoustic-diffusers/">Soren Lindqvist, Acoustic Diffusers</a></h2>
@@ -279,15 +314,6 @@ Dd Ee Ff</pre>
       </article>
 
 <article class="card">
-      <pre class="glyphs" aria-hidden="true"> \|/
---*--</pre>
-      <h2><a href="isla-moreau-pressed/">Isla Moreau, Pressed</a></h2>
-      <p>A botanical illustrator's portfolio on a dark moss table: hold the button and a walnut flower press comes down on a fresh sprig, then lifts to show it pressed flat, its colour bled into the paper and a typed label stamped with today's date and live Asheville weather. Four pressed herbarium sheets follow, then a big studio email. Persona: Isla Moreau, a fictional Asheville illustrator and herbalist recording Southern Appalachian flora.</p>
-      <p class="stack"><b>Stack:</b> one single HTML file, hold-to-press interaction and code-drawn SVG plants in vanilla JS, Fraunces + Courier Prime via Google Fonts, Open-Meteo fetch (needs internet)</p>
-      <div class="foot"><a class="view" href="isla-moreau-pressed/">View →</a><a class="code" href="https://github.com/dalecri/landing-templates/tree/main/isla-moreau-pressed">Code</a></div>
-      </article>
-
-<article class="card">
       <pre class="glyphs" aria-hidden="true">o . O
  \\|/</pre>
       <h2><a href="maren-solberg-pigment-extraction/">Maren Solberg, Pigment Extraction</a></h2>
@@ -295,19 +321,8 @@ Dd Ee Ff</pre>
       <p class="stack"><b>Stack:</b> one single HTML file, canvas chromatography simulation in vanilla JS, Syne + Azeret Mono via Google Fonts, Open-Meteo fetch (needs internet)</p>
       <div class="foot"><a class="view" href="maren-solberg-pigment-extraction/">View →</a><a class="code" href="https://github.com/dalecri/landing-templates/tree/main/maren-solberg-pigment-extraction">Code</a></div>
       </article>
-
-<article class="card">
-      <pre class="glyphs" aria-hidden="true"> \|/
---o--</pre>
-      <h2><a href="eirik-solheim-cyanotype/">Eirik Solheim, Cyanotype</a></h2>
-      <p>A calm cyanotype portfolio: hold one button and a kelp-and-gable print turns from pale coated paper to Prussian blue, at a speed set by Bergen's live UV. Six prints develop as you scroll, then three short steps and an email. Persona: Eirik Solheim, a fictional Bergen printmaker.</p>
-      <p class="stack"><b>Stack:</b> one single HTML file (about 19 KB), vanilla JS, Newsreader and Space Mono via Google Fonts, Open-Meteo fetch (needs internet)</p>
-      <div class="foot"><a class="view" href="eirik-solheim-cyanotype/">View →</a><a class="code" href="https://github.com/dalecri/landing-templates/tree/main/eirik-solheim-cyanotype">Code</a></div>
-      </article>
-
-
-  </div>
-
+    </div>
+  </section>
   <div class="reuse">
     <h2>How to reuse one</h2>
     <ol>
