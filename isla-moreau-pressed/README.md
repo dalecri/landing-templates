@@ -1,20 +1,22 @@
 # Isla Moreau — Pressed Specimens, Asheville
 
-A botanical illustrator's portfolio arranged as an open herbarium sheet: four studies resting askew until one control presses them flat into place.
+A botanical illustrator's portfolio set on a dark moss table: hold the button and a walnut flower press comes down on a fresh sprig, then lifts to show it pressed flat on a herbarium sheet.
 
 ## The persona (fictional)
 
-**Isla Moreau**, a botanical illustrator and small-batch herbalist in Asheville, North Carolina, recording the flora of the Southern Appalachians in ink and pigment, then bottling the same plants into seasonal remedies. Four works: Mountain Laurel (ink and watercolor, Craggy Gardens), Goldenrod (pressed specimen and tincture label, French Broad river), Black Cohosh (scientific study at two scales), and Rhododendron (layered transparency in successive washes). Commissions and remedies by appointment; contact isla@moreau.studio. Isla and her work are invented for this template.
+**Isla Moreau**, a botanical illustrator and small-batch herbalist in Asheville, North Carolina, drawing the plants of the Southern Appalachians from life and pressing the same specimens for the herbarium and the remedy shelf. Four sheets: Mountain Laurel (Craggy Gardens), Goldenrod (French Broad River), Black Cohosh (Pisgah Forest) and Rhododendron (Roan Mountain). Commissions by appointment; contact isla@moreau.studio. Isla and her work are invented for this template.
 
 ## How the page works
 
-- `index.html` is the whole template in one file (10,056 bytes). Only external calls: Google Fonts and the Open-Meteo fetch for live Asheville conditions (35.5956, -82.5519), shown in Fahrenheit. Local-first; the studio light line loads from the weather.
-- **Pressed specimen layering:** the featured technique organizes the page. The four works begin slightly askew, rotated on the sheet as if just laid down; the single control, Press the Collection, settles them into final alignment and draws the botanical lines in sage, the green of the mountain understory after rain. Overlapping lines stay visible, as they do under a real press.
-- Type note: like Mira Calder's page, this build is set in Cormorant Garamond and Inter rather than Space Mono, kept as the builder delivered it.
-- The builder suggested the slug itself, in the footer: isla-moreau-pressed.
+- `index.html` is the whole template in one file (22655 bytes). Only external calls: Google Fonts (Fraunces, Courier Prime) and the Open-Meteo fetch for live Asheville weather (35.5956, -82.5519), in Fahrenheit.
+- **The press:** the first screen is a huge name, one "Hold to press" button and a fresh sprig standing off its sheet (drop shadow, curled leaves, closed flowers). Holding brings down a walnut board with brass wing nuts. At full hold it thuds, the plant flattens, the board lifts, the flower colour bleeds into the paper, tape strips appear and the typed label adds "Pressed <today>, <temperature> <sky>". The button then loads the next sprig.
+- **The plants** are drawn in SVG by code with seeded randomness, so each one looks the same every visit: laurel, goldenrod, black cohosh, rhododendron.
+- **Sheets:** the four pressed sheets with typed herbarium labels, slightly askew; each presses itself flat when scrolled into view.
+- **Studio:** one sentence and a big email on a paper band.
+- Knobs at the top: `HOLD_SECONDS`, `HERO_PLANT` ('random' or a plant name), `CITY`, and the colours in `:root`.
 
 ## Reusing it
 
-1. Swap the persona: name, city, statement, and the four specimens with their field notes.
-2. Keep the askew-to-pressed interaction intact; the works begin rotated and the control resolves them.
-3. If the new persona's city matters to the page, point the Open-Meteo fetch at its coordinates.
+1. Swap the persona: name, city, studio sentence, and the `PLANTS` labels.
+2. Add a plant by writing a new drawing function in `DRAW` and an entry in `PLANTS` and `ORDER`.
+3. Point `CITY` at the new persona's coordinates.

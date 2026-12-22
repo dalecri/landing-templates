@@ -2,295 +2,419 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Isla Moreau · Botanical Illustrator & Herbalist</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isla Moreau · Pressed specimens, Asheville</title>
+<meta name="claude:search" content="A portfolio page for a made-up botanical illustrator, set on a dark moss-green table with herbarium sheets. Hold the button and a walnut flower press comes down on a fresh sprig; it lifts to show the plant pressed flat, its colour bled into the paper and a typed label stamped with today's date. Below are four pressed sheets and a studio contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
 <style>
+/* =========================================================
+   MAIN KNOBS: colours and sizes. Change these first.
+   ========================================================= */
 :root {
-  --accent: #6A8A6E; /* sage from Appalachian foliage */
-  --paper: #F7F4EF;
-  --ink: #1F1F1F;
-  --muted: #5C5C5C;
-  --line: #E8E2D8;
-  --shadow: rgba(31, 31, 31, 0.06);
+  --moss:   #1D2A21;  /* the dark table everything sits on */
+  --moss-2: #26362B;  /* slightly lighter moss for lines */
+  --paper:  #F4F1E9;  /* herbarium sheet paper */
+  --ink:    #1B1F1A;  /* text on paper */
+  --light:  #EDE9DF;  /* text on the moss */
+  --walnut: #3F2A1C;  /* the press board */
+  --brass:  #C9A45A;  /* wing nuts on the press */
+  --pink:   #E0739A;  /* accent: mountain laurel pink */
+  --name-size: clamp(64px, 12vw, 168px);  /* size of "Isla Moreau" */
+  color-scheme: dark;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+
+* { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background: var(--paper);
-  color: var(--ink);
-  line-height: 1.65;
-  font-weight: 300;
-  min-height: 100vh;
+  margin: 0;
+  background: var(--moss);
+  color: var(--light);
+  font: 17px/1.55 'Fraunces', Georgia, serif;
+  overflow-x: clip;
 }
-h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
-h1 { font-size: clamp(2.8rem, 6vw, 4.2rem); letter-spacing: -0.02em; line-height: 0.95; }
-h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 0.75rem; }
-h3 { font-size: 1.35rem; margin-bottom: 0.4rem; }
-.accent { color: var(--accent); }
-.small { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+a { color: inherit; }
 
-header {
-  padding: 3.5rem 1.5rem 2rem;
-  text-align: center;
-  max-width: 720px;
-  margin: 0 auto;
+/* ---------- top bar ---------- */
+.top {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  max-width: 1240px; margin: 0 auto; padding: 22px 24px 0;
+  font-family: 'Courier Prime', monospace; font-size: 14px;
 }
-.tagline { font-size: 1.15rem; margin: 0.6rem 0 1.2rem; color: var(--muted); }
-#weather {
-  display: inline-block;
-  font-size: 0.85rem;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  background: rgba(255,255,255,0.6);
-}
-#weather.loaded { opacity: 1; }
+.top nav { display: flex; gap: 22px; }
+.top a { text-decoration: none; border-bottom: 1px solid transparent; }
+.top a:hover, .top a:focus-visible { border-color: currentColor; }
 
-main { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+/* ---------- first screen: name + the press ---------- */
+.hero {
+  max-width: 1240px; margin: 0 auto; padding: 24px 24px 72px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end;
+}
+h1 {
+  margin: 0; font-weight: 600; font-size: var(--name-size);
+  line-height: .86; letter-spacing: -.035em;
+  font-variation-settings: 'opsz' 144;
+}
+h1 i { font-weight: 400; display: block; padding-left: .5em; }
 
-.intro {
-  max-width: 640px;
-  margin: 2rem auto 3.5rem;
-  text-align: center;
-  font-size: 1.05rem;
+/* the hold button: a pink bar fills it while you hold */
+.hold {
+  position: relative; overflow: hidden; isolation: isolate; margin-top: 40px;
+  min-height: 56px; padding: 0 30px;
+  background: transparent; color: var(--light);
+  border: 1.5px solid var(--light); border-radius: 0;
+  font: 17px 'Courier Prime', monospace; cursor: pointer;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
-.intro p + p { margin-top: 1rem; }
+.hold::before {
+  content: ''; position: absolute; inset: 0; background: var(--pink);
+  transform: scaleX(var(--p, 0)); transform-origin: left; z-index: -1;
+}
+.hold span { position: relative; }
+.hold:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
 
-/* Herbarium structure driven by the pressed-specimen technique */
-.herbarium {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.75rem;
-  margin: 2rem 0 2.5rem;
-  transition: gap 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+/* the press: a sheet with a walnut board that comes down on it */
+.press { position: relative; overflow: hidden; padding: 6px; }
+.press .sheet { width: min(78vw, 58vh, 500px); }
+.board {
+  position: absolute; inset: 0; background: var(--walnut);
+  background-image: repeating-linear-gradient(176deg, transparent 0 22px, rgba(0,0,0,.18) 22px 23px, transparent 23px 51px, rgba(255,255,255,.05) 51px 52px);
+  transform: translateY(calc((var(--p, 0) - 1) * 104%));
+  box-shadow: 0 18px 30px rgba(0,0,0,.45);
+  pointer-events: none;
 }
-.specimen {
-  background: rgba(255,255,255,0.72);
-  border: 1px solid var(--line);
-  padding: 1.6rem 1.4rem 1.4rem;
-  position: relative;
-  box-shadow: 3px 4px 0 var(--shadow);
-  transform: rotate(var(--rot, 0.6deg));
-  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              box-shadow 0.7s ease,
-              background 0.7s ease;
-}
-.specimen:nth-child(1) { --rot: -1.2deg; }
-.specimen:nth-child(2) { --rot: 0.8deg; }
-.specimen:nth-child(3) { --rot: -0.4deg; }
-.specimen:nth-child(4) { --rot: 1.1deg; }
-.specimen svg {
-  width: 100%;
-  height: 120px;
-  margin-bottom: 0.8rem;
-  display: block;
-}
-.specimen path, .specimen circle, .specimen ellipse {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.2;
-  stroke-linecap: round;
-  stroke-dasharray: 400;
-  stroke-dashoffset: 400;
-  transition: stroke-dashoffset 1.4s ease;
-}
-.herbarium.pressed .specimen path,
-.herbarium.pressed .specimen circle,
-.herbarium.pressed .specimen ellipse {
-  stroke-dashoffset: 0;
-  stroke: var(--accent);
-}
-.herbarium.pressed {
-  gap: 1rem;
-}
-.herbarium.pressed .specimen {
-  transform: rotate(0deg);
-  box-shadow: 1px 2px 0 var(--shadow);
-  background: rgba(255,255,255,0.9);
-}
+.board.lift { transition: transform .9s cubic-bezier(.3,.7,.2,1); }
+.board b { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: var(--brass); box-shadow: inset -3px -3px 0 rgba(0,0,0,.25); }
+.board b:nth-child(1) { top: 14px; left: 14px; }  .board b:nth-child(2) { top: 14px; right: 14px; }
+.board b:nth-child(3) { bottom: 14px; left: 14px; } .board b:nth-child(4) { bottom: 14px; right: 14px; }
+.press.thud { animation: thud .35s; }
+@keyframes thud { 30% { transform: translateY(4px); } 60% { transform: translateY(-1px); } }
 
-.controls {
-  text-align: center;
-  margin: 1.5rem 0 3rem;
+/* ---------- a herbarium sheet ---------- */
+.sheet {
+  position: relative; aspect-ratio: 3 / 4; background: var(--paper); color: var(--ink);
+  box-shadow: 0 2px 0 rgba(0,0,0,.25), 0 24px 40px rgba(0,0,0,.28);
 }
-.press-btn {
-  background: var(--accent);
-  color: white;
-  border: none;
-  padding: 0.85rem 1.8rem;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.15rem;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  border-radius: 2px;
-  transition: transform 0.2s ease, background 0.2s ease;
+.sheet svg {
+  position: absolute; inset: 4% 6% 22% 6%; width: 88%; height: 74%; overflow: visible;
+  /* fresh: the sprig stands off the paper and throws a shadow */
+  filter: drop-shadow(12px 20px 10px rgba(20,25,18,.32));
+  transform: rotate(-5deg) scale(1.04);
+  transition: filter 1.2s ease, transform 1.2s ease;
 }
-.press-btn:hover { transform: translateY(-1px); background: #5A7A5E; }
-.press-btn:active { transform: translateY(1px); }
-.press-btn.pressed { background: #4A6A4E; }
+.sheet.pressed svg { filter: drop-shadow(1px 1px 0 rgba(20,25,18,.18)) saturate(.82); transform: none; }
+/* leaves curl (thin) when fresh and open flat when pressed */
+.lf { transform: scaleY(var(--c)); transition: transform 1.1s ease; }
+.fl { transform: scale(var(--s)); transition: transform 1.1s ease; }
+.pressed .lf, .pressed .fl { transform: none; }
+/* colour that bleeds into the paper once pressed */
+.stain { opacity: 0; transition: opacity 3s ease .4s; }
+.pressed .stain { opacity: .45; }
+.tape { opacity: 0; transition: opacity .6s ease .9s; }
+.pressed .tape { opacity: 1; }
 
-.process {
-  max-width: 680px;
-  margin: 3rem auto;
-  padding: 2rem 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+/* typed label, lower right, as on real herbarium sheets */
+.label {
+  position: absolute; right: 5%; bottom: 4%; width: 56%;
+  border: 1px solid rgba(27,31,26,.55); padding: 8px 10px;
+  font: 13px/1.35 'Courier Prime', monospace; background: rgba(255,255,255,.35);
 }
-.process h2 { text-align: center; }
-.process p { margin-bottom: 1rem; }
+.label p { margin: 0; }
+.label .lat { font-style: italic; }
+.label .typed { min-height: 1.35em; }
 
-.contact {
-  text-align: center;
-  margin-top: 3rem;
-}
-.contact a {
-  color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s;
-}
-.contact a:hover { border-bottom-color: var(--accent); }
+/* ---------- sheets section ---------- */
+.sheets { max-width: 1240px; margin: 0 auto; padding: 40px 24px 110px; border-top: 1px solid var(--moss-2); }
+h2 { margin: 0 0 48px; font-weight: 600; font-size: clamp(40px, 6vw, 72px); line-height: 1.05; letter-spacing: -.02em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 56px 40px; }
+.grid .sheet { transform: rotate(var(--r)); transition: transform .5s ease; }
+.grid .sheet:hover { transform: rotate(0) translateY(-6px); }
+.grid figcaption { margin-top: 14px; font-size: 20px; }
+.grid figure { margin: 0; }
 
-footer {
-  text-align: center;
-  padding: 2rem 1rem 3rem;
-  font-size: 0.8rem;
-  color: var(--muted);
-  border-top: 1px solid var(--line);
-  margin-top: 2rem;
-}
+/* ---------- studio band ---------- */
+.studio { background: var(--paper); color: var(--ink); }
+.studio div { max-width: 1240px; margin: 0 auto; padding: 96px 24px; }
+.studio p { margin: 0; max-width: 24em; font-size: clamp(26px, 3.4vw, 42px); line-height: 1.2; }
+.mail { display: inline-block; margin-top: 48px; font-size: clamp(30px, 6vw, 76px); font-weight: 600; letter-spacing: -.02em; text-decoration: none; border-bottom: 3px solid var(--pink); overflow-wrap: anywhere; }
+.studio small { display: block; margin-top: 18px; font: 14px 'Courier Prime', monospace; }
 
-@media (max-width: 640px) {
-  .herbarium { gap: 1.25rem; }
-  header { padding-top: 2.5rem; }
+footer { max-width: 1240px; margin: 0 auto; padding: 28px 24px 40px; font: 13px 'Courier Prime', monospace; opacity: .7; }
+
+/* ---------- smaller screens: stack name above the press ---------- */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; }
+  .press { justify-self: center; }
+  .press .sheet { width: min(84vw, 56vh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01s !important; animation: none !important; }
 }
 </style>
 </head>
 <body>
-<header>
-  <p class="small">Asheville, North Carolina</p>
-  <h1>Isla Moreau</h1>
-  <p class="tagline">Botanical Illustrator & Small-Batch Herbalist</p>
-  <div id="weather" aria-live="polite">Studio light loading…</div>
+
+<!-- one shared blur filter: makes the colour "bleed" into the paper -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="bleed" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+</svg>
+
+<header class="top">
+  <span>Botanical studies · Asheville</span>
+  <nav><a href="#sheets">Sheets</a><a href="#studio">Studio</a></nav>
 </header>
 
-<main>
-  <section class="intro">
-    <p>I record the flora of the Southern Appalachians in ink and pigment, then bottle the same plants into seasonal remedies. Each study begins as a field sketch pressed between sheets of handmade paper.</p>
-    <p>The page is arranged as an open herbarium sheet. Specimens rest slightly askew until they are pressed into place.</p>
-  </section>
-
-  <section class="herbarium" id="herbarium" aria-label="Selected works">
-    <article class="specimen">
-      <svg viewBox="0 0 200 140" aria-hidden="true">
-        <path d="M100 120 C100 80 70 60 60 40 C55 25 70 15 85 25 C95 15 110 20 100 40 C130 25 145 40 135 60 C120 80 100 90 100 120"/>
-        <circle cx="100" cy="35" r="8"/>
-        <path d="M100 50 C90 70 75 75 65 65"/>
-        <path d="M100 55 C115 75 130 70 140 55"/>
-      </svg>
-      <h3>Mountain Laurel</h3>
-      <p>Ink and watercolor on cotton rag. Field notes from the Craggy Gardens trail, late May.</p>
-    </article>
-    <article class="specimen">
-      <svg viewBox="0 0 200 140" aria-hidden="true">
-        <path d="M40 100 C60 90 80 40 100 30 C120 40 140 90 160 100"/>
-        <path d="M100 30 L100 110"/>
-        <ellipse cx="75" cy="65" rx="18" ry="28" transform="rotate(-25 75 65)"/>
-        <ellipse cx="125" cy="70" rx="16" ry="26" transform="rotate(20 125 70)"/>
-        <ellipse cx="95" cy="50" rx="12" ry="20" transform="rotate(-10 95 50)"/>
-      </svg>
-      <h3>Goldenrod</h3>
-      <p>Pressed specimen and tincture label. Collected along the French Broad after first frost.</p>
-    </article>
-    <article class="specimen">
-      <svg viewBox="0 0 200 140" aria-hidden="true">
-        <path d="M100 115 C100 90 60 80 50 55 C40 30 70 20 100 45 C130 20 160 35 150 60 C140 85 100 95 100 115"/>
-        <path d="M100 45 L100 115"/>
-        <circle cx="100" cy="40" r="6"/>
-      </svg>
-      <h3>Black Cohosh</h3>
-      <p>Scientific study for the apothecary. Root and flower recorded at different scales on one sheet.</p>
-    </article>
-    <article class="specimen">
-      <svg viewBox="0 0 200 140" aria-hidden="true">
-        <path d="M30 90 Q60 40 100 50 Q140 40 170 95"/>
-        <path d="M50 70 Q80 30 100 55"/>
-        <path d="M150 75 Q120 25 100 55"/>
-        <ellipse cx="100" cy="48" rx="22" ry="14"/>
-        <path d="M100 55 L100 110"/>
-      </svg>
-      <h3>Rhododendron</h3>
-      <p>Layered transparency study. Petals rendered in successive washes to capture the mountain light.</p>
-    </article>
-  </section>
-
-  <div class="controls">
-    <button id="pressBtn" class="press-btn" type="button">Press the Collection</button>
+<section class="hero">
+  <div>
+    <h1>Isla <i>Moreau</i></h1>
+    <button class="hold" id="hold" type="button"><span id="holdText">Hold to press</span></button>
   </div>
+  <div class="press" id="press">
+    <div class="sheet" id="heroSheet"></div>
+    <div class="board" id="board" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+  </div>
+</section>
 
-  <section class="process">
-    <h2>Pressed Specimen Layering</h2>
-    <p>The technique that organizes this page is the same one used in the studio: multiple translucent studies of a single plant are arranged with slight rotation, then pressed flat so the overlapping lines remain visible. Scientific accuracy and the living gesture of the plant coexist on one sheet.</p>
-    <p>On the page the four works begin slightly askew. The single control settles them into final alignment and draws the botanical lines in sage—the color of the mountain understory after rain.</p>
-  </section>
+<section class="sheets" id="sheets">
+  <h2>Sheets</h2>
+  <div class="grid" id="grid"></div>
+</section>
 
-  <section class="contact">
-    <h2>Studio</h2>
-    <p>Commissions and seasonal remedies by appointment.</p>
-    <p style="margin-top:1rem"><a href="mailto:isla@moreau.studio">isla@moreau.studio</a></p>
-    <p class="small" style="margin-top:1.5rem">Asheville · Blue Ridge</p>
-  </section>
-</main>
+<section class="studio" id="studio">
+  <div>
+    <p>I draw the plants of the Southern Appalachians from life, then press the same specimens for the herbarium and the remedy shelf.</p>
+    <a class="mail" href="mailto:isla@moreau.studio">isla@moreau.studio</a>
+    <small>Commissions by appointment · Asheville, North Carolina</small>
+  </div>
+</section>
 
-<footer>
-  © 2026 Isla Moreau · Template slug: isla-moreau-pressed
-</footer>
+<footer>Isla Moreau and her work are made up for this template · isla-moreau-pressed</footer>
 
 <script>
-const weatherEl = document.getElementById('weather');
-const herbarium = document.getElementById('herbarium');
-const pressBtn = document.getElementById('pressBtn');
+{
+/* =========================================================
+   MAIN KNOBS: behaviour
+   ========================================================= */
+const HOLD_SECONDS = 1.4;        // how long to hold before the press closes
+const HERO_PLANT   = 'random';   // 'random', or one of: laurel, goldenrod, cohosh, rhododendron
+const CITY = { lat: 35.5956, lon: -82.5519 };  // live weather for the typed label (Asheville)
 
-const weatherMap = {
-  0: 'Clear', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast',
-  45: 'Fog', 48: 'Rime fog',
-  51: 'Light drizzle', 53: 'Drizzle', 55: 'Dense drizzle',
-  61: 'Slight rain', 63: 'Rain', 65: 'Heavy rain',
-  71: 'Slight snow', 73: 'Snow', 75: 'Heavy snow',
-  80: 'Showers', 81: 'Rain showers', 82: 'Violent showers',
-  95: 'Thunderstorm'
+/* ---------- the four specimens (words on each label) ---------- */
+const PLANTS = {
+  laurel:       { lat: 'Kalmia latifolia',        common: 'Mountain laurel', place: 'Craggy Gardens, NC', medium: 'Ink and watercolour', no: '0412', seed: 7 },
+  goldenrod:    { lat: 'Solidago altissima',      common: 'Goldenrod',       place: 'French Broad River', medium: 'Pressed specimen',    no: '0418', seed: 21 },
+  cohosh:       { lat: 'Actaea racemosa',         common: 'Black cohosh',    place: 'Pisgah Forest',      medium: 'Study at two scales', no: '0431', seed: 3 },
+  rhododendron: { lat: 'Rhododendron catawbiense',common: 'Rhododendron',    place: 'Roan Mountain',      medium: 'Layered washes',      no: '0440', seed: 12 }
+};
+const ORDER = ['laurel', 'goldenrod', 'cohosh', 'rhododendron'];
+
+/* ---------- little helpers ---------- */
+// seeded random numbers, so each plant looks the same every visit
+const rngFrom = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const f = n => n.toFixed(1);
+const rad = d => d * Math.PI / 180;
+
+// a wavy stem: returns the points it passes through
+function stemPts(rnd, x, y, len, segs, lean, sway) {
+  const pts = [[x, y]]; let a = -90 + lean;
+  for (let i = 0; i < segs; i++) { a += (rnd() - .5) * sway; x += Math.cos(rad(a)) * len / segs; y += Math.sin(rad(a)) * len / segs; pts.push([x, y]); }
+  return pts;
+}
+function stemPath(pts, w, col) {
+  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+  for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; d += ` Q${f(pts[i][0])} ${f(pts[i][1])} ${f(mx)} ${f(my)}`; }
+  const l = pts[pts.length - 1]; d += ` L${f(l[0])} ${f(l[1])}`;
+  return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+}
+// one leaf, drawn along its own x-axis so it can curl (thin out) when fresh
+function leaf(rnd, x, y, ang, L, W, col) {
+  const c = (.35 + rnd() * .4).toFixed(2);
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)})"><g class="lf" style="--c:${c}">
+    <path d="M0 0 Q${f(L * .4)} ${f(-W)} ${f(L)} 0 Q${f(L * .4)} ${f(W)} 0 0Z" fill="${col}" stroke="rgba(20,25,18,.55)" stroke-width=".7"/>
+    <path d="M2 0 L${f(L * .9)} 0" stroke="rgba(255,255,255,.28)" stroke-width=".8"/></g></g>`;
+}
+// wraps flower shapes so they open up (scale) when pressed
+const bloom = (x, y, s, inner) => `<g transform="translate(${f(x)} ${f(y)})"><g class="fl" style="--s:${s}">${inner}</g></g>`;
+// a point part-way up a stem (t: 0 = base, 1 = tip)
+const along = (pts, t) => {
+  const u = Math.max(0, Math.min(1, t)) * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(u)), k = u - i;
+  return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k];
 };
 
-async function loadWeather() {
-  try {
-    const url = 'https://api.open-meteo.com/v1/forecast?latitude=35.5956&longitude=-82.5519&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=auto';
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('network');
-    const data = await res.json();
-    const temp = Math.round(data.current.temperature_2m);
-    const code = data.current.weather_code;
-    const desc = weatherMap[code] || 'Variable';
-    weatherEl.textContent = `Asheville now · ${temp}°F, ${desc}`;
-    weatherEl.classList.add('loaded');
-  } catch {
-    weatherEl.style.display = 'none';
+/* ---------- the four plants. Each returns leaves, flowers and two tape spots ---------- */
+const DRAW = {
+  laurel(rnd) {
+    const ink = '#4E3B2C', green = '#5E7F4E', pink = '#E58AAB', deep = '#B84A73';
+    const main = stemPts(rnd, 150, 390, 230, 8, -4, 14);
+    const side = stemPts(rnd, ...along(main, .45), 120, 5, 32, 16);
+    let leaves = '', flowers = '';
+    [[main, .2], [main, .4], [main, .62], [side, .5], [side, .8]].forEach(([p, t]) => {
+      const [x, y] = along(p, t);
+      for (let k = 0; k < 5; k++) leaves += leaf(rnd, x, y, -150 + k * 60 + rnd() * 20, 52 + rnd() * 16, 11, green);
+    });
+    const cup = r => `<circle r="${r}" fill="${pink}" stroke="${deep}" stroke-width=".8"/>` +
+      [0, 1, 2, 3, 4].map(i => { const a = rad(i * 72 - 90); return `<line x1="0" y1="0" x2="${f(Math.cos(a) * r)}" y2="${f(Math.sin(a) * r)}" stroke="${deep}" stroke-width=".6"/><circle cx="${f(Math.cos(a + .6) * r * .62)}" cy="${f(Math.sin(a + .6) * r * .62)}" r="1.1" fill="${deep}"/>`; }).join('') +
+      `<circle r="1.6" fill="#fff"/>`;
+    [[main, 1, 16, 48], [side, 1, 9, 30]].forEach(([p, t, n, spread]) => {
+      const [cx, cy] = along(p, t);
+      for (let i = 0; i < n; i++) { const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * spread; flowers += bloom(cx + Math.cos(a) * d, cy + Math.sin(a) * d * .7, '.7', cup(8 + rnd() * 3)); }
+    });
+    return { stems: stemPath(main, 3, ink) + stemPath(side, 2.2, ink), leaves, flowers, tape: [along(main, .1), along(main, .5)] };
+  },
+  goldenrod(rnd) {
+    const ink = '#5A5132', green = '#7D9A4C', gold = '#E9B92F', deep = '#B98A12';
+    const main = stemPts(rnd, 140, 392, 330, 12, 6, 8);
+    let stems = stemPath(main, 2.6, ink), leaves = '', flowers = '';
+    for (let i = 1; i < 8; i++) { const [x, y] = along(main, i / 11); leaves += leaf(rnd, x, y, (i % 2 ? -25 : -155) + rnd() * 16, 58 - i * 2, 7, green); }
+    for (let b = 0; b < 7; b++) {
+      const [x, y] = along(main, .62 + b * .055);
+      const br = stemPts(rnd, x, y, 50 + rnd() * 30, 4, 55 + rnd() * 25, 20);
+      stems += stemPath(br, 1.3, ink);
+      let dots = '';
+      br.slice(1).forEach(([px, py]) => { for (let k = 0; k < 6; k++) dots += `<circle cx="${f(px - x + (rnd() - .5) * 10)}" cy="${f(py - y - rnd() * 7)}" r="${f(2 + rnd() * 1.8)}" fill="${gold}" stroke="${deep}" stroke-width=".5"/>`; });
+      flowers += bloom(x, y, '.82', dots);
+    }
+    const [tx, ty] = along(main, 1); let tip = '';
+    for (let k = 0; k < 12; k++) tip += `<circle cx="${f((rnd() - .5) * 10)}" cy="${f(rnd() * 22)}" r="${f(2 + rnd() * 1.5)}" fill="${gold}" stroke="${deep}" stroke-width=".5"/>`;
+    flowers += bloom(tx, ty, '.82', tip);
+    return { stems, leaves, flowers, tape: [along(main, .12), along(main, .48)] };
+  },
+  cohosh(rnd) {
+    const ink = '#3B3A2E', green = '#3F5B3A', cream = '#F7F2DE', edge = '#9A9270';
+    const main = stemPts(rnd, 160, 392, 345, 12, -3, 7);
+    let leaves = '', flowers = '';
+    // big divided leaves low on the stem: three leaflets each
+    [[.12, -1], [.25, 1], [.38, -1]].forEach(([t, side]) => {
+      const [x, y] = along(main, t);
+      const base = side < 0 ? -168 : -12;
+      [-28, 0, 28].forEach(o => leaves += leaf(rnd, x, y, base + o * side + rnd() * 8, 54 + rnd() * 12, 15, green));
+    });
+    // a long spike of small fuzzy white flowers
+    for (let i = 0; i < 44; i++) {
+      const t = .58 + (i / 44) * .42, [x, y] = along(main, t);
+      const fuzz = `<circle r="3.2" fill="${cream}" stroke="${edge}" stroke-width=".5"/>` +
+        [0, 1, 2, 3, 4, 5].map(k => { const a = rad(k * 60 + i * 13); return `<line x1="${f(Math.cos(a) * 3)}" y1="${f(Math.sin(a) * 3)}" x2="${f(Math.cos(a) * 6)}" y2="${f(Math.sin(a) * 6)}" stroke="${edge}" stroke-width=".4"/>`; }).join('');
+      flowers += bloom(x + (rnd() - .5) * 12, y, '.75', fuzz);
+    }
+    return { stems: stemPath(main, 2.4, ink), leaves, flowers, tape: [along(main, .08), along(main, .5)] };
+  },
+  rhododendron(rnd) {
+    const ink = '#4A3727', green = '#2F4A32', pink = '#C94F8C', deep = '#8E2C60', spot = '#6B9A3A';
+    const main = stemPts(rnd, 150, 392, 200, 7, 2, 10);
+    const [nx, ny] = along(main, 1);
+    let leaves = '', flowers = '';
+    for (let k = 0; k < 8; k++) leaves += leaf(rnd, nx, ny, -200 + k * 30 + rnd() * 12 + (k > 3 ? 40 : 0), 100 + rnd() * 25, 19, green);
+    const flower = () => {
+      const r = 11 + rnd() * 3;
+      return [0, 1, 2, 3, 4].map(i => `<ellipse cx="0" cy="${f(-r * .7)}" rx="${f(r * .55)}" ry="${f(r * .75)}" transform="rotate(${i * 72})" fill="${pink}" stroke="${deep}" stroke-width=".7"/>`).join('') +
+        `<circle cy="${f(-r * .7)}" r="2.6" fill="${spot}" opacity=".8"/><circle r="2" fill="${deep}"/>`;
+    };
+    for (let i = 0; i < 13; i++) { const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * 46; flowers += bloom(nx + Math.cos(a) * d, ny - 46 + Math.sin(a) * d * .8, '.72', flower()); }
+    return { stems: stemPath(main, 4, ink), leaves, flowers, tape: [along(main, .15), along(main, .6)] };
   }
+};
+
+// build the inside of one sheet: drawing + typed label
+function sheetHTML(key, typedLine) {
+  const p = PLANTS[key], d = DRAW[key](rngFrom(p.seed));
+  const tape = d.tape.map(([x, y], i) => `<rect class="tape" x="${f(x - 20)}" y="${f(y - 7)}" width="40" height="14" fill="rgba(255,252,240,.78)" stroke="rgba(0,0,0,.08)" transform="rotate(${i ? 8 : -10} ${f(x)} ${f(y)})"/>`).join('');
+  return `<svg viewBox="0 0 300 400" aria-hidden="true">
+      <g class="stain" filter="url(#bleed)">${d.flowers}</g>
+      ${d.stems}${d.leaves}${d.flowers}${tape}
+    </svg>
+    <div class="label">
+      <p>Herbarium of I. Moreau · No. ${p.no}</p>
+      <p class="lat">${p.lat}</p>
+      <p>${p.common} · ${p.place}</p>
+      <p class="typed">${typedLine || p.medium}</p>
+    </div>`;
 }
 
-pressBtn.addEventListener('click', () => {
-  const isPressed = herbarium.classList.toggle('pressed');
-  pressBtn.classList.toggle('pressed', isPressed);
-  pressBtn.textContent = isPressed ? 'Release the Collection' : 'Press the Collection';
-});
+/* ---------- the four sheets below. They press themselves as you scroll to them ---------- */
+const grid = document.getElementById('grid');
+const tilts = ['-2.2deg', '1.6deg', '-1deg', '2.4deg'];
+grid.innerHTML = ORDER.map((k, i) =>
+  `<figure><div class="sheet" style="--r:${tilts[i]}" role="img" aria-label="Pressed ${PLANTS[k].common}">${sheetHTML(k)}</div><figcaption>${PLANTS[k].common}</figcaption></figure>`).join('');
+const gridSheets = [...grid.querySelectorAll('.sheet')];
+if ('IntersectionObserver' in window) {
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('pressed'), 250); seen.unobserve(e.target); }
+  }), { threshold: .55 });
+  gridSheets.forEach(s => seen.observe(s));
+} else gridSheets.forEach(s => s.classList.add('pressed'));
 
-loadWeather();
+/* ---------- live weather for the typed label ---------- */
+let weather = '';
+const SKY = { 0: 'clear', 1: 'mostly clear', 2: 'part cloud', 3: 'overcast', 45: 'fog', 48: 'fog', 51: 'drizzle', 53: 'drizzle', 55: 'drizzle', 61: 'light rain', 63: 'rain', 65: 'heavy rain', 71: 'light snow', 73: 'snow', 75: 'heavy snow', 80: 'showers', 81: 'showers', 82: 'heavy showers', 95: 'thunder' };
+fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CITY.lat}&longitude=${CITY.lon}&current=temperature_2m,weather_code&temperature_unit=fahrenheit`)
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => { weather = `, ${Math.round(d.current.temperature_2m)}°F ${SKY[d.current.weather_code] || ''}`.trimEnd(); })
+  .catch(() => {});   // offline: the label just leaves the weather out
+
+/* ---------- the hero press ---------- */
+const press = document.getElementById('press'), sheet = document.getElementById('heroSheet');
+const board = document.getElementById('board'), btn = document.getElementById('hold'), btnText = document.getElementById('holdText');
+let heroIndex = HERO_PLANT === 'random' ? Math.floor(Math.random() * 4) : Math.max(0, ORDER.indexOf(HERO_PLANT));
+let p = 0, holding = false, done = false, last = 0;
+
+function freshSprig() {
+  done = false; sheet.classList.remove('pressed');
+  sheet.innerHTML = sheetHTML(ORDER[heroIndex], ' ');
+  sheet.setAttribute('role', 'img'); sheet.setAttribute('aria-label', `Fresh ${PLANTS[ORDER[heroIndex]].common} on a herbarium sheet`);
+  btnText.textContent = 'Hold to press';
+}
+const setP = v => { p = v; board.style.setProperty('--p', p); btn.style.setProperty('--p', p); };
+
+// types the "Pressed 22 Dec 2026, 41°F overcast" line one letter at a time
+function typeLine() {
+  const el = sheet.querySelector('.typed');
+  const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const text = `Pressed ${date}${weather}`; let i = 0;
+  const tick = () => { el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, 45); };
+  tick();
+}
+
+function finishPress() {
+  done = true; holding = false;
+  press.classList.add('thud');
+  sheet.classList.add('pressed');           // flattens under the board
+  sheet.setAttribute('aria-label', `Pressed ${PLANTS[ORDER[heroIndex]].common} on a herbarium sheet`);
+  setTimeout(() => {                        // then the board lifts away
+    board.classList.add('lift'); setP(0);
+    press.classList.remove('thud');
+    btnText.textContent = 'Fresh sprig';
+    setTimeout(typeLine, 700);
+  }, 650);
+}
+
+function frame(t) {
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  if (!done) {
+    if (holding) setP(Math.min(1, p + dt / HOLD_SECONDS));
+    else if (p > 0) setP(Math.max(0, p - dt * 1.6));   // let go early: the board rises again
+    if (p >= 1) finishPress();
+  }
+  requestAnimationFrame(frame);
+}
+
+function down(e) {
+  if (e) e.preventDefault();
+  if (done) {                               // after a press, the button swaps in the next sprig
+    heroIndex = (heroIndex + 1) % ORDER.length; freshSprig(); return;
+  }
+  board.classList.remove('lift'); holding = true;
+}
+const up = () => { holding = false; };
+btn.addEventListener('pointerdown', down);
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, up));
+btn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) down(e); });
+btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') up(); });
+btn.addEventListener('contextmenu', e => e.preventDefault());
+
+freshSprig();
+requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
+}
 </script>
 </body>
 </html>
