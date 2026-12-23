@@ -5,75 +5,83 @@
 <title>Cristobal by canoe</title>
 <meta name="claude:search" content="A portfolio you explore like a late-90s low-poly 3D video game. You paddle a red canoe around an autumn lake at dusk, and each landmark on the shore is a job or a project: a phone booth, a covered bridge, a cat house, a book lighthouse, giant chess pieces. Switches to a snowy night, with a lake map, optional sound, and a plain list view of everything.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Familjen+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* COLOURS for the on-screen panels. The 3D colours are in the SEASONS block of the script. */
-:root{color-scheme:dark;--panel:#1d1714ee;--ink:#fff3df;--soft:#dcc7ab;--gold:#ffc24a;--red:#cf3b2a;--line:#8a6547}
+/* COLOURS for the floating card and buttons. The 3D colours are in the SEASONS block of the script. */
+:root{color-scheme:dark;--card:#17343ae0;--solid:#17343a;--ink:#fdeed6;--soft:#c9c3ae;--tint:#fdeed61f;--hover:#2b4d53;--pop:#cf3b2a} /* autumn: lake teal + lantern cream */
+:root.winter{--card:#141f50de;--solid:#141f50;--ink:#eaf0ff;--soft:#b3c0ea;--tint:#eaf0ff1f;--hover:#2a3873}                       /* winter: night blue + snow */
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:#1b2a3c;color:var(--ink);font:16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
-h1,h2,h3,button,.num{font-family:"Jersey 10","Courier New",monospace;font-weight:400}
-a{color:var(--gold)}
-button,.go{min-height:44px;border:0;cursor:pointer;color:var(--ink);background:var(--panel);font-size:24px;line-height:1;padding:8px 16px;
-  clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
-button:hover{background:#3a2b22}
-:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+body{background:#1b2a3c;color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:700;letter-spacing:-.015em;line-height:1.15}
+button{font:inherit;color:inherit;border:0;cursor:pointer;padding:0}
+.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card);flex:none}
+.round:hover,.go:hover{background:var(--hover)}
+.round svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-#view{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none;cursor:grab}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
 #view:active{cursor:grabbing}
 #fade{position:fixed;inset:0;background:#0d0b12;opacity:1;pointer-events:none;transition:opacity .35s}
 </style>
-<canvas id="view" aria-label="A low-poly lake at dusk with a red canoe. Use the arrow keys, scroll or drag to paddle."></canvas>
+<canvas id="view" aria-label="A low-poly lake with a red canoe. Use the arrow keys, scroll or drag to paddle."></canvas>
 <div id="fade"></div>
 
 <style>
-#top{position:fixed;display:flex;gap:8px;top:max(14px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left))}
-#map{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:180px;cursor:pointer;overflow:visible}
-@media(max-width:860px){#map{bottom:auto;top:max(10px,env(safe-area-inset-top));width:104px}#top button{font-size:21px;padding:8px 12px}}
+#top{position:fixed;display:flex;gap:8px;top:max(20px,env(safe-area-inset-top));left:max(20px,env(safe-area-inset-left))}
+#season-btn .sun,.winter #season-btn .flake,#sound-btn .waves,#sound-btn[aria-pressed=true] .off{display:none}
+.winter #season-btn .sun,#sound-btn[aria-pressed=true] .waves{display:inline}
+#map{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:132px;cursor:pointer;overflow:visible}
+@media(max-width:860px){#top{top:max(14px,env(safe-area-inset-top));left:16px}#map{bottom:auto;right:16px;top:max(14px,env(safe-area-inset-top));width:84px}}
 </style>
 <nav id="top" aria-label="Options">
-  <button id="list-btn">List</button>
-  <button id="season-btn">Winter</button>
-  <button id="sound-btn" aria-pressed="false">Sound</button>
+  <button id="list-btn" class="round" aria-label="View as a list" title="List"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <button id="season-btn" class="round" aria-label="Winter" title="Winter"><svg viewBox="0 0 24 24"><path class="flake" d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"/><path class="sun" d="M12 21v-6M12 15c-5 1-8-1-8-1l2-3-2-3 4 0 1-3 3-3 3 3 1 3 4 0-2 3 2 3s-3 2-8 1z"/></svg></button>
+  <button id="sound-btn" class="round" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="waves" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
 </nav>
-<svg id="map" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+<svg id="map" viewBox="-86 -86 172 172" aria-hidden="true"></svg>
 
 <style>
-#dock{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:430px;max-width:calc(100% - 32px)}
-#panel{background:var(--panel);padding:18px 22px 20px;transition:opacity .3s,transform .3s;
-  clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
-#panel p{-webkit-user-select:text;user-select:text}
-#panel.away{opacity:0;transform:translateY(14px);pointer-events:none}
-#panel h1,#panel h2{margin:0;font-size:46px;line-height:.9}
-#panel p,.item p{margin:8px 0 0}
-.when{color:var(--soft)}
-.nums{display:flex;gap:26px;margin-top:10px}.num{display:block;font-size:44px;line-height:.9;color:var(--gold)}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.go{display:inline-flex;align-items:center;background:var(--red);text-decoration:none;font-family:"Jersey 10",monospace;color:#fff}
-.go:hover{background:#a92c1d}
-#steer{display:flex;gap:8px;margin-top:8px}#next{flex:1;text-align:left;background:var(--gold);color:#2a1a08}#next:hover{background:#ffd884}
-@media(max-width:860px){#dock{width:auto;right:16px;max-width:none}#panel{padding:14px 18px 16px}#panel h1,#panel h2{font-size:38px}.num{font-size:36px}#panel p{font-size:15px;line-height:1.4}}
-@media(max-height:560px){#panel p{font-size:14px;line-height:1.35}#panel h1,#panel h2{font-size:32px}}
+#dock{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));width:348px;max-width:calc(100% - 32px);background:var(--card);border-radius:18px;padding:20px 20px 16px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 12px}
+#panel{display:contents}
+#dock{transition:background-color .22s}#panel>*{transition:opacity .22s}
+/* while paddling the card melts away and only the arrows stay */
+#dock:has(.away){background-color:transparent;pointer-events:none}#steer{pointer-events:auto}#dock:has(.away) #prev{background:var(--card)}#panel.away>*{opacity:0;visibility:hidden}
+.words{grid-column:1/-1}
+#panel h1,#panel h2{font-size:24px}
+.when{color:var(--soft);font-size:14px;margin-top:2px}
+.words p,.item p{margin-top:7px}
+.nums{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:8px}#panel>.nums{align-self:center;margin-top:14px}.num{font-weight:700;margin-right:5px}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:22px;background:var(--tint);color:var(--ink);font-weight:600;text-decoration:none}
+#steer{grid-column:2;display:flex;gap:6px;margin-top:14px}
+#prev{background:var(--tint)}#next{background:var(--pop);color:#fff}#next:hover{background:#b02c1c}
+#dock.wide .links{grid-column:1/-1}
+@media(max-width:860px){#dock{left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:auto;padding:16px 16px 14px 18px}#panel h1,#panel h2{font-size:22px}}
+@media(max-height:500px) and (min-width:601px){#dock{right:auto;width:300px;padding:14px 14px 12px 16px;font-size:14px;line-height:1.4}#panel h1,#panel h2{font-size:20px}#map{width:84px}}
 </style>
 <main id="dock">
-  <section id="panel" aria-live="polite"><h1>Cristobal D'Alessio</h1></section>
-  <div id="steer"><button id="prev" aria-label="Paddle back">&lt;</button><button id="next">Paddle on</button></div>
+  <section id="panel" aria-live="polite"><div class="words"><h1>Cristobal D'Alessio</h1></div></section>
+  <div id="steer">
+    <button id="prev" class="round" aria-label="Previous stop"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button>
+    <button id="next" class="round" aria-label="Next stop"><svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button>
+  </div>
 </main>
 
 <style>
-dialog{border:0;color:var(--ink);background:#1d1714;width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0 24px 28px;overflow:auto;-webkit-user-select:text;user-select:text}
-dialog::backdrop{background:#0d0b12b0}
-dialog header{position:sticky;top:0;background:#1d1714;display:flex;justify-content:space-between;align-items:center;padding:14px 0}
-dialog h2{font-size:42px;margin:0;line-height:1}
-.item{border-top:2px solid #4a372a;padding:16px 0}.item h3{font-size:32px;line-height:1;margin:0}
-#close{background:var(--red)}
+dialog{border:0;border-radius:18px;color:var(--ink);background:var(--solid);width:min(620px,calc(100% - 32px));max-height:calc(100% - 40px);padding:0 28px 28px;overflow:auto}
+dialog::backdrop{background:#0d0b1280}
+dialog header{position:sticky;top:0;background:var(--solid);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0 6px}
+dialog h2{font-size:26px}#close{background:var(--tint)}
+.item{padding:16px 0}.item h3{font-size:18px}.item .links{margin-top:10px}
+@media(max-width:600px){dialog{padding-inline:20px}}
 </style>
-<dialog id="list" aria-labelledby="list-h"><header><h2 id="list-h">Cristobal D'Alessio</h2><button id="close">Close</button></header><div id="items"></div></dialog>
+<dialog id="list" aria-labelledby="list-h"><header><h2 id="list-h">Cristobal D'Alessio</h2><button id="close" class="round" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="items"></div></dialog>
 
 <script>
 /* ============================================================
@@ -151,8 +159,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let season=KNOBS.startSeason, muted=true;
 
 /* ---------- text panels ---------- */
-const body=(s,tag)=>`<${tag}>${esc(s.title)}</${tag}>`+(s.when?`<div class="when">${esc(s.when)}</div>`:"")+`<p>${esc(s.text)}</p>`+
-  (s.nums?`<div class="nums">${s.nums.map(n=>`<div><span class="num">${esc(n[0])}</span>${esc(n[1])}</div>`).join("")}</div>`:"")+
+const nums=s=>`<div class="nums">${s.nums.map(n=>`<div><span class="num">${esc(n[0])}</span>${esc(n[1])}</div>`).join("")}</div>`;
+const body=(s,tag)=>`<div class="words"><${tag}>${esc(s.title)}</${tag}>`+(s.when?`<div class="when">${esc(s.when)}</div>`:"")+`<p>${esc(s.text)}</p>`+
+  (s.nums&&s.links?nums(s):"")+`</div>`+(s.nums&&!s.links?nums(s):"")+
   (s.links?`<div class="links">${s.links.map(l=>`<a class="go" href="${esc(l[1])}"${l[1].startsWith("http")?' target="_blank" rel="noopener"':""}>${esc(l[0])}</a>`).join("")}</div>`:"");
 $("items").innerHTML=STOPS.map((s,i)=>`<div class="item">${body(i?s:{...s,title:"About"},"h3")}</div>`).join("");
 $("list-btn").onclick=()=>$("list").showModal(); $("close").onclick=()=>$("list").close();
@@ -458,7 +467,7 @@ function setSeason(s){season=s;const S=SEASONS[s];for(const k in TEX)TEX[k].draw
   scene.fog=new THREE.Fog(S.fog,S.near,S.far);scene.background=new THREE.Color(S.fog);paintSky(S);water.material.color.set(S.water).multiplyScalar(1.6);water.material.opacity=S.waterA;
   for(const k in mats)mats[k].dn.color.set(S.mirror);K.light(S,lamps);boat.kit.light(S,[{x:0,y:3,z:-3,r:7,c:new THREE.Color("#8a6a50")}]);boat.pk.light(S,[]);
   const cs=(W()?["#fff","#dfe8ff"]:S.maple).map(c=>new THREE.Color(c));for(let i=0;i<KNOBS.drops;i++){const c=cs[i%cs.length];dc.set([c.r,c.g,c.b],i*3)}dg.attributes.color.needsUpdate=true;dg.setDrawRange(0,W()?KNOBS.drops:KNOBS.drops*.3|0);
-  for(const m of smoke)m.material.color.set(W()?"#8290c4":"#e8c8b4");$("season-btn").textContent=W()?"Autumn":"Winter";seed=Date.now()%99991+1}
+  for(const m of smoke)m.material.color.set(W()?"#8290c4":"#e8c8b4");document.documentElement.classList.toggle("winter",W());$("season-btn").ariaLabel=$("season-btn").title=W()?"Autumn":"Winter";seed=Date.now()%99991+1}
 $("season-btn").onclick=()=>blink(()=>setSeason(W()?"autumn":"winter"));
 
 /* ============================================================
@@ -481,17 +490,17 @@ addEventListener("hashchange",()=>{const i=fromHash();if(i>=0&&i!==wrap(Math.rou
 
 /* ---------- map ---------- */
 {const ring=o=>Array.from({length:60},(_,i)=>{const a=i/60*TAU,r=ringR(a)+o;return(Math.cos(a)*r).toFixed(1)+","+(Math.sin(a)*r).toFixed(1)}).join(" ");
- $("map").innerHTML=`<circle r="98" fill="#1d1714ee"/><polygon points="${ring(17)}" fill="#4f98a0"/><polygon points="${ring(-17)}" fill="#1d1714"/>`+marks.map((m,i)=>`<circle id="m${i}" cx="${m.here.x}" cy="${m.here.z}" r="6.5" fill="#fff3df" stroke="#1d1714" stroke-width="3"/>`).join("")+`<path id="me" d="M0,-13 L8,9 L0,4 L-8,9Z" fill="#ff5038" stroke="#fff" stroke-width="2.5"/>`;
- $("map").onclick=e=>{const b=$("map").getBoundingClientRect(),x=(e.clientX-b.left)/b.width*200-100,y=(e.clientY-b.top)/b.height*200-100;let k=0,q=1e9;marks.forEach((m,i)=>{const d=Math.hypot(m.here.x-x,m.here.z-y);if(d<q)q=d,k=i});go(k)}}
+ $("map").innerHTML=`<circle r="86" fill="#0000"/><polygon points="${ring(0)}" fill="none" stroke="var(--ink)" stroke-width="3.5"/>`+marks.map((m,i)=>`<circle id="m${i}" cx="${m.here.x}" cy="${m.here.z}" r="6.5" fill="var(--ink)"/>`).join("")+`<g id="me"><circle r="12" fill="#d23a28" stroke="var(--ink)" stroke-width="4"/></g>`;
+ $("map").onclick=e=>{const b=$("map").getBoundingClientRect(),x=(e.clientX-b.left)/b.width*172-86,y=(e.clientY-b.top)/b.height*172-86;let k=0,q=1e9;marks.forEach((m,i)=>{const d=Math.hypot(m.here.x-x,m.here.z-y);if(d<q)q=d,k=i});go(k)}}
 
 /* ---------- screen size: landmark stays clear of the text panel ---------- */
 let sw=0,sh=0,ox=0,oy=0,tx=0,ty=0;
 function size(){sw=innerWidth;sh=innerHeight;R.setPixelRatio(1/KNOBS.pixelSize*(devicePixelRatio>2?1.4:1.15));R.setSize(sw,sh,false);cam.aspect=sw/sh;cam.fov=clamp(46/Math.pow(Math.min(1,sw/sh),.55),44,68);frame()}
-function frame(){const n=sw<=860;tx=n?0:-Math.min(sw*.13,190);ty=n?Math.min(sh*.24,$("dock").offsetHeight*.46):sh*.03}
+function frame(){const side=sh<=500&&sw>600,n=sw<=860&&!side;tx=n?0:side?-150:-Math.min(sw*.09,130);ty=n?Math.min(sh*.24,$("dock").offsetHeight*.46):sh*.03}
 addEventListener("resize",size);
 
-function show(i){shown=i;const s=STOPS[i];$("panel").innerHTML=body(s,i?"h2":"h1");$("next").textContent="Paddle to "+STOPS[(i+1)%N].place+" >";
-  marks.forEach((_,k)=>$("m"+k).setAttribute("fill",k===i?"#ffc24a":"#fff3df"));frame();try{if(i||location.hash)history.replaceState(null,"","#"+s.id)}catch(e){}}
+function show(i){shown=i;const s=STOPS[i];$("panel").innerHTML=body(s,i?"h2":"h1");$("dock").classList.toggle("wide",(s.links||[]).length>1);
+  marks.forEach((_,k)=>$("m"+k).setAttribute("fill",k===i?"var(--pop)":"var(--ink)"));frame();try{if(i||location.hash)history.replaceState(null,"","#"+s.id)}catch(e){}}
 
 /* ============================================================
    10. EVERY FRAME
@@ -516,7 +525,7 @@ function draw(dt){
   if(!still){const v=W()?1.7:1.1;for(let i=0;i<dp.length;i+=3){dp[i]+=Math.sin(T*1.3+i)*dt*(W()?.5:1.6);dp[i+1]-=v*dt;if(dp[i+1]<-6)dp[i+1]+=24}dg.attributes.position.needsUpdate=true;
     drops.position.set(eye.x+Bv.x*14,7,eye.z+Bv.z*14)}
   if(Math.abs(pos-near)<.2){if(shown!==wrap(near,N))show(wrap(near,N));$("panel").classList.remove("away")}else $("panel").classList.add("away");
-  $("me").setAttribute("transform",`translate(${c.x.toFixed(1)} ${c.z.toFixed(1)}) rotate(${(Math.atan2(d.x,-d.z)*57.3).toFixed(0)})`);
+  $("me").setAttribute("transform",`translate(${c.x.toFixed(1)} ${c.z.toFixed(1)})`);
   R.render(scene,cam);
 }
 const loop=t=>{requestAnimationFrame(loop);if(document.hidden)return;draw(Math.min(.05,(t-last)/1000||0));last=t};
@@ -525,7 +534,7 @@ const loop=t=>{requestAnimationFrame(loop);if(document.hidden)return;draw(Math.m
    11. SOUND  (off until you press the button)
    ============================================================ */
 let ac,out,noteT;
-$("sound-btn").onclick=()=>{muted=!muted;$("sound-btn").setAttribute("aria-pressed",!muted);$("sound-btn").textContent=muted?"Sound":"Mute";
+$("sound-btn").onclick=()=>{muted=!muted;$("sound-btn").setAttribute("aria-pressed",!muted);
   if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)}catch(e){return}out=ac.createGain();out.gain.value=0;out.connect(ac.destination);
     const n=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=n.getChannelData(0);let v=0;for(let i=0;i<d.length;i++)d[i]=(v=v*.97+(Math.random()*2-1)*.03)*4;const s=ac.createBufferSource();s.buffer=n;s.loop=true;const f=ac.createBiquadFilter();f.frequency.value=520;const g=ac.createGain();g.gain.value=.12;const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=.23;og.gain.value=.07;o.connect(og).connect(g.gain);o.start();s.connect(f).connect(g).connect(out);s.start();
     const echo=ac.createDelay(1),fb=ac.createGain();echo.delayTime.value=.42;fb.gain.value=.38;echo.connect(fb).connect(echo);echo.connect(out);
