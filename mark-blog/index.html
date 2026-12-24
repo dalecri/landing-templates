@@ -221,7 +221,8 @@ mark{background:none;color:inherit}
 .pen-circle{white-space:nowrap}
 
 /* ---------- front page ---------- */
-.hero{padding:max(22px,env(safe-area-inset-top)) var(--gut) 0;overflow:clip}
+.hero{padding:max(22px,env(safe-area-inset-top)) var(--gut) 0;overflow-x:clip;position:relative}
+.hero.drawing{z-index:25}   /* keeps the pencil on top while it draws */
 .hero h1{font:400 clamp(92px,27.5vw,210px)/.94 var(--big);letter-spacing:-.025em;padding-top:.12em}
 .hero h1 span{display:block;width:max-content}
 .pencil{display:block;width:108%;margin:clamp(20px,8vw,74px) 0 clamp(26px,8vw,48px) -3%;transform:rotate(-7deg);transform-origin:0 50%;overflow:visible}
@@ -325,6 +326,15 @@ nav.top a:hover{color:var(--bluepen)}
 .pen svg{position:absolute;left:0;top:0;width:206px;height:52px;overflow:visible}
 .pen span{position:relative}
 .pen:hover,.pen[aria-pressed=true]{transform:translateX(0)}
+
+/* ---------- smooth changes between sections and essays ---------- */
+:root{--glide:.5s}        /* how long a change takes. 0s = instant */
+nav.top,.bar{view-transition-name:menu}
+::view-transition-group(*){animation-duration:var(--glide);animation-timing-function:cubic-bezier(.4,0,.15,1);overflow:clip}
+::view-transition-old(*),::view-transition-new(*){animation-duration:var(--glide);height:100%;width:100%;object-fit:cover;object-position:0 0}
+::view-transition-old(root),::view-transition-new(root){height:auto}
+.arrive{animation:arrive var(--glide) ease both}
+@keyframes arrive{from{opacity:0}}
 
 /* ---------- share box ---------- */
 dialog{border:0;padding:0;width:min(94vw,460px);max-height:94dvh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:10px}
@@ -552,7 +562,7 @@ const ARROW = '<svg class="arrow" viewBox="0 0 34 23" width="34" height="23" fil
 const SHARE = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M7 11H5v10h14V11h-2"/></svg><span class="tip" aria-hidden="true">Share quote</span>';
 const titled = t => { const i = t.lastIndexOf(" ") + 1; return `${esc(t.slice(0, i))}<span class="last">${esc(t.slice(i))}${ARROW}</span>`; };
 const panel = p => `
-  <article class="panel ${section(p).colour}">
+  <article class="panel ${section(p).colour}" style="view-transition-name:card-${p.id}">
     <div><h3><a href="#essay-${p.id}">${titled(p.title)}</a></h3>
     <p class="meta">${esc(p.section)} · <time datetime="${p.date}">${niceDate(p.date)}</time></p></div>
     <div class="foot">
@@ -610,7 +620,7 @@ function showEssay(p){
     <div class="bar"><a href="#essays" data-back>Mark my words</a>
       <div><button type="button" data-size="-2" aria-label="Smaller text">A</button><button type="button" data-size="2" aria-label="Larger text">A</button></div></div>
     <article>
-      <header class="title ${section(p).colour}"><h1 tabindex="-1">${esc(p.title)}</h1>
+      <header class="title ${section(p).colour}" style="view-transition-name:card-${p.id}"><h1 tabindex="-1">${esc(p.title)}</h1>
         <p class="meta">${esc(p.section)} · <time datetime="${p.date}">${niceDate(p.date)}</time> · ${minutes(p)}${p.sample ? " · Sample essay" : ""}</p></header>
       <div class="prose"><p class="lead">${esc(p.excerpt)}</p><div class="inked" id="words"></div></div>
       <div class="after"><button class="btn" type="button" data-share="${p.id}">Share this essay</button></div>
@@ -731,15 +741,41 @@ $("share").onclick = e => { if (e.target === $("share")) $("share").close(); };
 let place = 0, came = "", now = null;                      // where the reader was on the front page
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 const jump = y => window.scrollTo({ top: y, behavior: "instant" });
-function route(){
-  let name = ""; try { name = decodeURIComponent(location.hash.slice(1)); } catch {}
-  go(name);
+/* Smooth changes: cards glide to their new place, and a card grows into its essay.
+   Older browsers get a soft fade. People who turned motion off get neither. */
+function smooth(change){
+  if (calm) { change(); return Promise.resolve(); }
+  if (document.startViewTransition) {
+    const t = document.startViewTransition(change);
+    t.ready.catch(() => {});
+    return t.finished.catch(() => {});
+  }
+  change();
+  const el = reading ? $("reader") : $("essays");
+  el.classList.remove("arrive"); void el.offsetWidth; el.classList.add("arrive");
+  return Promise.resolve();
 }
-function go(name){
+function route(e){
+  let name = ""; try { name = decodeURIComponent(location.hash.slice(1)); } catch {}
+  go(name, e?.hasUAVisualTransition);                      // the browser already animated its own swipe back
+}
+function go(name, plain){
   if (name === now) return;
-  const first = now === null, was = reading; now = name;
+  const first = now === null; now = name;
   if ($("share").open) $("share").close();
-  const p = name.startsWith("essay-") && essays.find(e => e.id === name.slice(6));
+  const same = !reading && !name.startsWith("essay-") && (name === "about" || (SECTIONS.some(s => s.slug === name) ? name : "") === filter);
+  if (first || plain || same) { show(name, first); if (!first) glide(name); }
+  else smooth(() => show(name, false)).then(() => glide(name));
+}
+/* scroll gently to the part of the front page that was asked for */
+function glide(name){
+  if (name !== now || reading || fromEssay) { fromEssay = false; return; }
+  const target = name === "about" ? $("about") : name === "" || name === "top" ? $("home") : $("essays");
+  target.scrollIntoView({ behavior: calm ? "instant" : "smooth" });
+}
+let fromEssay = false;
+function show(name, first){
+  const was = reading, p = name.startsWith("essay-") && essays.find(e => e.id === name.slice(6));
   if (p) {
     if (!was && !first) place = window.scrollY;
     came = p.id; pencil(false);
@@ -752,18 +788,17 @@ function go(name){
   reading = null; $("reader").hidden = $("dock").hidden = true; $("reader").innerHTML = "";
   $("home").hidden = $("end").hidden = false; document.title = "Mark my words";
   const slug = SECTIONS.some(s => s.slug === name) ? name : name === "about" || (was && name === "") ? filter : "";
-  const redo = first || was || slug !== filter;
   const ownFocus = document.activeElement?.closest?.("#menu");
-  if (redo) { showEssays(slug); showYours(); if (!first) inkAll(); }
+  if (first || was || slug !== filter) { showEssays(slug); showYours(); if (!first) inkAll(); }
   if (ownFocus) $("menu").querySelector(`[href="#${name}"]`)?.focus({ preventScroll: true });
-  if (was && came && name !== "about" && $("essays").querySelector(`[href="#essay-${came}"]`)) {
-    jump(place || $("essays").querySelector(`[href="#essay-${came}"]`).closest(".panel").offsetTop - 60);
-    $("essays").querySelector(`[href="#essay-${came}"]`).focus({ preventScroll: true });
-    return;
+  if (was && name !== "about") {                           // back from an essay: return to the same card
+    const link = $("essays").querySelector(`[href="#essay-${came}"]`);
+    if (link) { fromEssay = true; jump(place || link.closest(".panel").offsetTop - 60); link.focus({ preventScroll: true }); return; }
   }
-  const target = name === "about" ? $("about") : name === "" || name === "top" ? null : $("essays");
-  if (target) target.scrollIntoView({ behavior: calm || first || was ? "instant" : "smooth" });
-  else if (!first) jump(0);
+  const top = $("essays").offsetTop - 54;
+  if (first) { if (name === "about") $("about").scrollIntoView(); else if (name && name !== "top") $("essays").scrollIntoView(); }
+  else if (was) jump(name === "about" ? $("about").offsetTop - 54 : 0);
+  else if (name !== "about" && name !== "" && scrollY > top) jump(top);   // the rest is a gentle scroll, see glide
 }
 document.addEventListener("click", e => {
   const el = e.target.closest("[data-share],[data-size],.s,a[href^='#']");
@@ -776,7 +811,7 @@ document.addEventListener("click", e => {
     e.preventDefault();
     let name = el.getAttribute("href").slice(1);
     if ("back" in el.dataset) name = filter || "essays";
-    if (name === now) { (name === "about" ? $("about") : $("essays")).scrollIntoView(); return; }
+    if (name === now) { glide(name); return; }
     try { location.hash = name; } catch {}
     go(name);                                              // works even where a preview blocks the address bar
   }
@@ -796,14 +831,14 @@ function opening(){
   const tilt = Math.atan2(new DOMMatrix(rest.transform).b, new DOMMatrix(rest.transform).a) * 180 / Math.PI;
   pen.style.transform = "none"; const flat = pen.getBoundingClientRect(); pen.style.transform = "";
   const tipX = flat.left, tipY = flat.top + flat.height / 2, ease = t => t < .5 ? 2*t*t : 1 - (2-2*t)**2/2;
-  path.style.strokeDashoffset = 1; let t0;
+  path.style.strokeDashoffset = 1; let t0; pen.parentElement.classList.add("drawing");
   const frame = t => {
     t0 ??= t; const a = Math.min(1, (t - t0) / ms), b = Math.min(1, Math.max(0, (t - t0 - ms) / 700));
     const e = ease(a), pt = path.getPointAtLength(long * e), k = 1 - ease(b);
     path.style.strokeDashoffset = 1 - e; path.style.opacity = e > .003 ? 1 : 0;
     pen.style.transform = `translate(${(o.left + pt.x - tipX) * k}px,${(o.top + pt.y - tipY) * k}px) rotate(${tilt + (38 - tilt) * k}deg)`;
     if (b < 1 && !reading) requestAnimationFrame(frame);
-    else { pen.style.transform = path.style.strokeDashoffset = path.style.opacity = ""; }
+    else { pen.parentElement.classList.remove("drawing"); pen.style.transform = path.style.strokeDashoffset = path.style.opacity = ""; }
   };
   requestAnimationFrame(frame);
 }
