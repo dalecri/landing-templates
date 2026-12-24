@@ -244,6 +244,7 @@ nav.top a:hover{color:var(--bluepen)}
 .red{--bg:var(--red);--fg:#fff}
 .blue{--bg:var(--blue);--fg:#fff}
 .black{--bg:var(--black);--fg:#fff}
+.red+.red,.blue+.blue,.black+.black{box-shadow:inset 0 1px rgba(255,255,255,.4)}   /* a hairline between two cards of one colour */
 /* the title, with its arrow */
 .panel h3{font:400 clamp(35px,9.2vw,54px)/1.08 var(--big);letter-spacing:-.01em;text-wrap:balance}
 .panel h3 a{text-decoration:none}
@@ -274,6 +275,7 @@ nav.top a:hover{color:var(--bluepen)}
 @media (min-width:860px){
   #essays{grid-template-columns:repeat(2,minmax(0,1fr))}
   .panel{min-height:min(70svh,600px)}
+  .red+.red,.blue+.blue,.black+.black{box-shadow:inset 1px 0 rgba(255,255,255,.4)}
   .panel:last-child:nth-child(odd){grid-column:1/-1}
   .panel h3{font-size:clamp(38px,3.9vw,62px);max-width:13em}
   .slip p{font-size:clamp(26px,2.3vw,36px)}
@@ -339,7 +341,7 @@ nav.top,.bar{view-transition-name:menu}
 /* ---------- share box ---------- */
 dialog{border:0;padding:0;width:min(94vw,460px);max-height:94dvh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:10px}
 dialog::backdrop{background:rgba(10,10,14,.72)}
-dialog img{display:block;width:auto;max-width:100%;max-height:56dvh;margin:0 auto}
+dialog img{display:block;width:auto;max-width:100%;max-height:50dvh;margin:0 auto}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}
 .acts .btn{padding:0 10px;white-space:normal;text-align:center;line-height:1.15}
 .acts .plain{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
@@ -722,6 +724,7 @@ async function share(p, line){
   const c = await drawCard(p, line);
   if (shared !== job) return;
   $("card").src = $("save").href = c.toDataURL("image/png");
+  $("card").onload = () => $("share").scrollTo?.(0, 0);
   if (framed) $("share-said").textContent = "Press and hold the picture to save it.";
   c.toBlob(b => {
     if (shared !== job || !b) return;
