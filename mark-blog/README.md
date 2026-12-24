@@ -1,19 +1,21 @@
-# Mark's Essays
+# Mark my words
 
-A calm editorial blog built for Mark (Cristobal's dad): one dignified page for publishing his thoughts and ideas, with essays grouped in Business, Spiritual, and World Affairs. Warm paper ground, Fraunces masthead with a letterpress feel, a monogram-seal sign-off at the end of every essay, and letter-style datelines. All posts render from a single JavaScript posts array; the six essays in this build are marked samples, written as placeholders for his real ones.
+The essay site for Mark (Cristobal's dad), aimed at younger adults. One red pencil circles his name in the title and marks the key words in each essay's quote. Red, blue and black cards, with the quotes on white paper slips.
 
-Origin: built 2026-10-28 by Claude from a prompt by Automata, at Cris's request for his dad; shelved the same day.
+All six essays are samples, labelled that way on the page, until Mark's own are in. His bio, a photo and a real mailing list are still to come.
 
 ## Files
 
-- `index.html` — everything (53,898 B).
+- `index.html`: everything.
 
-## Dependencies
+One HTML file, no build. Fonts (Young Serif, Literata) load from Google Fonts, with Georgia as the fallback.
 
-One HTML file, no build. It loads two font families (Fraunces, Newsreader) from Google Fonts at runtime, so typography needs an internet connection (serif fallbacks apply offline). The share links (X, WhatsApp, Facebook) are plain outbound anchors, not embeds or trackers.
+## Change things
 
-## Reuse hooks
+Everything to edit is at the top of `index.html`, in numbered blocks:
 
-- Add an essay by adding one object (category, title, date, excerpt, body paragraphs) to the posts array at the top of the script; it appears in Latest and in its section automatically.
-- Swap the seal initial, the name in the masthead, and the About text to make it anyone's essay blog.
-- Section descriptions live in one small config spot beside the posts array.
+- **Settings:** photo, bio, mailing list link, verse, how fast the pencil draws.
+- **Sections:** each one's name and card colour.
+- **Essays:** copy a block to add one. `line` is the quote on the card, `mark` is what the pencil marks, `pen` is how. Remove `sample: true` when the essay is really Mark's.
+- **Verses:** one shows each day (King James Version).
+- **Look:** colours and text size.

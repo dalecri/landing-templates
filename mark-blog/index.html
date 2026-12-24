@@ -3,363 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mark's Essays</title>
+<title>Mark my words</title>
 <meta name="description" content="Essays by Mark on business, faith, and the state of the world.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#FAF7F1;
-    --paper-deep:#F2ECE0;
-    --ink:#1C1A17;
-    --ink-soft:#3F3A33;
-    --muted:#6A635A;
-    --rule:#E2D9C8;
-    --green:#2F5233;
-    --gold:#B08D3E;
-    --gold-text:#7A5F22; /* darker gold for small text contrast */
-    --display:"Fraunces", Georgia, "Times New Roman", serif;
-    --masthead:"Archivo", "Helvetica Neue", Arial, sans-serif;
-    --body:"Newsreader", Georgia, "Times New Roman", serif;
-    --sans:"Archivo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  *,*::before,*::after{box-sizing:border-box}
-  html{font-size:18px;-webkit-text-size-adjust:100%}
-  @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
-  body{
-    margin:0;background:var(--paper);color:var(--ink);
-    font-family:var(--body);line-height:1.6;
-    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  }
-  img,svg{display:block}
-  [hidden]{display:none !important}
-  .wrap{max-width:68rem;margin:0 auto;padding-left:max(1.5rem, env(safe-area-inset-left, 0px));padding-right:max(1.5rem, env(safe-area-inset-right, 0px))}
-  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--paper)}
-  .visually-hidden{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
-  [tabindex="-1"]:focus{outline:none}
-  section[id], header[id]{scroll-margin-top:84px}
-
-  .skip{position:absolute;left:1rem;top:-4rem;z-index:50;background:var(--green);color:#fff;padding:.7rem 1rem;font-family:var(--sans);font-size:.9rem;text-decoration:none}
-  .skip:focus{top:1rem}
-
-  /* Slow drawn underline */
-  .draw{
-    color:inherit;text-decoration:none;
-    background-image:linear-gradient(currentColor,currentColor);
-    background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;
-    transition:background-size .7s cubic-bezier(.2,.6,.2,1);
-    padding-bottom:1px;
-  }
-  a:hover .draw, a:focus-visible .draw, a.draw:hover, a.draw:focus-visible{background-size:100% 1px}
-
-  /* Top bar */
-  .topbar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:rgba(250,247,241,.95);border-bottom:1px solid var(--rule)}
-  @supports (backdrop-filter:blur(4px)){ .topbar{background:rgba(250,247,241,.94);backdrop-filter:blur(8px)} }
-  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px}
-  .brand{display:inline-flex;align-items:center;gap:.65rem;min-height:44px;color:var(--green);text-decoration:none}
-  .brand svg{width:40px;height:40px}
-  .brand-name{font-family:var(--masthead);font-weight:700;font-stretch:110%;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
-  .site-nav{display:flex;align-items:center;gap:.9rem}
-  .nav-clock{display:flex;align-items:center;gap:.4rem;margin:0;padding-right:1rem;border-right:1px solid var(--rule);font-family:var(--sans);font-size:.74rem;font-stretch:105%;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .nav-sep{color:var(--gold)}
-  #nav-time{color:var(--green)}
-  .site-nav ul{display:flex;gap:.1rem;list-style:none;margin:0;padding:0}
-  .site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .7rem;font-family:var(--sans);font-size:.82rem;letter-spacing:.04em;color:var(--ink);text-decoration:none}
-  .menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:transparent;border:1px solid var(--rule);border-radius:999px;font-family:var(--sans);font-size:.85rem;color:var(--ink);cursor:pointer}
-  .menu-btn .bars{width:18px;height:12px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;position:relative}
-  .menu-btn .bars::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px solid currentColor;transform:translateY(-50%)}
-
-  /* Masthead */
-  .masthead{text-align:center;padding-block:3rem 1rem}
-  .masthead h1{
-    font-family:var(--masthead);font-weight:700;font-stretch:110%;
-    font-size:clamp(4rem,18vw,9rem);line-height:1;letter-spacing:.12em;
-    margin:0 0 .4rem;padding-left:.12em; /* balance trailing letter-spacing */
-    color:#2A2622;
-    text-shadow:0 1px 0 rgba(255,255,255,.9), 0 -1px 0 rgba(0,0,0,.2), 0 0 1px rgba(28,26,23,.25);
-  }
-  .tagline{font-style:italic;color:var(--muted);font-size:1.05rem;max-width:30rem;margin:0 auto}
-
-  /* Verse of the day */
-  .verse{max-width:34rem;margin:1.1rem auto 0;font-style:italic;font-size:.98rem;line-height:1.5;color:var(--muted);text-wrap:balance}
-  .verse-ref{margin-left:.5rem;font-family:var(--sans);font-style:normal;font-size:.72rem;letter-spacing:.06em;color:var(--gold-text);white-space:nowrap}
-
-  /* Hero */
-  .welcome blockquote, .welcome p{margin:0}
-  .welcome figcaption{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-top:1rem;font-family:var(--display);font-style:italic;font-size:1.05rem;color:var(--green)}
-  .welcome figcaption::before{content:"";width:1.75rem;height:1px;background:var(--gold)}
-  .welcome{font-family:var(--display);font-weight:350;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.45;color:var(--ink-soft);text-align:center;max-width:38rem;margin:2rem auto 2.25rem}
-  .featured{position:relative;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding-block:2.25rem 2.75rem;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
-  .featured h2{font-family:var(--display);font-weight:450;font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.08;margin:.6rem 0 1rem;max-width:20ch}
-  .featured h2 a{color:var(--ink);text-decoration:none}
-  .featured h2 a::after{content:"";position:absolute;inset:0}
-  .featured .excerpt{font-size:1.25rem;line-height:1.55;color:var(--ink-soft);max-width:38rem;margin:0 0 1.25rem}
-  .read-on{display:inline-flex;align-items:center;min-height:44px;margin-top:1.25rem;padding:0 1.3rem;border:1px solid var(--green);border-radius:999px;font-family:var(--sans);font-size:.85rem;font-weight:500;letter-spacing:.03em;color:var(--green);transition:background-color .3s ease, color .3s ease}
-  .featured:hover .read-on, .featured:focus-within .read-on{background:var(--green);color:var(--paper)}
-
-  .kicker{margin:0;font-family:var(--sans);font-size:.9rem;font-weight:600;font-stretch:110%;font-variant-caps:all-small-caps;letter-spacing:.14em;color:var(--green)}
-  .meta{margin:0;font-family:var(--sans);font-size:.8rem;color:var(--muted)}
-
-  /* Section headings */
-  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--ink);margin:4.75rem 0 0;padding-bottom:.6rem}
-  .section-head h2{font-family:var(--display);font-weight:500;font-size:1.8rem;margin:0}
-  .section-head p{margin:0;font-family:var(--sans);font-size:.8rem;color:var(--muted)}
-
-  /* Latest list */
-  .entries{max-width:52rem}
-  .entry{position:relative;display:grid;grid-template-columns:10rem minmax(0,1fr);grid-template-areas:"kick title" "meta excerpt";column-gap:2rem;row-gap:.35rem;padding:1.75rem 0;border-bottom:1px solid var(--rule)}
-  .entry .kicker{grid-area:kick;padding-top:.35rem}
-  .entry .meta{grid-area:meta}
-  .entry-title{grid-area:title;margin:0;font-family:var(--display);font-weight:500;font-size:1.45rem;line-height:1.25}
-  .entry-title a{color:var(--ink);text-decoration:none}
-  .entry-title a::after{content:"";position:absolute;inset:0}
-  .entry .excerpt{grid-area:excerpt;margin:0;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-
-  /* Section blocks */
-  .sections{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;margin-top:1.75rem}
-  @media (min-width:960px){ .sections{grid-template-columns:repeat(3,minmax(0,1fr))} }
-  .block{background:#FFFDF8;border:1px solid var(--rule);border-top:3px solid var(--green);padding:1.75rem 1.6rem 1.5rem}
-  .block h3{font-family:var(--display);font-weight:500;font-size:1.6rem;margin:0 0 .35rem}
-  .block .desc{font-style:italic;color:var(--muted);margin:0 0 1.25rem;line-height:1.5}
-  .block ul{list-style:none;margin:0;padding:0}
-  .block li{border-top:1px solid var(--rule)}
-  .block li a{display:block;padding:.85rem 0;min-height:44px;color:var(--ink);text-decoration:none}
-  .block h4{margin:0 0 .15rem;font-family:var(--display);font-weight:500;font-size:1.12rem;line-height:1.3}
-  .block .empty{color:var(--muted);font-style:italic;border-top:1px solid var(--rule);padding-top:.85rem;margin:0}
-
-  /* About */
-  .about{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:3rem;align-items:start;margin-top:2rem}
-  .portrait-wrap{margin:0;display:flex;flex-direction:column;gap:.7rem}.portrait{aspect-ratio:4/5;max-width:100%;border:1px solid var(--ink);background:var(--paper);padding:16px;box-shadow:inset 0 0 0 10px var(--paper), inset 0 0 0 11px var(--gold)}.pixel-pfp{width:100%;height:100%;image-rendering:pixelated}.portrait-wrap figcaption{font-family:var(--sans);font-size:.75rem;color:var(--muted);letter-spacing:.02em}
-    .about-text{max-width:36rem}
-  .about-text p{margin:0 0 1.1em;font-size:1.08rem}
-  .about-list{list-style:none;padding:1rem 0 0;margin:1.5rem 0 0;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.88rem;color:var(--ink-soft)}
-  .about-list li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:.6rem;vertical-align:middle}
-  .placeholder-note{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)}
-
-  /* Subscribe */
-  .subscribe{margin-top:5.5rem;background:var(--paper-deep);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:3.5rem 0;text-align:center}
-  .subscribe h2{font-family:var(--display);font-weight:500;font-size:1.9rem;margin:0 0 .4rem}
-  .subscribe p{margin:0 auto 1.5rem;max-width:30rem;color:var(--ink-soft)}
-  .sub-form{display:flex;gap:.6rem;justify-content:center;max-width:30rem;margin:0 auto;text-align:left}
-  .sub-form .field{flex:1;display:flex;flex-direction:column;gap:.3rem}
-  .sub-form label{font-family:var(--sans);font-size:.78rem;color:var(--muted)}
-  .sub-form input{min-height:48px;padding:0 .9rem;font:inherit;font-size:1rem;color:var(--ink);background:#FFFDF8;border:1px solid #B9AF9E;border-radius:2px}
-  .sub-form button{align-self:flex-end;min-height:48px;padding:0 1.4rem;font-family:var(--sans);font-size:.9rem;letter-spacing:.04em;color:#fff;background:var(--green);border:0;border-radius:2px;cursor:pointer}
-  .sub-form button:hover{background:#26432A}
-  .thanks{font-family:var(--display);font-size:1.25rem;color:var(--green);margin:0}
-
-  /* Footer */
-  .site-footer{text-align:center;padding:3rem 0 3.5rem;color:var(--muted)}
-  .site-footer svg{width:48px;height:48px;margin:0 auto .9rem;color:var(--green)}
-  .site-footer p{margin:0;font-family:var(--sans);font-size:.8rem;letter-spacing:.03em}
-
-  /* Reading view */
-  .essay{max-width:40rem;margin:0 auto;padding:2.25rem 0 3rem}
-  .back{display:inline-flex;align-items:center;min-height:44px;font-family:var(--sans);font-size:.85rem;color:var(--green);text-decoration:none;margin-bottom:1.5rem}
-  .essay h1{font-family:var(--display);font-weight:450;font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.1;margin:.5rem 0 1rem}
-  .essay-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--rule)}
-  .sample-note{font-family:var(--sans);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);border:1px solid var(--gold);padding:.15rem .55rem;border-radius:2px}
-  .prose{font-size:1.17rem;line-height:1.72;max-width:33em}
-  .prose p{margin:0 0 1.3em}
-  .dateline{font-family:var(--display);font-style:italic;color:var(--green);margin-right:.15em}
-  .signoff{display:flex;justify-content:center;margin:3rem 0 2.5rem;color:var(--green)}
-  .signoff svg{width:76px;height:76px;transform:rotate(-8deg);opacity:.88}
-  .essay-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid var(--rule);padding-top:1.25rem}
-  .essay-nav a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--sans);font-size:.85rem;color:var(--green);text-decoration:none}
-
-  .share{display:flex;flex-direction:column;align-items:center;gap:.75rem;margin:0 0 2.5rem}
-  .share-label{margin:0;font-family:var(--sans);font-weight:600;font-stretch:110%;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-  .share-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
-  .share-btn{width:44px;height:44px;display:inline-grid;place-items:center;padding:0;border:1px solid var(--rule);border-radius:50%;background:transparent;color:var(--ink-soft);cursor:pointer;text-decoration:none;transition:color .3s ease, border-color .3s ease}
-  .share-btn:hover{color:var(--green);border-color:var(--green)}
-  .share-btn svg{width:18px;height:18px}
-  .share-status{min-height:1.3em;margin:0;font-family:var(--sans);font-size:.8rem;color:var(--green)}
-  .share-url{width:100%;max-width:28rem;min-height:44px;padding:0 .8rem;font-family:var(--sans);font-size:.85rem;color:var(--ink);background:#FFFDF8;border:1px solid #B9AF9E;border-radius:2px}
-  .noscript{max-width:40rem;margin:2rem auto;padding:1rem 1.25rem;border:1px solid var(--gold);font-family:var(--sans);font-size:.9rem}
-
-  /* Reading progress: a soft tint that fills down the page, plus a hairline under the top bar */
-  :root{--p:0}
-  main, .site-footer{position:relative;z-index:1}
-  .read-wash{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s ease;
-    background:linear-gradient(180deg, rgba(176,141,62,.11) 0%, rgba(47,82,51,.07) calc(var(--p) * 100%), rgba(47,82,51,0) calc(var(--p) * 100% + 28%))}
-  .read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--p) * 100%);background:linear-gradient(90deg, var(--green), var(--gold));opacity:0;transition:opacity .6s ease}
-  html.reading .read-wash, html.reading .read-progress{opacity:1}
-
-  .fade{animation:fade .55s ease both}
-  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-  /* Mobile */
-  @media (max-width:719px){
-    html{font-size:17px}
-    .wrap{padding-left:max(1.15rem, env(safe-area-inset-left, 0px));padding-right:max(1.15rem, env(safe-area-inset-right, 0px))}
-    .menu-btn{display:inline-flex}
-    .nav-clock{border-right:0;padding-right:0;font-size:.7rem}
-    .nav-wd{display:none}
-    .site-nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--rule);padding-block:.4rem 1rem;padding-left:max(1.15rem, env(safe-area-inset-left, 0px));padding-right:max(1.15rem, env(safe-area-inset-right, 0px))}
-    .site-nav.open ul{display:flex}
-    .site-nav a{width:100%;font-size:1rem;padding:0;border-bottom:1px solid var(--rule)}
-    .site-nav li:last-child a{border-bottom:0}
-    .masthead{padding-top:2.25rem}
-    .entry{grid-template-columns:minmax(0,1fr);grid-template-areas:"kick" "title" "meta" "excerpt"}
-    .entry .kicker{padding-top:0}
-    .about{grid-template-columns:minmax(0,1fr);gap:2rem}
-    .portrait-wrap{max-width:15rem}
-    .sub-form{flex-direction:column}
-    .sub-form button{align-self:stretch}
-    .section-head{flex-direction:column;gap:.2rem}
-    .prose{font-size:1.1rem}
-  }
-
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
-  }
-</style>
-</head>
-<body>
-
-<!-- The seal: defined once, reused everywhere with <use href="#seal"> -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="seal" viewBox="0 0 64 64">
-      <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <circle cx="32" cy="32" r="25.4" fill="none" stroke="currentColor" stroke-width="0.8"/>
-      <circle cx="32" cy="4.3" r="0.95" fill="currentColor"/>
-      <circle cx="32" cy="59.7" r="0.95" fill="currentColor"/>
-      <circle cx="4.3" cy="32" r="0.95" fill="currentColor"/>
-      <circle cx="59.7" cy="32" r="0.95" fill="currentColor"/>
-      <text x="32" y="33.5" text-anchor="middle" dominant-baseline="middle" font-family="Fraunces, Georgia, serif" font-size="27" font-weight="500" fill="currentColor">M</text>
-    </symbol>
-  </defs>
-</svg>
-
-<div class="read-wash" aria-hidden="true"></div>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="topbar">
-  <div class="read-progress" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Mark, home">
-      <svg aria-hidden="true"><use href="#seal"/></svg>
-      <span class="brand-name">Mark</span>
-    </a>
-    <nav class="site-nav" id="site-nav" aria-label="Primary">
-      <p class="nav-clock"><time id="nav-date"><span class="nav-wd"></span><span class="nav-md"></span></time><span class="nav-sep" aria-hidden="true">·</span><time id="nav-time"></time></p>
-      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-list">
-        <span class="bars" aria-hidden="true"></span>
-      </button>
-      <ul id="nav-list">
-        <li><a href="#latest"><span class="draw">Latest</span></a></li>
-        <li><a href="#business"><span class="draw">Business</span></a></li>
-        <li><a href="#spiritual"><span class="draw">Spiritual</span></a></li>
-        <li><a href="#world-affairs"><span class="draw">World Affairs</span></a></li>
-        <li><a href="#about"><span class="draw">About</span></a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-  <noscript><p class="noscript">The essays on this page need JavaScript to display. Please open it in a regular web browser.</p></noscript>
-  <!-- HOME VIEW -->
-  <div id="home-view">
-    <div class="wrap">
-      <header class="masthead" id="top" tabindex="-1">
-        <h1>MARK</h1>
-        <p class="tagline">[Tagline to come — a line about a life of paying attention.]</p>
-        <p class="verse"><span id="qotd-text"></span><span class="verse-ref" id="qotd-by"></span></p>
-      </header>
-
-      <!-- Placeholder welcome: replace with Mark's own two sentences -->
-      <figure class="welcome">
-        <blockquote><p>“Welcome, and thank you for stopping by. This is where I set down what I’ve been thinking about, slowly and in my own words.”</p></blockquote>
-        <figcaption>Mark</figcaption>
-      </figure>
-
-      <section aria-label="Featured essay">
-        <div id="featured"></div>
-      </section>
-
-      <section id="latest" tabindex="-1" aria-labelledby="latest-h">
-        <div class="section-head">
-          <h2 id="latest-h">Latest essays</h2>
-          <p id="count-label"></p>
-        </div>
-        <div class="entries" id="entries"></div>
-      </section>
-
-      <section id="browse" aria-labelledby="browse-h">
-        <div class="section-head">
-          <h2 id="browse-h">Browse by section</h2>
-        </div>
-        <div class="sections" id="sections"></div>
-      </section>
-
-      <section id="about" tabindex="-1" aria-labelledby="about-h">
-        <div class="section-head">
-          <h2 id="about-h">About Mark</h2>
-          <p class="placeholder-note">Placeholder biography</p>
-        </div>
-        <div class="about">
-          <figure class="portrait-wrap">
-            <div class="portrait"><svg class="pixel-pfp" viewBox="0 0 24 30" shape-rendering="crispEdges" role="img" aria-label="Pixel-art placeholder portrait of Mark"><rect width="24" height="30" fill="#E9E1D1"/><rect x="8" y="3" width="8" height="1" fill="#CFC9BE"/><rect x="7" y="4" width="10" height="1" fill="#CFC9BE"/><rect x="6" y="5" width="12" height="1" fill="#CFC9BE"/><rect x="6" y="6" width="1" height="1" fill="#CFC9BE"/><rect x="7" y="6" width="1" height="1" fill="#A39C90"/><rect x="8" y="6" width="8" height="1" fill="#E9C6A3"/><rect x="16" y="6" width="1" height="1" fill="#A39C90"/><rect x="17" y="6" width="1" height="1" fill="#CFC9BE"/><rect x="6" y="7" width="1" height="1" fill="#CFC9BE"/><rect x="7" y="7" width="10" height="1" fill="#E9C6A3"/><rect x="17" y="7" width="1" height="1" fill="#CFC9BE"/><rect x="6" y="8" width="1" height="1" fill="#CFC9BE"/><rect x="7" y="8" width="1" height="1" fill="#E9C6A3"/><rect x="8" y="8" width="3" height="1" fill="#A39C90"/><rect x="11" y="8" width="2" height="1" fill="#E9C6A3"/><rect x="13" y="8" width="3" height="1" fill="#A39C90"/><rect x="16" y="8" width="1" height="1" fill="#E9C6A3"/><rect x="17" y="8" width="1" height="1" fill="#CFC9BE"/><rect x="5" y="9" width="1" height="1" fill="#C99B75"/><rect x="6" y="9" width="1" height="1" fill="#E9C6A3"/><rect x="7" y="9" width="4" height="1" fill="#2A2622"/><rect x="11" y="9" width="2" height="1" fill="#E9C6A3"/><rect x="13" y="9" width="4" height="1" fill="#2A2622"/><rect x="17" y="9" width="1" height="1" fill="#E9C6A3"/><rect x="18" y="9" width="1" height="1" fill="#C99B75"/><rect x="5" y="10" width="1" height="1" fill="#C99B75"/><rect x="6" y="10" width="1" height="1" fill="#E9C6A3"/><rect x="7" y="10" width="1" height="1" fill="#2A2622"/><rect x="8" y="10" width="1" height="1" fill="#DDE4DC"/><rect x="9" y="10" width="1" height="1" fill="#2A2622"/><rect x="10" y="10" width="4" height="1" fill="#2A2622"/><rect x="14" y="10" width="1" height="1" fill="#2A2622"/><rect x="15" y="10" width="1" height="1" fill="#DDE4DC"/><rect x="16" y="10" width="1" height="1" fill="#2A2622"/><rect x="17" y="10" width="1" height="1" fill="#E9C6A3"/><rect x="18" y="10" width="1" height="1" fill="#C99B75"/><rect x="5" y="11" width="1" height="1" fill="#C99B75"/><rect x="6" y="11" width="1" height="1" fill="#E9C6A3"/><rect x="7" y="11" width="1" height="1" fill="#2A2622"/><rect x="8" y="11" width="2" height="1" fill="#DDE4DC"/><rect x="10" y="11" width="1" height="1" fill="#2A2622"/><rect x="11" y="11" width="2" height="1" fill="#E9C6A3"/><rect x="13" y="11" width="1" height="1" fill="#2A2622"/><rect x="14" y="11" width="2" height="1" fill="#DDE4DC"/><rect x="16" y="11" width="1" height="1" fill="#2A2622"/><rect x="17" y="11" width="1" height="1" fill="#E9C6A3"/><rect x="18" y="11" width="1" height="1" fill="#C99B75"/><rect x="6" y="12" width="1" height="1" fill="#E9C6A3"/><rect x="7" y="12" width="4" height="1" fill="#2A2622"/><rect x="11" y="12" width="2" height="1" fill="#C99B75"/><rect x="13" y="12" width="4" height="1" fill="#2A2622"/><rect x="17" y="12" width="1" height="1" fill="#E9C6A3"/><rect x="6" y="13" width="4" height="1" fill="#E9C6A3"/><rect x="10" y="13" width="4" height="1" fill="#C99B75"/><rect x="14" y="13" width="4" height="1" fill="#E9C6A3"/><rect x="6" y="14" width="2" height="1" fill="#E9C6A3"/><rect x="8" y="14" width="8" height="1" fill="#BEB8AD"/><rect x="16" y="14" width="2" height="1" fill="#E9C6A3"/><rect x="6" y="15" width="4" height="1" fill="#BEB8AD"/><rect x="10" y="15" width="4" height="1" fill="#9A5A44"/><rect x="14" y="15" width="4" height="1" fill="#BEB8AD"/><rect x="6" y="16" width="12" height="1" fill="#BEB8AD"/><rect x="7" y="17" width="10" height="1" fill="#BEB8AD"/><rect x="8" y="18" width="1" height="1" fill="#C99B75"/><rect x="9" y="18" width="6" height="1" fill="#BEB8AD"/><rect x="15" y="18" width="1" height="1" fill="#C99B75"/><rect x="9" y="19" width="6" height="1" fill="#C99B75"/><rect x="5" y="20" width="4" height="1" fill="#2F5233"/><rect x="9" y="20" width="2" height="1" fill="#FAF7F1"/><rect x="11" y="20" width="2" height="1" fill="#C99B75"/><rect x="13" y="20" width="2" height="1" fill="#FAF7F1"/><rect x="15" y="20" width="4" height="1" fill="#2F5233"/><rect x="4" y="21" width="7" height="1" fill="#2F5233"/><rect x="11" y="21" width="2" height="1" fill="#FAF7F1"/><rect x="13" y="21" width="7" height="1" fill="#2F5233"/><rect x="3" y="22" width="1" height="1" fill="#2F5233"/><rect x="4" y="22" width="1" height="1" fill="#24402A"/><rect x="5" y="22" width="14" height="1" fill="#2F5233"/><rect x="19" y="22" width="1" height="1" fill="#24402A"/><rect x="20" y="22" width="1" height="1" fill="#2F5233"/><rect x="2" y="23" width="1" height="1" fill="#2F5233"/><rect x="3" y="23" width="1" height="1" fill="#24402A"/><rect x="4" y="23" width="16" height="1" fill="#2F5233"/><rect x="20" y="23" width="1" height="1" fill="#24402A"/><rect x="21" y="23" width="1" height="1" fill="#2F5233"/><rect x="1" y="24" width="1" height="1" fill="#2F5233"/><rect x="2" y="24" width="1" height="1" fill="#24402A"/><rect x="3" y="24" width="5" height="1" fill="#2F5233"/><rect x="8" y="24" width="1" height="1" fill="#B08D3E"/><rect x="9" y="24" width="12" height="1" fill="#2F5233"/><rect x="21" y="24" width="1" height="1" fill="#24402A"/><rect x="22" y="24" width="1" height="1" fill="#2F5233"/><rect x="0" y="25" width="1" height="1" fill="#2F5233"/><rect x="1" y="25" width="1" height="1" fill="#24402A"/><rect x="2" y="25" width="20" height="1" fill="#2F5233"/><rect x="22" y="25" width="1" height="1" fill="#24402A"/><rect x="23" y="25" width="1" height="1" fill="#2F5233"/><rect x="0" y="26" width="1" height="1" fill="#2F5233"/><rect x="1" y="26" width="1" height="1" fill="#24402A"/><rect x="2" y="26" width="20" height="1" fill="#2F5233"/><rect x="22" y="26" width="1" height="1" fill="#24402A"/><rect x="23" y="26" width="1" height="1" fill="#2F5233"/><rect x="0" y="27" width="1" height="1" fill="#2F5233"/><rect x="1" y="27" width="1" height="1" fill="#24402A"/><rect x="2" y="27" width="20" height="1" fill="#2F5233"/><rect x="22" y="27" width="1" height="1" fill="#24402A"/><rect x="23" y="27" width="1" height="1" fill="#2F5233"/><rect x="0" y="28" width="1" height="1" fill="#2F5233"/><rect x="1" y="28" width="1" height="1" fill="#24402A"/><rect x="2" y="28" width="20" height="1" fill="#2F5233"/><rect x="22" y="28" width="1" height="1" fill="#24402A"/><rect x="23" y="28" width="1" height="1" fill="#2F5233"/><rect x="0" y="29" width="1" height="1" fill="#2F5233"/><rect x="1" y="29" width="1" height="1" fill="#24402A"/><rect x="2" y="29" width="20" height="1" fill="#2F5233"/><rect x="22" y="29" width="1" height="1" fill="#24402A"/><rect x="23" y="29" width="1" height="1" fill="#2F5233"/></svg></div>
-            <figcaption>Pixel portrait, placeholder until a real photo is chosen</figcaption>
-          </figure>
-          <div class="about-text">
-            <p>[I spent most of my working life in business, and the most useful things I learned there had little to do with money and a great deal to do with people.]</p>
-            <p>[Faith has been the steady thread underneath it all. I don’t write as an expert on it, only as someone who has kept practising and kept paying attention.]</p>
-            <p>[These days I read, walk, spend time with my family, and try to make sense of the world without letting it make me anxious. This site is where I think out loud.]</p>
-            <ul class="about-list">
-              <li>Writing about: business, faith, the state of the world.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <section class="subscribe" aria-labelledby="sub-h">
-      <div class="wrap">
-        <h2 id="sub-h">New essays by email</h2>
-        <p>An occasional letter when something new is published. Nothing else.</p>
-        <!-- Front-end only for now: connect to a mailing service later -->
-        <form class="sub-form" id="sub-form" novalidate>
-          <div class="field">
-            <label for="sub-email">Email address</label>
-            <input id="sub-email" type="email" name="email" autocomplete="email" required placeholder="you@example.com">
-          </div>
-          <button type="submit">Subscribe</button>
-        </form>
-        <p class="thanks" id="sub-thanks" tabindex="-1" hidden>Thank you. The next essay will find its way to you.</p>
-      </div>
-    </section>
-  </div>
-
-  <!-- READING VIEW -->
-  <div id="reader-view" class="wrap" hidden></div>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <svg aria-hidden="true"><use href="#seal"/></svg>
-    <p>© 2026 Mark. Written by hand, published with care.</p>
-  </div>
-</footer>
 
 <script>
-/* ============================================================
-   POSTS: add a new essay by adding one object here.
-   date: "YYYY-MM-DD". category must match a SECTIONS name.
-   featured: true pins it to the hero (otherwise newest is used).
-   sample: true shows the "Sample essay" note.
-   ============================================================ */
-const POSTS = [
+/* ================================================================
+   1. SETTINGS  (change these first)
+   ================================================================ */
+const SETTINGS = {
+  photo: "",               // a photo of Mark, e.g. "mark.jpg". Empty = the ASCII man
+  about: [],               // Mark's bio, one "paragraph" per pair of quotes, with commas between
+  showGaps: false,         // true = show a red "waiting for Mark" note where the bio goes
+  emailListLink: "",       // link to a real mailing list. Empty = no sign-up on the page
+  verse: "daily",          // "daily" = a new verse each day, or a reference like "Matthew 6:34"
+  drawSeconds: 1.1         // how long the pencil takes to circle the name. 0 = no animation
+};
+
+/* ================================================================
+   2. SECTIONS  colour can be "red", "blue" or "black"
+   ================================================================ */
+const SECTIONS = [
+  { name: "Business",      slug: "business",      colour: "black" },
+  { name: "Spiritual",     slug: "spiritual",     colour: "blue"  },
+  { name: "World Affairs", slug: "world-affairs", colour: "red"   }
+];
+
+/* ================================================================
+   3. ESSAYS  add one by copying a { ... } block. Newest date shows first.
+      line : the quote on the front page card
+      mark : the words inside that line the red pencil marks
+      pen  : "circle" (1 to 3 words), "underline", "double" or "wavy"
+      Copy line and mark exactly as they are in the essay.
+      Remove  sample: true  once the essay is really Mark's.
+   ================================================================ */
+const ESSAYS = [
   {
     id: "reading-the-news",
-    category: "World Affairs",
+    section: "World Affairs",
     title: "Reading the News Without Losing Your Peace",
     date: "2026-10-14",
-    featured: true,
+    line: "You are allowed to close the tab.",
+    mark: "close the tab",
+    pen: "circle",
     sample: true,
     excerpt: "I used to think staying informed meant staying alarmed. These days I read less news, more slowly, and I understand the world better for it.",
     body: [
@@ -372,9 +57,12 @@ const POSTS = [
   },
   {
     id: "beginning-the-day-slowly",
-    category: "Spiritual",
+    section: "Spiritual",
     title: "On Beginning the Day Slowly",
     date: "2026-10-02",
+    line: "See what is there when nothing is asking for your attention.",
+    mark: "nothing is asking",
+    pen: "wavy",
     sample: true,
     excerpt: "The first half hour of the morning sets the weather for the rest of the day. I’ve learned to guard it like something borrowed.",
     body: [
@@ -387,9 +75,12 @@ const POSTS = [
   },
   {
     id: "what-a-handshake-meant",
-    category: "Business",
+    section: "Business",
     title: "What a Handshake Used to Mean",
     date: "2026-09-18",
+    line: "When you broke that kind of promise, you didn’t just lose a client. You lost your name in that town.",
+    mark: "You lost your name",
+    pen: "underline",
     sample: true,
     excerpt: "Early in my career, the most important agreements I made were never written down. I’ve been thinking about what we lost when that changed, and what we didn’t.",
     body: [
@@ -401,25 +92,31 @@ const POSTS = [
     ]
   },
   {
-    id: "what-i-tell-my-grandchildren",
-    category: "World Affairs",
-    title: "What I Tell My Grandchildren About the World",
+    id: "what-a-van-teaches",
+    section: "World Affairs",
+    title: "What a Van Teaches You About Enough",
     date: "2026-09-03",
+    line: "Everything you bring has to earn its place.",
+    mark: "earn its place",
+    pen: "circle",
     sample: true,
-    excerpt: "They ask me whether things are getting worse. I try to give them an honest answer, which is more complicated, and more hopeful, than either yes or no.",
+    excerpt: "A good many young people are trading an apartment for a van. I think they’re onto something, and the view is the least of it.",
     body: [
-      "My oldest grandchild asked me last summer whether the world was falling apart. She asked it casually, the way children ask the hardest questions, between bites of a sandwich. I realised I didn’t want to give her either of the easy answers.",
-      "The easy pessimistic answer is yes: look at the wars, the weather, the anger. The easy optimistic answer is that every generation thinks the sky is falling and it never does. Both are a way of ending the conversation. Neither is quite true.",
-      "What I told her was this. Some things are better than they have ever been. Fewer children die young. More people can read. Medicine does things my parents would have called miracles. And some things are genuinely difficult, and will need her generation’s best effort to fix. Both are real at once, and a grown-up is someone who can hold both without falling over.",
-      "I also told her that the news is not the world. The news is a list of what went wrong today, because that is its job. Most of the world, most days, is people going to work, raising children and helping neighbours, and none of that makes the paper.",
-      "Finally I told her that she will not have to fix everything, only her part. That seemed to help. It helps me too."
+      "When I see a van with curtains in the back window and a bicycle on the roof, I slow down a little. Somebody lives in there, at least for the season. A generation ago people would have called that bad luck. Now a good many young people save up for it.",
+      "I understand the arithmetic. Rent is high, some jobs fit in a laptop, and a used van costs less than a down payment. The photographs leave out the rest: the cold mornings, the hunt for a shower, the engine that quits an hour from anywhere. Ask anyone who has done it for a year and you will hear about those before you hear about the sunsets.",
+      "What interests me is the packing. A van holds a bed, a stove, a few shelves and not much else. Everything you bring has to earn its place. You will be stepping over it in the dark. People find out quickly how little they need, and most of us never run that test. We rent a bigger place and fill it.",
+      "The freedom has a price, and I would want a young person to know both. You can leave whenever you like, and so can everyone you meet. Old friends, good neighbours and a doctor who knows your name all come from staying put for a while.",
+      "So go, if you’re going. Learn to fix the thing that breaks most often, and call home on Sundays. When you come back to four walls, keep the rule about the shelves. Ask of every object, and every commitment, whether it has earned its place."
     ]
   },
   {
     id: "gratitude-is-a-discipline",
-    category: "Spiritual",
+    section: "Spiritual",
     title: "Gratitude Is a Discipline",
     date: "2026-08-20",
+    line: "Some nights I have to look hard, and those are the nights it matters most.",
+    mark: "the nights it matters most",
+    pen: "double",
     sample: true,
     excerpt: "We talk about gratitude as a feeling that visits us. I’ve come to think it’s closer to a muscle, and like most muscles, it weakens when it isn’t used.",
     body: [
@@ -432,9 +129,12 @@ const POSTS = [
   },
   {
     id: "best-advice-never-took",
-    category: "Business",
+    section: "Business",
     title: "The Best Advice I Never Took",
     date: "2026-08-06",
+    line: "Choose fewer things. Do them well.",
+    mark: "Do them well",
+    pen: "underline",
     sample: true,
     excerpt: "An old mentor once told me to slow down and choose fewer things. I nodded, thanked him, and ignored him for twenty years.",
     body: [
@@ -447,213 +147,10 @@ const POSTS = [
   }
 ];
 
-const SECTIONS = [
-  { name: "Business",      slug: "business",      desc: "Lessons from a working life: people, deals, and doing things properly." },
-  { name: "Spiritual",     slug: "spiritual",     desc: "Notes on faith, gratitude, and the interior life." },
-  { name: "World Affairs", slug: "world-affairs", desc: "Trying to make sense of the headlines, slowly." }
-];
-
-/* ---------- helpers ---------- */
-const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const parts = d => { const [y,m,day] = d.split("-").map(Number); return {y, m, day}; };
-const fmtDate = d => { const p = parts(d); return `${MONTHS[p.m-1]} ${p.day}, ${p.y}`; };
-const dateline = d => { const p = parts(d); return `${MONTHS[p.m-1]} ${p.y} —`; };
-const readTime = p => Math.max(1, Math.round(p.body.join(" ").split(/\s+/).length / 220)) + " min read";
-const sorted = () => [...POSTS].sort((a,b) => b.date.localeCompare(a.date));
-const href = p => "#essay-" + p.id;
-const seal = (label) => `<svg ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}><use href="#seal"/></svg>`;
-
-const ICON = {
-  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
-  facebook: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg>',
-  x: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3l-6.6 7.6L22 21h-6.1l-4.8-6.2L5.6 21h-3l7.1-8.1L2.3 3h6.2l4.3 5.7L17.8 3zm-1 16.2h1.7L7.3 4.7H5.5l11.3 14.5z"/></svg>',
-  linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 3.5a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h2.9v1.7h.1c.4-.8 1.4-1.9 3.1-1.9 3.3 0 3.9 2.2 3.9 5V21h-3v-6.4c0-1.5 0-3.5-2.1-3.5s-2.5 1.6-2.5 3.4V21H9V9z"/></svg>',
-  whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8.1 19L4 20z"/><path d="M9.2 8.2c-.4.9.1 2.6 1.6 4.1s3.2 2 4.1 1.6l.6-1.2-1.7-.9-.8.7c-.9-.4-1.8-1.3-2.2-2.2l.7-.8-.9-1.7-1.4.4z" fill="currentColor" stroke="none"/></svg>',
-  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
-};
-const shareUrl = p => location.href.split("#")[0] + href(p);
-function shareBlock(p){
-  const u = encodeURIComponent(shareUrl(p)), t = encodeURIComponent(p.title);
-  const links = [
-    ["Share by email", "mailto:?subject=" + t + "&body=" + t + "%0A%0A" + u, ICON.mail],
-    ["Share on Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u, ICON.facebook],
-    ["Share on X", "https://twitter.com/intent/tweet?text=" + t + "&url=" + u, ICON.x],
-    ["Share on LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + u, ICON.linkedin],
-    ["Share on WhatsApp", "https://wa.me/?text=" + t + "%20" + u, ICON.whatsapp]
-  ];
-  return `
-      <section class="share" aria-label="Share this essay">
-        <p class="share-label">Share this essay</p>
-        <div class="share-row">
-          ${links.map(([label, url, icon]) => `<a class="share-btn" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">${icon}</a>`).join("")}
-          <button type="button" class="share-btn" id="copy-link" aria-label="Copy link" title="Copy link">${ICON.link}</button>
-        </div>
-        <p class="share-status" id="share-status" role="status"></p>
-        <input class="share-url" id="share-url" type="text" readonly hidden aria-label="Link to this essay" value="${esc(shareUrl(p))}">
-      </section>`;
-}
-
-const homeView = document.getElementById("home-view");
-const readerView = document.getElementById("reader-view");
-
-/* ---------- home rendering ---------- */
-function renderHome(){
-  const list = sorted();
-  const feat = list.find(p => p.featured) || list[0];
-
-  document.getElementById("featured").innerHTML = feat ? `
-    <article class="featured">
-      <p class="kicker">Featured essay · ${esc(feat.category)}</p>
-      <h2><a href="${href(feat)}"><span class="draw">${esc(feat.title)}</span></a></h2>
-      <p class="excerpt">${esc(feat.excerpt)}</p>
-      <p class="meta"><time datetime="${feat.date}">${fmtDate(feat.date)}</time> · ${readTime(feat)}</p>
-      <span class="read-on" aria-hidden="true">Read the essay →</span>
-    </article>` : "";
-
-  document.getElementById("count-label").textContent = `${list.length} essays`;
-
-  document.getElementById("entries").innerHTML = list.map(p => `
-    <article class="entry">
-      <p class="kicker">${esc(p.category)}</p>
-      <h3 class="entry-title"><a href="${href(p)}"><span class="draw">${esc(p.title)}</span></a></h3>
-      <p class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time> · ${readTime(p)}</p>
-      <p class="excerpt">${esc(p.excerpt)}</p>
-    </article>`).join("");
-
-  document.getElementById("sections").innerHTML = SECTIONS.map(s => {
-    const own = list.filter(p => p.category === s.name).slice(0, 2);
-    return `
-    <section class="block" id="${s.slug}" tabindex="-1" aria-labelledby="h-${s.slug}">
-      <p class="kicker">Section</p>
-      <h3 id="h-${s.slug}">${esc(s.name)}</h3>
-      <p class="desc">${esc(s.desc)}</p>
-      ${own.length ? `<ul>${own.map(p => `
-        <li><a href="${href(p)}">
-          <h4><span class="draw">${esc(p.title)}</span></h4>
-          <span class="meta">${fmtDate(p.date)} · ${readTime(p)}</span>
-        </a></li>`).join("")}</ul>`
-      : `<p class="empty">Essays coming soon.</p>`}
-    </section>`;
-  }).join("");
-}
-
-/* ---------- reading view ---------- */
-function renderEssay(p){
-  const list = sorted();
-  const next = list[(list.indexOf(p) + 1) % list.length];
-  const [first, ...rest] = p.body;
-  readerView.innerHTML = `
-    <article class="essay fade">
-      <a class="back" href="#latest"><span class="draw">← All essays</span></a>
-      <p class="kicker">${esc(p.category)}</p>
-      <h1 tabindex="-1">${esc(p.title)}</h1>
-      <div class="essay-meta">
-        <p class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time> · ${readTime(p)}</p>
-        ${p.sample ? `<span class="sample-note">Sample essay</span>` : ""}
-      </div>
-      <div class="prose">
-        <p><span class="dateline">${dateline(p.date)}</span> ${esc(first || "")}</p>
-        ${rest.map(t => `<p>${esc(t)}</p>`).join("")}
-      </div>
-      <div class="signoff">${seal("Mark’s seal")}</div>
-      ${shareBlock(p)}
-      <nav class="essay-nav" aria-label="Essay navigation">
-        <a href="#latest"><span class="draw">← All essays</span></a>
-        ${next && next !== p ? `<a href="${href(next)}"><span class="draw">Next: ${esc(next.title)} →</span></a>` : ""}
-      </nav>
-    </article>`;
-}
-
-/* ---------- routing (hash-based, works from file:// and static hosts) ---------- */
-let savedScroll = 0;
-function route(){
-  const h = decodeURIComponent(location.hash.slice(1));
-  if (h.startsWith("essay-")) {
-    const p = POSTS.find(x => x.id === h.slice(6));
-    if (p) return openEssay(p);
-  }
-  showHome(h);
-}
-function openEssay(p){
-  if (!homeView.hidden) savedScroll = window.scrollY;
-  homeView.hidden = true;
-  readerView.hidden = false;
-  renderEssay(p);
-  window.scrollTo({top: 0, behavior: "instant"});
-  readerView.querySelector("h1").focus({preventScroll: true});
-  document.title = p.title + " · Mark's Essays";
-  document.documentElement.classList.add("reading");
-  updateProgress();
-  closeMenu();
-}
-function showHome(target, fromClick){
-  const wasReading = !readerView.hidden;
-  readerView.hidden = true;
-  readerView.innerHTML = "";
-  homeView.hidden = false;
-  document.title = "Mark's Essays";
-  document.documentElement.classList.remove("reading");
-  document.documentElement.style.setProperty("--p", 0);
-  closeMenu();
-  if (!wasReading && !fromClick) return;
-  const el = target && document.getElementById(target);
-  if (el) { el.scrollIntoView({behavior: wasReading ? "instant" : "auto"}); el.focus({preventScroll: true}); }
-  else window.scrollTo({top: savedScroll, behavior: "instant"});
-}
-
-/* ---------- reading progress ---------- */
-function updateProgress(){
-  if (readerView.hidden) return;
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1;
-  document.documentElement.style.setProperty("--p", p.toFixed(4));
-}
-let progressQueued = false;
-window.addEventListener("scroll", () => {
-  if (progressQueued) return;
-  progressQueued = true;
-  requestAnimationFrame(() => { progressQueued = false; updateProgress(); });
-}, {passive: true});
-window.addEventListener("resize", updateProgress);
-
-/* ---------- mobile menu ---------- */
-const nav = document.getElementById("site-nav");
-const menuBtn = nav.querySelector(".menu-btn");
-function closeMenu(){ nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
-menuBtn.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded", String(open));
-});
-nav.addEventListener("click", e => { if (e.target.closest("a")) closeMenu(); });
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && nav.classList.contains("open")) { closeMenu(); menuBtn.focus(); }
-});
-
-/* ---------- copy link ---------- */
-readerView.addEventListener("click", e => {
-  if (!e.target.closest("#copy-link")) return;
-  const status = document.getElementById("share-status");
-  const field = document.getElementById("share-url");
-  const fallback = () => { field.hidden = false; field.focus(); field.select(); status.textContent = "Select and copy the link below."; };
-  try {
-    navigator.clipboard.writeText(field.value).then(() => { status.textContent = "Link copied."; }, fallback);
-  } catch (err) { fallback(); }
-});
-
-/* ---------- subscribe (front-end only) ---------- */
-document.getElementById("sub-form").addEventListener("submit", e => {
-  e.preventDefault();
-  const input = document.getElementById("sub-email");
-  if (!input.checkValidity()) { input.reportValidity(); return; }
-  e.target.hidden = true;
-  const t = document.getElementById("sub-thanks");
-  t.hidden = false;
-  t.focus();
-});
-
-/* ---------- today: live date, minimal clock, quote of the day ---------- */
-const QUOTES = [
+/* ================================================================
+   4. VERSES  (King James Version)
+   ================================================================ */
+const VERSES = [
   ["Let all your things be done with charity.", "1 Corinthians 16:14"],
   ["In every thing give thanks.", "1 Thessalonians 5:18"],
   ["Rejoice in the Lord alway: and again I say, Rejoice.", "Philippians 4:4"],
@@ -672,54 +169,654 @@ const QUOTES = [
   ["Thou shalt love thy neighbour as thyself.", "Matthew 22:39"],
   ["Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.", "Matthew 5:16"]
 ];
-function dayOfYear(d){ return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 864e5); }
-function pad(n){ return String(n).padStart(2, "0"); }
-let lastDay = -1;
-function tick(){
-  const now = new Date();
-  const dateEl = document.getElementById("nav-date");
-  const timeEl = document.getElementById("nav-time");
-  dateEl.querySelector(".nav-wd").textContent = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][now.getDay()] + ", ";
-  dateEl.querySelector(".nav-md").textContent = `${MONTHS[now.getMonth()].slice(0,3)} ${now.getDate()}`;
-  dateEl.dateTime = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
-  const h = now.getHours();
-  timeEl.textContent = `${(h % 12) || 12}:${pad(now.getMinutes())} ${h < 12 ? "am" : "pm"}`;
-  timeEl.dateTime = `${pad(h)}:${pad(now.getMinutes())}`;
-  const day = dayOfYear(now);
-  if (day !== lastDay) {
-    lastDay = day;
-    const [text, by] = QUOTES[(day + now.getFullYear()) % QUOTES.length];
-    document.getElementById("qotd-text").textContent = `“${text}”`;
-    document.getElementById("qotd-by").textContent = by;
-  }
-}
-function safeTick(){ try { tick(); } catch (err) { /* clock is optional */ } }
-safeTick();
-setInterval(safeTick, 10000);
+</script>
 
-/* In-page links are handled here directly, so essays open even where the
-   host page blocks or ignores hash navigation (embedded previews, some apps). */
-function go(name){
-  try { if (location.hash !== "#" + name) history.pushState(null, "", "#" + name); } catch (err) { /* address bar is optional */ }
-  if (name.startsWith("essay-")) {
-    const p = POSTS.find(x => x.id === name.slice(6));
-    if (p) return openEssay(p);
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Young+Serif&display=swap" rel="stylesheet">
+
+<style>
+/* ================================================================
+   5. LOOK  colours and sizes
+   ================================================================ */
+:root{
+  --red:#d42e1a;          /* Mark's pencil */
+  --blue:#1c3f9f;         /* the reader's own underlines */
+  --paper:#ffffff;
+  --ink:#16161a;
+  --soft:#57575e;         /* dates and small print */
+  --hair:#d9d9de;
+  --black:#16161a;        /* the third card colour */
+  --redpen:#d42e1a;       /* pencil line on the page */
+  --bluepen:#1c3f9f;
+  --reading:20px;         /* essay text size to start with */
+  --big:"Young Serif",Georgia,"Times New Roman",serif;
+  --text:"Literata",Georgia,"Times New Roman",serif;
+  --gut:max(18px,4.5vw);
+}
+/* Night colours, used when the reader's device is in dark mode */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#141419;--ink:#f3f2ef;--soft:#b3b3bb;--hair:#3a3a43;--black:#2a2a33;--redpen:#ff7461;--bluepen:#94b2ff;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#141419;--ink:#f3f2ef;--soft:#b3b3bb;--hair:#3a3a43;--black:#2a2a33;--redpen:#ff7461;--bluepen:#94b2ff;color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+button,.btn{font:600 16px/1 var(--text);color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--bluepen);outline-offset:4px;border-radius:2px}
+[tabindex="-1"]:focus{outline:none}
+mark{background:none;color:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:60;background:var(--blue);color:#fff;padding:14px 18px}
+.skip:focus{top:12px}
+
+/* Pencil marks: an invisible sheet laid over the words, drawn by the script */
+.inked{position:relative}
+.sheet{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.sheet path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.sheet.wait path{stroke-dashoffset:1;opacity:0}
+.sheet.go path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .8s cubic-bezier(.5,.1,.3,1) .15s,opacity .01s .15s}
+.pen-circle{white-space:nowrap}
+
+/* ---------- front page ---------- */
+.hero{padding:max(22px,env(safe-area-inset-top)) var(--gut) 0;overflow:clip}
+.hero h1{font:400 clamp(92px,27.5vw,210px)/.94 var(--big);letter-spacing:-.025em;padding-top:.12em}
+.hero h1 span{display:block;width:max-content}
+.pencil{display:block;width:108%;margin:clamp(20px,8vw,74px) 0 clamp(26px,8vw,48px) -3%;transform:rotate(-7deg);transform-origin:0 50%;overflow:visible}
+@media (min-width:860px){
+  .hero h1{font-size:clamp(94px,11.2vw,228px);padding-top:.2em}
+  .hero h1 span{display:inline-block}
+  .hero h1 span:first-child{margin-right:.14em}
+  .pencil{width:100%;margin:clamp(30px,4vw,64px) 0 clamp(34px,4.4vw,70px);transform:rotate(-2.2deg)}
+}
+
+nav.top{position:sticky;top:0;z-index:20;background:var(--paper);border-block:1px solid var(--hair);padding:env(safe-area-inset-top) var(--gut) 0}
+nav.top ul{display:flex;justify-content:space-between;gap:4px;list-style:none;margin:0;padding:0;max-width:720px}
+nav.top a{display:flex;align-items:center;min-height:52px;font-size:clamp(14px,3.9vw,18px);font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:4px solid transparent;border-top:4px solid transparent}
+nav.top a[aria-current]{border-bottom-color:var(--bluepen)}
+nav.top a:hover{color:var(--bluepen)}
+
+#essays{scroll-margin-top:54px;display:grid;grid-template-columns:minmax(0,1fr)}
+.panel{--bg:var(--paper);--fg:var(--ink);--pen:var(--redpen);position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:52px;min-height:min(64svh,540px);padding:clamp(34px,5vw,72px) var(--gut) clamp(26px,3vw,44px);background:var(--bg);color:var(--fg)}
+.red{--bg:var(--red);--fg:#fff}
+.blue{--bg:var(--blue);--fg:#fff}
+.black{--bg:var(--black);--fg:#fff}
+/* the title, with its arrow */
+.panel h3{font:400 clamp(35px,9.2vw,54px)/1.08 var(--big);letter-spacing:-.01em;text-wrap:balance}
+.panel h3 a{text-decoration:none}
+.panel h3 a::after{content:"";position:absolute;inset:0}
+.panel h3 a:focus-visible{outline:none}
+.panel:has(h3 a:focus-visible){outline:4px solid var(--fg);outline-offset:-12px}
+.last{white-space:nowrap}
+.arrow{display:inline-block;width:.92em;height:.62em;margin-left:.22em;transition:transform .25s}
+.panel:hover .arrow{transform:translateX(.18em)}
+/* the quote, on a slip of paper cut a little crooked */
+.slip{background:#fff;color:#16161a;padding:clamp(26px,6.4vw,40px) clamp(20px,5.4vw,38px) clamp(28px,6.8vw,42px);clip-path:polygon(0 10px,100% 0,calc(100% - 6px) 100%,5px calc(100% - 8px))}
+.slip p,.slip blockquote{margin:0;font:italic 500 clamp(25px,6.7vw,36px)/1.36 var(--text);text-indent:-.44em;padding-left:.44em;text-wrap:pretty}
+.slip mark{text-indent:0}
+.panel .foot{position:relative}
+.panel .slip{padding-right:64px}
+/* the share icon in the corner of the slip. Its words show on hover */
+.icon{position:relative;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:8px;background:#fff;color:#16161a}
+.icon svg{display:block}
+.panel .icon{position:absolute;z-index:1;right:12px;bottom:12px}
+.icon:focus-visible{outline-color:#1c3f9f;outline-offset:-2px}
+.tip{position:absolute;right:0;bottom:calc(100% + 8px);padding:9px 12px;border-radius:6px;background:#16161a;color:#fff;font:600 15px/1 var(--text);white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none}
+.icon:focus-visible .tip{opacity:1;visibility:visible}
+@media (hover:hover){.icon:hover{background:#ececf0}.icon:hover .tip{opacity:1;visibility:visible}}
+.meta{font-size:17px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:var(--fg,var(--ink));color:var(--bg,var(--paper));text-decoration:none;white-space:nowrap}
+.btn:focus-visible{outline-color:var(--fg,var(--bluepen))}
+.samples{padding:14px var(--gut);font-size:16px;color:var(--soft)}
+@media (min-width:860px){
+  #essays{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel{min-height:min(70svh,600px)}
+  .panel:last-child:nth-child(odd){grid-column:1/-1}
+  .panel h3{font-size:clamp(38px,3.9vw,62px);max-width:13em}
+  .slip p{font-size:clamp(26px,2.3vw,36px)}
+  .panel .foot{max-width:680px}
+}
+
+.yours{padding:clamp(48px,7vw,96px) var(--gut);border-top:1px solid var(--hair)}
+.yours h2,.about h2{font:400 clamp(38px,6vw,64px)/1.05 var(--big)}
+.yours ul{list-style:none;margin:26px 0 0;padding:0;max-width:44rem}
+.yours li{padding:18px 0;border-top:1px solid var(--hair);font-size:21px;line-height:1.5}
+.yours li a{text-decoration-color:var(--bluepen);text-decoration-thickness:3px;text-underline-offset:6px}
+
+.about{scroll-margin-top:54px;border-top:1px solid var(--hair);display:grid;grid-template-columns:minmax(0,1fr);gap:34px;padding:clamp(48px,7vw,96px) var(--gut)}
+.about pre{margin:0;font:700 min(2.62vw,12.5px)/1.02 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;letter-spacing:0;color:var(--ink);white-space:pre;overflow:hidden}
+.about pre i{font-style:normal}.about pre .r{color:var(--redpen)}
+.about img{display:block;width:100%;max-width:420px;height:auto}
+.about .words{max-width:34rem;font-size:21px;line-height:1.6;align-self:center}
+.about .words p{margin-top:20px}
+.gap{color:var(--redpen);display:flex;gap:12px;align-items:flex-start;font-style:italic}
+.gap svg{flex:none;width:30px;height:34px}
+@media (min-width:860px){.about{grid-template-columns:auto minmax(0,1fr);gap:7vw}.about pre{font-size:12.5px}}
+
+.end{background:var(--blue);color:#fff;padding:clamp(56px,9vw,120px) var(--gut) calc(34px + env(safe-area-inset-bottom))}
+.end .slip{max-width:900px}
+.end .slip blockquote{font-size:clamp(27px,3.6vw,46px)}
+.end cite{display:block;margin-top:20px;font:600 18px/1.4 var(--text)}
+.end small{display:block;margin-top:clamp(56px,8vw,110px);font-size:16px}
+.end .btn{--fg:#fff;--bg:var(--blue);margin-top:34px}
+
+/* ---------- reading an essay ---------- */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--hair);padding:env(safe-area-inset-top) var(--gut) 0}
+.bar a{display:flex;align-items:center;min-height:54px;font:400 21px/1 var(--big);text-decoration:none}
+.bar div{display:flex}
+.bar button{width:48px;height:54px;border:0;background:none;padding:0;font-family:var(--big);font-weight:400}
+.bar button:last-child{font-size:27px}.bar button:disabled{opacity:.35;cursor:default}
+.title{background:var(--bg);color:var(--fg);padding:clamp(54px,9vw,130px) var(--gut) clamp(30px,4vw,52px)}
+.title h1{font:400 clamp(42px,9.4vw,104px)/1.04 var(--big);letter-spacing:-.015em;max-width:12em;text-wrap:balance}
+.title .meta{margin-top:26px;font-size:17px}
+.prose{font-size:var(--reading);line-height:1.75;max-width:calc(33em + 2*var(--gut));margin:0 auto;padding:clamp(36px,6vw,76px) var(--gut) 30px}
+.prose p{margin:0 0 1.35em}
+.prose .lead{font:400 1.36em/1.45 var(--big);margin-bottom:1.5em}
+.after{max-width:calc(33*var(--reading) + 2*var(--gut));margin:0 auto;padding:6px var(--gut) 110px}
+/* when the pencil is picked up, sentences can be tapped */
+.marking .s{cursor:pointer;border-radius:3px}
+@media (hover:hover){.marking .s:hover{background:color-mix(in srgb,var(--bluepen) 14%,transparent)}}
+.dock{position:fixed;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:14px;padding:4px 0 4px 6px;overflow-x:clip;pointer-events:none}
+.dock>*{pointer-events:auto}
+.dock .icon{box-shadow:0 0 0 2px #16161a}
+.pen{position:relative;width:206px;height:52px;padding:0 0 0 58px;border:0;background:none;color:#fff;text-align:left;transform:translateX(26px);transition:transform .25s}
+.pen svg{position:absolute;left:0;top:0;width:206px;height:52px;overflow:visible}
+.pen span{position:relative}
+.pen:hover,.pen[aria-pressed=true]{transform:translateX(0)}
+
+/* ---------- share box ---------- */
+dialog{border:0;padding:0;width:min(94vw,460px);max-height:94dvh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:10px}
+dialog::backdrop{background:rgba(10,10,14,.72)}
+dialog img{display:block;width:auto;max-width:100%;max-height:56dvh;margin:0 auto}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}
+.acts .btn{padding:0 10px;white-space:normal;text-align:center;line-height:1.15}
+.acts .plain{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.acts .wide{grid-column:1/-1}
+.sites{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;padding:0 16px 6px;font-size:16px}
+.sites a{display:flex;align-items:center;min-height:44px}
+dialog [role=status]{min-height:1.5em;text-align:center;font-size:16px;padding:0 16px 14px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.bar,.dock,.after,nav.top,.next{display:none!important}.title{background:none!important;color:#000!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the essays</a>
+
+<main id="main">
+<noscript><p style="padding:20px">The essays need JavaScript to show. Please open this page in a regular web browser.</p></noscript>
+
+<!-- FRONT PAGE -->
+<div id="home">
+  <header class="hero">
+    <h1 class="inked" id="name" tabindex="-1" aria-label="Mark my words"><span><mark class="pen-circle" data-pen="circle">Mark</mark></span> <span>my</span> <span>words</span></h1>
+    <svg class="pencil" id="pencil" viewBox="0 0 1000 120" aria-hidden="true">
+      <!-- sharpened end -->
+      <path fill="#e9c391" d="M0 60 130 10V110Z"/><path fill="#d3a56d" d="M0 60 130 86V110Z"/><path fill="#f6dcb3" d="M0 60 130 10V34Z"/>
+      <path fill="#d42e1a" d="M0 60 44 43Q50 60 44 77Z"/>
+      <!-- painted body -->
+      <path fill="#f0604c" d="M130 10H850V35H130Q104 22 130 10Z"/><path fill="#d42e1a" d="M130 35H850V85H130Q88 60 130 35Z"/><path fill="#9f1d0e" d="M130 85H850V110H130Q104 98 130 85Z"/>
+      <path fill="#fff" opacity=".5" d="M140 16H840V20H140Z"/>
+      <!-- metal band and eraser -->
+      <path fill="#f0a39a" d="M920 10H976Q1000 10 1000 36V84Q1000 110 976 110H920Z"/><path fill="#d97f75" d="M920 85H998Q994 110 976 110H920Z"/><path fill="#f8c4bd" d="M920 10H976Q990 10 996 24H920Z"/>
+      <path fill="#c9ccd3" d="M846 6H924V114H846Z"/><path fill="#eef0f4" d="M846 22H924V44H846Z"/><path fill="#8f939d" d="M846 86H924V114H846Z"/>
+      <path fill="none" stroke="#6d717b" stroke-width="3" d="M860 6V114M872 6V114M898 6V114M910 6V114"/>
+    </svg>
+  </header>
+  <nav class="top" aria-label="Sections"><ul id="menu"></ul></nav>
+  <h2 class="vh">Essays</h2>
+  <div id="essays"></div>
+  <p class="samples" id="samples"></p>
+  <section class="yours" id="yours" aria-labelledby="yours-h" hidden><h2 id="yours-h">Lines you underlined</h2><ul></ul></section>
+  <section class="about" id="about" tabindex="-1" aria-labelledby="about-h">
+    <div id="face">
+<!-- The ASCII man. Set SETTINGS.photo to replace him with a photo. -->
+<pre role="img" aria-label="A man drawn in keyboard characters, with a red pencil behind his ear">
+                           %##%
+                      **#%#%#%@@%##%
+                    #**#%%###@@%##%@@%
+                  %%#**#%#*#%@@%#%@@%##%
+                 @@%##%@@%#%@@%##%@@%#%@@
+                %@@%#%@@%##%@@%#%@@%##%@@%         <i class="r">//</i>
+               %@@%##.........##@@@##%@@%##       <i class="r">//</i>
+              %@.................:::%@@%##%@     <i class="r">//</i>
+              %@.................::::---==@@     <i class="r">//</i>
+             %@@.................::::---==@@%   <i class="r">//</i>
+             %@@.................::::---==@%#  <i class="r">//</i>
+             @@%.................::::---==%##  <i class="r">//</i>
+             @%#...@@@@@@@......@@@@@@@-==%#% <i class="r">//</i>
+             @%#................::::---===##% <i class="r">//</i>
+            --.......+@@+.......:+@@+--===++-<i class="r">//</i>
+            --...............==::::----==+++<i class="r">//</i>
+           ---...............==::::---===+++<i class="r">//</i>
+            --...............==:::----===++<i class="r">//</i>-
+            --..............:===:----===+++<i class="r">//</i>-
+              :...........++++++----===+++<i class="r">'</i>+
+               :.......%.::::::---%-===++++
+               ::::..:::%%::::--%%-===+++++
+                ::::::::::%%%%%%--===+++++
+                -::::::::::-----====++++++
+                 ---:::--------====++++++
+                  ===========+++++******
+                    ======++++++******
+                    ====++++++****====
+                    ==================
+                    ::::::::::::::::::
+                   @::::::::::::::::::@
+               +***@@:::::::::::::::@@@%%%%
+            ====+++++@@::::::::::::@@*########
+         +++++++******@@::::::::::@@##%%%%%%%%%%@
+        ========+++++++@@::::::::@@***##########%%
+      ++++++++++********@@@::::@@@####%%%%%%%%%%@@@@
+     -==========++++++++++@@::@@******##########%%%%%
+    ==++++++++++***********@@@@#######%%%%%%%%%%@@@@@@
+   ---==========+++++++++++*@@********##########%%%%%%%
+  ====++++++++++***********###########%%%%%%%%%%@@@@@@@@
+  ----==========+++++++++++***********##########%%%%%%%%
+  ====++++++++++***********###########%%%%%%%%%%@@@@@@@@
+</pre></div>
+    <div class="words"><h2 id="about-h">Mark</h2><p>Writing about business, faith, and the state of the world.</p><div id="bio"></div></div>
+  </section>
+</div>
+
+<!-- READING VIEW, filled in by the script -->
+<div id="reader" hidden></div>
+</main>
+
+<footer class="end" id="end"><div class="slip"><blockquote id="verse"></blockquote></div><cite id="verse-ref"></cite><div id="list"></div><small>© 2026 Mark</small></footer>
+
+<div class="dock" id="dock" hidden>
+  <button class="icon" id="share-mine" type="button" aria-label="Share quote" hidden></button>
+  <button class="pen" id="pen" type="button" aria-pressed="false">
+    <svg viewBox="0 0 206 52" aria-hidden="true"><path fill="#e9c391" d="M0 26 52 2V50Z"/><path fill="#d3a56d" d="M0 26 52 38V50Z"/><path fill="#1c3f9f" d="M0 26 17 18Q20 26 17 34Z"/><path fill="#4a6fd6" d="M52 2H206V13H52Q41 8 52 2Z"/><path fill="#1c3f9f" d="M52 13H206V39H52Q34 26 52 13Z"/><path fill="#10276b" d="M52 39H206V50H52Q41 45 52 39Z"/></svg>
+    <span id="pen-word">Underline</span>
+  </button>
+</div>
+<p class="vh" role="status" id="said"></p>
+
+<dialog id="share" aria-label="Share this quote">
+  <img id="card" alt="">
+  <div class="acts">
+    <button class="btn wide" id="send" type="button">Share picture</button>
+    <a class="btn wide" id="save" download="mark-my-words.png" href="#">Save picture</a>
+    <button class="btn plain" id="copy-line" type="button">Copy words</button>
+    <button class="btn plain" id="copy-link" type="button">Copy link</button>
+  </div>
+  <div class="sites" id="sites"></div>
+  <p role="status" id="share-said"></p>
+  <div class="acts"><button class="btn plain wide" id="close" type="button">Close</button></div>
+</dialog>
+
+<script>
+/* ================================================================
+   6. HOW IT WORKS  (no need to change anything below)
+   ================================================================ */
+{
+const $ = id => document.getElementById(id);
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const niceDate = d => { const [y,m,n] = d.split("-").map(Number); return `${MONTHS[m-1]} ${n}, ${y}`; };
+const minutes = p => Math.max(1, Math.round(p.body.join(" ").split(/\s+/).length / 220)) + " min read";
+const essays = [...ESSAYS].sort((a,b) => b.date.localeCompare(a.date));
+const section = p => SECTIONS.find(s => s.name === p.section) || SECTIONS[0];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const say = t => { $("said").textContent = t; };
+
+/* small memory in the reader's own browser: their marks and text size */
+const memory = {
+  get(k, or){ try { return JSON.parse(localStorage.getItem("mark-my-words:" + k)) ?? or; } catch { return or; } },
+  set(k, v){ try { localStorage.setItem("mark-my-words:" + k, JSON.stringify(v)); } catch {} }
+};
+let marks = memory.get("marks", {});           // { essayId: ["sentence", ...] }
+const mine = id => marks[id] || [];
+
+/* ---------- the pencil: hand-drawn lines around words ---------- */
+/* box = where the letters sit: x, w, base (the line they stand on), size (of the type) */
+function stroke(pen, b, seed = 1){
+  let n = seed * 9301 + 49297;
+  const r = k => { n = (n * 9301 + 49297) % 233280; return (n / 233280 - .5) * 2 * k; };
+  const f = v => v.toFixed(1), s = b.size, x1 = b.x - s*.04, x2 = b.x + b.w + s*.05;
+  if (pen === "circle") {
+    const cx = b.x + b.w/2, cy = b.base - s*.28, rx = b.w/2 + s*.2, ry = s*.6, pts = [];
+    for (let i = 0; i <= 17; i++) {                       // a bit more than one full turn
+      const t = -2.25 + i * (Math.PI*2*1.08) / 17, grow = 1 + i*.004;
+      const c = Math.cos(t), q = Math.sin(t);
+      pts.push([cx + Math.sign(c)*Math.abs(c)**.62*rx*grow + r(s*.012), cy + Math.sign(q)*Math.abs(q)**.9*ry*grow + r(s*.018)]);
+    }
+    let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+    for (let i = 0; i < pts.length-1; i++) {              // smooth curve through the points
+      const a = pts[i-1] || pts[i], p = pts[i], q = pts[i+1], z = pts[i+2] || q;
+      d += `C${f(p[0]+(q[0]-a[0])/6)} ${f(p[1]+(q[1]-a[1])/6)} ${f(q[0]-(z[0]-p[0])/6)} ${f(q[1]-(z[1]-p[1])/6)} ${f(q[0])} ${f(q[1])}`;
+    }
+    return [d];
   }
-  showHome(name, true);
+  const y = b.base + s*.15;
+  if (pen === "wavy") {
+    const step = s*.2, k = Math.max(2, Math.round((x2-x1)/step)), w = (x2-x1)/k;
+    let d = `M${f(x1)} ${f(y)}`;
+    for (let i = 0; i < k; i++) d += `q${f(w/2)} ${f((i%2 ? 1 : -1)*s*.13 + r(s*.02))} ${f(w)} ${f(r(s*.01))}`;
+    return [d];
+  }
+  const one = (yy, k) => `M${f(x1+r(s*.04))} ${f(yy+r(s*.02))}C${f(x1+(x2-x1)*.3)} ${f(yy-s*.035+r(k))} ${f(x1+(x2-x1)*.7)} ${f(yy+s*.03+r(k))} ${f(x2+r(s*.05))} ${f(yy-s*.02+r(k))}`;
+  if (pen === "double") return [one(y, s*.02), one(y + s*.11, s*.02)];
+  return [one(y, s*.025)];
+}
+
+/* find every line of text a set of words covers */
+const DROP = { "Young Serif": .366, "Literata": .308 };       // how far letters hang below the line, per font
+function boxes(el, home){
+  const o = home.getBoundingClientRect(), st = getComputedStyle(el), size = parseFloat(st.fontSize);
+  const drop = Object.entries(DROP).find(([k]) => st.fontFamily.includes(k))?.[1] ?? .25;
+  return [...el.getClientRects()].filter(r => r.width > 2).map(r => ({ x: r.left-o.left, w: r.width, base: r.bottom-o.top - drop*size, size }));
+}
+/* draw the marks inside one block. Reader's marks are blue, Mark's are red */
+function ink(home, animate){
+  home.querySelector(":scope > .sheet")?.remove();
+  const words = home.querySelectorAll("mark[data-pen]");
+  if (!words.length) return null;
+  let out = "", seed = 3;
+  words.forEach(el => {
+    const blue = el.dataset.pen === "reader";
+    boxes(el, home).forEach(b => {
+      if (blue) b.base += b.size*.09;
+      const wide = Math.max(2.6, Math.min(b.size*.062, 13));
+      stroke(blue ? "underline" : el.dataset.pen, b, seed++).forEach(d =>
+        out += `<path pathLength="1" d="${d}" stroke="${blue ? "var(--bluepen)" : el.closest(".slip") ? "#d42e1a" : "var(--redpen)"}" stroke-width="${wide.toFixed(1)}"/>`);
+    });
+  });
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "sheet"); svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = out;
+  home.append(svg);
+  if (animate && watch) { svg.classList.add("wait"); watch.observe(home); }
+  return svg;
+}
+/* a line draws itself the first time it scrolls into view */
+const watch = !calm && "IntersectionObserver" in window ? new IntersectionObserver(list => list.forEach(e => {
+  if (!e.isIntersecting) return;
+  const s = e.target.querySelector(":scope > .sheet");
+  if (s?.classList.contains("wait")) { s.classList.add("go"); s.classList.remove("wait"); }
+  watch.unobserve(e.target);
+}), { rootMargin: "0px 0px -22% 0px" }) : null;
+const inkAll = animate => document.querySelectorAll("main .inked").forEach(el => { if (el.offsetParent) ink(el, animate); });
+
+/* ---------- front page ---------- */
+const withMark = (line, words, pen) => {
+  const i = words ? line.indexOf(words) : -1;
+  if (i < 0) return esc(line);
+  return `${esc(line.slice(0,i))}<mark class="pen-${pen}" data-pen="${pen}">${esc(words)}</mark>${esc(line.slice(i+words.length))}`;
+};
+const ARROW = '<svg class="arrow" viewBox="0 0 34 23" width="34" height="23" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11.5h29M21.5 2 31 11.5 21.5 21"/></svg>';
+const SHARE = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M7 11H5v10h14V11h-2"/></svg><span class="tip" aria-hidden="true">Share quote</span>';
+const titled = t => { const i = t.lastIndexOf(" ") + 1; return `${esc(t.slice(0, i))}<span class="last">${esc(t.slice(i))}${ARROW}</span>`; };
+const panel = p => `
+  <article class="panel ${section(p).colour}">
+    <div><h3><a href="#essay-${p.id}">${titled(p.title)}</a></h3>
+    <p class="meta">${esc(p.section)} · <time datetime="${p.date}">${niceDate(p.date)}</time></p></div>
+    <div class="foot">
+      <div class="slip"><p class="inked">“${withMark(p.line, p.mark, p.pen)}”</p></div>
+      <button class="icon" type="button" data-share="${p.id}" aria-label="Share quote from ${esc(p.title)}">${SHARE}</button>
+    </div>
+  </article>`;
+
+let filter = "";
+function showEssays(slug){
+  filter = slug;
+  const list = essays.filter(p => !slug || section(p).slug === slug);
+  $("essays").innerHTML = list.map(panel).join("");
+  $("menu").innerHTML = [["essays","All",""], ...SECTIONS.map(s => [s.slug, s.name, s.slug]), ["about","About","-"]]
+    .map(([h, t, k]) => `<li><a href="#${h}"${k === slug ? ' aria-current="true"' : ""}>${esc(t)}</a></li>`).join("");
+  $("samples").hidden = !list.some(p => p.sample);
+  $("samples").textContent = "These are sample essays, holding the place until Mark’s own are in.";
+}
+function showYours(){
+  const rows = essays.flatMap(p => mine(p.id).map(t => `<li><a href="#essay-${p.id}">${esc(t)}</a></li>`));
+  $("yours").hidden = !rows.length;
+  $("yours").querySelector("ul").innerHTML = rows.join("");
+}
+function showAbout(){
+  if (SETTINGS.photo) $("face").innerHTML = `<img src="${esc(SETTINGS.photo)}" alt="Mark">`;
+  $("bio").innerHTML = SETTINGS.about.length ? SETTINGS.about.map(t => `<p>${esc(t)}</p>`).join("")
+    : SETTINGS.showGaps ? `<p class="gap"><svg viewBox="0 0 30 34" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 31C8 22 12 12 14 4c3 9 8 19 13 26"/></svg>Waiting for Mark’s own words</p>` : "";
+  if (SETTINGS.emailListLink) $("list").innerHTML = `<a class="btn" href="${esc(SETTINGS.emailListLink)}">New essays by email</a>`;
+}
+function showVerse(){
+  const d = new Date(), day = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 864e5);
+  const [text, ref] = VERSES.find(v => v[1] === SETTINGS.verse) || VERSES[(day + d.getFullYear()) % VERSES.length];
+  $("verse").textContent = `“${text}”`; $("verse-ref").textContent = ref;
+}
+
+/* ---------- reading an essay ---------- */
+const sentences = t => t.match(/[^.!?]+[.!?]+[”’"]?\s*|[^.!?]+$/g) || [t];
+let reading = null;
+function paragraph(p, text){
+  const from = p.mark ? text.indexOf(p.mark) : -1, to = from + (p.mark || "").length;
+  let at = 0;
+  return "<p>" + sentences(text).map(s => {
+    const a = Math.max(from, at) - at, b = Math.min(to, at + s.length) - at, bare = s.trimEnd(), tail = s.slice(bare.length);
+    at += s.length;
+    const end = Math.min(b, bare.length);
+    let h = from >= 0 && a < end ? `${esc(bare.slice(0,a))}<mark class="pen-${p.pen}" data-pen="${p.pen}">${esc(bare.slice(a,end))}</mark>${esc(bare.slice(end))}` : esc(bare);
+    if (mine(p.id).includes(bare)) h = `<mark data-pen="reader">${h}</mark>`;
+    return `<span class="s">${h}</span>${tail}`;
+  }).join("") + "</p>";
+}
+function showEssay(p){
+  reading = p;
+  const next = essays[(essays.indexOf(p) + 1) % essays.length];
+  $("reader").innerHTML = `
+    <div class="bar"><a href="#essays" data-back>Mark my words</a>
+      <div><button type="button" data-size="-2" aria-label="Smaller text">A</button><button type="button" data-size="2" aria-label="Larger text">A</button></div></div>
+    <article>
+      <header class="title ${section(p).colour}"><h1 tabindex="-1">${esc(p.title)}</h1>
+        <p class="meta">${esc(p.section)} · <time datetime="${p.date}">${niceDate(p.date)}</time> · ${minutes(p)}${p.sample ? " · Sample essay" : ""}</p></header>
+      <div class="prose"><p class="lead">${esc(p.excerpt)}</p><div class="inked" id="words"></div></div>
+      <div class="after"><button class="btn" type="button" data-share="${p.id}">Share this essay</button></div>
+    </article>
+    ${next !== p ? `<div class="next" id="next">${panel(next)}</div>` : ""}`;
+  writeWords(); size(0);
+}
+function writeWords(){ $("words").innerHTML = reading.body.map(t => paragraph(reading, t)).join(""); }
+function size(step){
+  const v = Math.min(30, Math.max(17, memory.get("size", 20) + step));
+  if (step) memory.set("size", v);
+  document.documentElement.style.setProperty("--reading", v + "px");
+  $("reader").querySelectorAll("[data-size]").forEach(b => b.disabled = +b.dataset.size < 0 ? v <= 17 : v >= 30);
+}
+
+/* ---------- the blue end: readers mark a line ---------- */
+let marking = false, lastLine = "";
+function pencil(on){
+  marking = on;
+  $("reader").classList.toggle("marking", on);
+  $("pen").setAttribute("aria-pressed", on);
+  $("pen-word").textContent = on ? "Done" : "Underline";
+  if (!on) $("share-mine").hidden = true;
+  tappable();
+  say(on ? "Pick a sentence to underline it." : "");
+}
+function tappable(){
+  $("reader").querySelectorAll(".s").forEach(s => {
+    if (marking) { s.tabIndex = 0; s.setAttribute("role","button"); s.setAttribute("aria-pressed", mine(reading.id).includes(s.textContent)); }
+    else ["tabindex","role","aria-pressed"].forEach(a => s.removeAttribute(a));
+  });
+}
+function toggle(s){
+  const t = s.textContent, i = [...$("words").querySelectorAll(".s")].indexOf(s), had = mine(reading.id).includes(t);
+  marks[reading.id] = had ? mine(reading.id).filter(x => x !== t) : [...mine(reading.id), t];
+  if (!marks[reading.id].length) delete marks[reading.id];
+  memory.set("marks", marks);
+  lastLine = had ? "" : t;
+  $("share-mine").hidden = had;
+  writeWords(); tappable(); ink($("words"));
+  $("words").querySelectorAll(".s")[i]?.focus({ preventScroll: true });
+  say(had ? "Underline removed." : "Underlined.");
+}
+$("pen").onclick = () => pencil(!marking);
+$("share-mine").innerHTML = SHARE;
+$("share-mine").onclick = () => share(reading, lastLine);
+
+/* ---------- share a line as a picture ---------- */
+let shared = null;
+const linkTo = p => location.href.split("#")[0] + "#essay-" + p.id;
+async function drawCard(p, line){
+  const own = line === p.line, W = 1080, H = 1350, pad = 76, c = document.createElement("canvas"), g = c.getContext("2d");
+  c.width = W; c.height = H;
+  try { await Promise.all(['80px "Young Serif"', 'italic 500 60px "Literata"', '600 40px "Literata"'].map(f => document.fonts.load(f))); } catch {}
+  const bg = { red: "#d42e1a", blue: "#1c3f9f", black: "#16161a" }[section(p).colour], text = `“${line}”`, inner = pad + 62, room = W - inner*2;
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  /* the title, under the site's name */
+  g.fillStyle = "#fff"; g.font = '46px "Young Serif", Georgia, serif'; g.fillText("Mark my words", pad, H - pad - 62);
+  g.font = '500 34px "Literata", Georgia, serif'; g.fillText(p.title + (p.sample ? " · sample essay" : ""), pad, H - pad - 6, W - pad*2);
+  /* the quote: the biggest type that fits on the paper */
+  const from = own && p.mark ? text.indexOf(p.mark) : own ? -1 : 1, to = own ? from + (p.mark || "").length : text.length - 1;
+  let px = 104, rows;
+  for (;; px -= 4) {
+    g.font = `italic 500 ${px}px "Literata", Georgia, serif`; rows = [];
+    let row = "", start = 0, at = 0;
+    for (const w of text.split(" ")) {
+      if (row && g.measureText(row + " " + w).width > room) { rows.push([row, start]); start = at; row = w; } else row = row ? row + " " + w : w;
+      at += w.length + 1;
+    }
+    rows.push([row, start]);
+    if (px <= 36 || (rows.length * px * 1.34 < H - 480 && rows.every(r => g.measureText(r[0]).width <= room))) break;
+  }
+  const tall = rows.length * px * 1.34 + 130, top = Math.max(pad, (H - 210 - tall) / 2);
+  g.beginPath(); g.moveTo(pad, top + 16); g.lineTo(W - pad, top); g.lineTo(W - pad - 10, top + tall); g.lineTo(pad + 8, top + tall - 14); g.fill();
+  g.fillStyle = "#16161a";
+  let y = top + 62 + px, seed = 3;
+  rows.forEach(([row, start]) => {
+    g.fillText(row, inner, y);
+    const a = Math.max(from, start) - start, b = Math.min(to, start + row.length) - start;
+    if (from >= 0 && a < b) {
+      const cut = row.slice(a, b).trimEnd(), x = inner + g.measureText(row.slice(0, a)).width;
+      g.strokeStyle = own ? "#d42e1a" : "#1c3f9f"; g.lineWidth = Math.max(5, px*.07); g.lineCap = g.lineJoin = "round";
+      stroke(own ? p.pen : "underline", { x, w: g.measureText(cut).width, base: y, size: px }, seed++).forEach(d => g.stroke(new Path2D(d)));
+    }
+    y += px * 1.34;
+  });
+  return c;
+}
+async function share(p, line){
+  shared = { p, line, file: null };
+  const job = shared, url = linkTo(p), u = encodeURIComponent(url), t = encodeURIComponent(`“${line}”`), framed = window.self !== window.top;
+  $("card").alt = `Picture of the quote: ${line}`; $("card").removeAttribute("src");
+  $("share-said").textContent = "";
+  $("sites").innerHTML = [["Email", `mailto:?subject=${encodeURIComponent(p.title)}&body=${t}%0A%0A${u}`], ["WhatsApp", `https://wa.me/?text=${t}%20${u}`], ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+    ["X", `https://twitter.com/intent/tweet?text=${t}&url=${u}`], ["LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${u}`]]
+    .map(([n, h]) => `<a href="${esc(h)}" target="_blank" rel="noopener noreferrer">${n}</a>`).join("");
+  $("send").hidden = true; $("save").hidden = true;
+  if (!$("share").open) $("share").showModal();
+  const c = await drawCard(p, line);
+  if (shared !== job) return;
+  $("card").src = $("save").href = c.toDataURL("image/png");
+  if (framed) $("share-said").textContent = "Press and hold the picture to save it.";
+  c.toBlob(b => {
+    if (shared !== job || !b) return;
+    job.file = new File([b], "mark-my-words.png", { type: "image/png" });
+    let can = false; try { can = !framed && !!navigator.canShare?.({ files: [job.file] }); } catch {}
+    $("send").hidden = !can; $("save").hidden = can || framed;
+  });
+}
+$("send").onclick = async () => { try { await navigator.share({ files: [shared.file], text: linkTo(shared.p) }); } catch (e) { if (e.name !== "AbortError") $("share-said").textContent = "That didn’t open. Press and hold the picture to save it."; } };
+const copy = async text => { try { await navigator.clipboard.writeText(text); $("share-said").textContent = "Copied."; } catch { $("share-said").textContent = text; } };
+$("copy-line").onclick = () => copy(`“${shared.line}”\n${shared.p.title}, ${shared.p.sample ? "sample essay" : "by Mark"}\n${linkTo(shared.p)}`);
+$("copy-link").onclick = () => copy(linkTo(shared.p));
+$("close").onclick = () => $("share").close();
+$("share").onclick = e => { if (e.target === $("share")) $("share").close(); };
+
+/* ---------- moving between pages ---------- */
+let place = 0, came = "", now = null;                      // where the reader was on the front page
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+const jump = y => window.scrollTo({ top: y, behavior: "instant" });
+function route(){
+  let name = ""; try { name = decodeURIComponent(location.hash.slice(1)); } catch {}
+  go(name);
+}
+function go(name){
+  if (name === now) return;
+  const first = now === null, was = reading; now = name;
+  if ($("share").open) $("share").close();
+  const p = name.startsWith("essay-") && essays.find(e => e.id === name.slice(6));
+  if (p) {
+    if (!was && !first) place = window.scrollY;
+    came = p.id; pencil(false);
+    $("home").hidden = $("end").hidden = true; $("reader").hidden = $("dock").hidden = false;
+    showEssay(p); document.title = p.title + " · Mark my words";
+    if (!first) inkAll(true); jump(0); $("reader").querySelector("h1").focus({ preventScroll: true });
+    return;
+  }
+  if (was) pencil(false);
+  reading = null; $("reader").hidden = $("dock").hidden = true; $("reader").innerHTML = "";
+  $("home").hidden = $("end").hidden = false; document.title = "Mark my words";
+  const slug = SECTIONS.some(s => s.slug === name) ? name : name === "about" || (was && name === "") ? filter : "";
+  const redo = first || was || slug !== filter;
+  const ownFocus = document.activeElement?.closest?.("#menu");
+  if (redo) { showEssays(slug); showYours(); if (!first) inkAll(); }
+  if (ownFocus) $("menu").querySelector(`[href="#${name}"]`)?.focus({ preventScroll: true });
+  if (was && came && name !== "about" && $("essays").querySelector(`[href="#essay-${came}"]`)) {
+    jump(place || $("essays").querySelector(`[href="#essay-${came}"]`).closest(".panel").offsetTop - 60);
+    $("essays").querySelector(`[href="#essay-${came}"]`).focus({ preventScroll: true });
+    return;
+  }
+  const target = name === "about" ? $("about") : name === "" || name === "top" ? null : $("essays");
+  if (target) target.scrollIntoView({ behavior: calm || first || was ? "instant" : "smooth" });
+  else if (!first) jump(0);
 }
 document.addEventListener("click", e => {
-  const a = e.target.closest('a[href^="#"]');
-  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  const name = a.getAttribute("href").slice(1);
-  if (!name) return;
-  e.preventDefault();
-  go(name);
+  const el = e.target.closest("[data-share],[data-size],.s,a[href^='#']");
+  if (!el) return;
+  if (el.dataset.share) { const p = essays.find(x => x.id === el.dataset.share); share(p, p.line); }
+  else if (el.dataset.size) { size(+el.dataset.size); inkAll(); }
+  else if (el.matches(".s")) { if (marking) toggle(el); }
+  else if (el.classList.contains("skip")) { e.preventDefault(); const t = $("reader").hidden ? $("essays") : $("words"); t.tabIndex = -1; t.focus(); }
+  else if (el.id !== "save" && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    e.preventDefault();
+    let name = el.getAttribute("href").slice(1);
+    if ("back" in el.dataset) name = filter || "essays";
+    if (name === now) { (name === "about" ? $("about") : $("essays")).scrollIntoView(); return; }
+    try { location.hash = name; } catch {}
+    go(name);                                              // works even where a preview blocks the address bar
+  }
 });
+document.addEventListener("keydown", e => {
+  if (e.target.matches?.(".s") && marking && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(e.target); }
+  else if (e.key === "Escape" && marking && !$("share").open) { pencil(false); $("pen").focus(); }
+});
+addEventListener("hashchange", route);
+addEventListener("popstate", route);
 
-renderHome();
-window.addEventListener("hashchange", route);
-window.addEventListener("popstate", route);
-route();
+/* ---------- opening move: the pencil circles the name, then lies down ---------- */
+function opening(){
+  const svg = ink($("name")), path = svg?.querySelector("path"), pen = $("pencil"), ms = SETTINGS.drawSeconds * 1000;
+  if (!path || calm || ms <= 0 || reading || scrollY > 40 || !path.getPointAtLength) return;
+  const long = path.getTotalLength(), o = $("name").getBoundingClientRect(), rest = getComputedStyle(pen);
+  const tilt = Math.atan2(new DOMMatrix(rest.transform).b, new DOMMatrix(rest.transform).a) * 180 / Math.PI;
+  pen.style.transform = "none"; const flat = pen.getBoundingClientRect(); pen.style.transform = "";
+  const tipX = flat.left, tipY = flat.top + flat.height / 2, ease = t => t < .5 ? 2*t*t : 1 - (2-2*t)**2/2;
+  path.style.strokeDashoffset = 1; let t0;
+  const frame = t => {
+    t0 ??= t; const a = Math.min(1, (t - t0) / ms), b = Math.min(1, Math.max(0, (t - t0 - ms) / 700));
+    const e = ease(a), pt = path.getPointAtLength(long * e), k = 1 - ease(b);
+    path.style.strokeDashoffset = 1 - e; path.style.opacity = e > .003 ? 1 : 0;
+    pen.style.transform = `translate(${(o.left + pt.x - tipX) * k}px,${(o.top + pt.y - tipY) * k}px) rotate(${tilt + (38 - tilt) * k}deg)`;
+    if (b < 1 && !reading) requestAnimationFrame(frame);
+    else { pen.style.transform = path.style.strokeDashoffset = path.style.opacity = ""; }
+  };
+  requestAnimationFrame(frame);
+}
+
+showAbout(); showVerse(); route();
+let wide = innerWidth, wait;
+addEventListener("resize", () => { if (innerWidth === wide) return; wide = innerWidth; clearTimeout(wait); wait = setTimeout(() => inkAll(), 120); });
+/* measure again once the fonts are in, then play the opening */
+const ready = document.fonts?.ready ?? Promise.resolve();
+let late = false;
+Promise.race([ready, new Promise(r => setTimeout(() => { late = true; r(); }, 1500))]).then(() => { inkAll(true); if (!reading) opening(); });
+ready.then(() => { if (late) inkAll(); });      // slow connection: line the marks up again
+}
 </script>
 </body>
 </html>
